@@ -8,6 +8,7 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, Toke
 from rest_framework_simplejwt.settings import api_settings
 from api.models import TokenMetadata
 from db.models import User
+from ui.serializers import SharedAccessSerializer
 
 class AccountDetailSerializer(serializers.ModelSerializer):
     is_command_pin_set = serializers.BooleanField(read_only=True)
@@ -123,3 +124,11 @@ class TokenMetadataSerializer(serializers.ModelSerializer):
     class Meta:
         model = TokenMetadata
         fields = ('device_type', 'device_os', 'app_version', 'push_notification_key', 'user_agent', 'last_used_at')
+
+class SharedAccessClaimSerializer(SharedAccessSerializer):
+    car_id = serializers.IntegerField(source='car.id', read_only=True)
+    car_vin = serializers.CharField(source='car.vin', read_only=True)
+    car_nickname = serializers.CharField(source='car.nickname', read_only=True)
+
+    class Meta(SharedAccessSerializer.Meta):
+        fields = SharedAccessSerializer.Meta.fields + ('car_id', 'car_vin', 'car_nickname')

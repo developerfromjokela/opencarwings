@@ -220,4 +220,4 @@ class DOTFileAdmin(admin.ModelAdmin):
 class SharedAccessAdmin(admin.ModelAdmin):
     list_display = ('car', 'user', 'access_start', 'access_end', 'admin_access')
     list_filter = ('access_start', 'access_end', 'admin_access')
-    search_fields = ('car', 'user')
+    search_fields = ('car__vin', 'user__username', 'user__email')

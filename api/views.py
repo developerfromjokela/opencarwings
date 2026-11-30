@@ -27,7 +27,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from api.models import TokenMetadata
 from api.serializers import JWTTokenObtainPairSerializer, TokenMetadataUpdateSerializer, TokenMetadataSerializer, \
-    JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer
+    JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer, SharedAccessClaimSerializer
 from db import CommandPinError
 from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS, SharedAccess
 from tculink.coordinators import TCUCoordinatorError, CommandArgumentError, SMSProviderError, Command, get_permissions, \
@@ -39,6 +39,7 @@ from ui.serializers import CarSerializer, CarSerializerList, AlertHistorySeriali
     CommandTimerSettingSerializer, TCUPermissionSerializer, SharedAccessSerializer, SharedAccessOwnerSerializer, \
     SharedAccessModifySerializer
 from ui.utils import get_permissible_car_or_404, get_permission_car_or_404
+from rest_framework.authtoken.models import Token as APIKeyToken
 
 logger = logging.getLogger("api")
 
@@ -100,6 +101,12 @@ class HasCarPermission(permissions.BasePermission):
         if car_obj.owner.id == request.user.id:
             return True
         return ocw_permissions.check_permission(car_obj, request.user, self.car_permission)[2]
+
+class DenyAPIKey(permissions.BasePermission):
+    message = 'Cannot perform this action with API token!'
+
+    def has_permission(self, request, view):
+        return not isinstance(request.auth, APIKeyToken)
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['cars'],
@@ -220,9 +227,18 @@ class CommandTimerApiView(ListAPIView, CreateAPIView):
     responses={status.HTTP_204_NO_CONTENT: "Success"}
 ))
 class SharedAccessRetrieveApiView(RetrieveUpdateDestroyAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, DenyAPIKey]
     serializer_class = SharedAccessOwnerSerializer
     lookup_field = 'id'
+
+    def get_serializer(self, *args, **kwargs):
+        if self.request.method != 'GET':
+            kwargs.setdefault('context', self.get_serializer_context())
+            create_serializer =  SharedAccessModifySerializer(*args, **kwargs)
+            create_serializer.fields["otp_code"].required = self.request.user.is_2fa_enabled()
+            create_serializer.fields["otp_code"].allow_null = not self.request.user.is_2fa_enabled()
+            return create_serializer
+        return super().get_serializer(*args, **kwargs)
 
     def get_queryset(self):
         car_vin = self.kwargs['vin']
@@ -240,7 +256,7 @@ class SharedAccessRetrieveApiView(RetrieveUpdateDestroyAPIView):
     responses={status.HTTP_200_OK: SharedAccessSerializer()}
 ))
 class SharedAccessListCreateApiView(ListCreateAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, DenyAPIKey]
     serializer_class = SharedAccessOwnerSerializer
 
     def get_serializer(self, *args, **kwargs):
@@ -477,6 +493,46 @@ def permissions_api(request, vin):
     serializer = TCUPermissionSerializer(get_permissions(car.tcu_type), many=True)
     return Response(serializer.data)
 
+@swagger_auto_schema(
+    operation_description="Get shared access invite using transfer code",
+    method='get',
+    tags=['shared access'],
+    responses={
+        200: SharedAccessClaimSerializer(),
+        401: 'Not authorized',
+        404: 'Car not found',
+    }
+)
+@swagger_auto_schema(
+    operation_description="Claim shared access invite using transfer code",
+    method='post',
+    tags=['shared access'],
+    responses={
+        204: 'Invite accepted',
+        401: 'Not authorized',
+        404: 'Car not found',
+    }
+)
+@api_view(['GET', 'POST'])
+def shared_access_invite(request, code):
+    if not request.user.is_authenticated:
+        return Response(status=status.HTTP_401_UNAUTHORIZED)
+    now = timezone.now()
+    shared_access = get_object_or_404(
+        SharedAccess,
+        Q(access_end__isnull=True) | Q(access_end__gt=now),
+        transfer_code=code,
+        user=None,
+        access_start__lte=now,
+    )
+    if request.method == 'POST':
+        car = shared_access.car
+        if car.owner != request.user:
+            SharedAccess.objects.filter(pk=shared_access.pk, user__isnull=True).update(user=request.user)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        raise APIException(_("Access cannot be granted."))
+    serializer = SharedAccessClaimSerializer(shared_access)
+    return Response(serializer.data)
 
 @swagger_auto_schema(
     operation_description="Retrieve probe location history",

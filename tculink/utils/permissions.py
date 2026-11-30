@@ -16,12 +16,13 @@ def _get_base_access(vin_or_car: Car | str, user:User) -> tuple[Car|SharedAccess
     except Car.DoesNotExist:
         try:
             shared_car = SharedAccess.objects.get(car__vin=vin_or_car, user=user)
+            now = timezone.now()
+            if shared_car.access_start is not None and shared_car.access_start > now:
+                return None, False
+            if shared_car.access_end is not None and now > shared_car.access_end:
+                return None, False
             if shared_car.admin_access:
                 return shared_car, True
-            if shared_car.access_start is not None and shared_car.access_start > timezone.now():
-                return None, False
-            if shared_car.access_end is not None and timezone.now() > shared_car.access_end:
-                return None, False
             return shared_car, True
         except SharedAccess.DoesNotExist:
             return None, False
@@ -61,6 +62,11 @@ def allowed_commands_car(vin_or_car: Car | str, user:User) -> list[int]:
     return allowed_commands_shared_access(shared_car)
 
 def allowed_commands_shared_access(shared_car: SharedAccess) -> list[int]:
+    now = timezone.now()
+    if shared_car.access_start is not None and shared_car.access_start > now:
+        return []
+    if shared_car.access_end is not None and now > shared_car.access_end:
+        return []
     if shared_car.admin_access:
         return get_supported_commands(shared_car.car.tcu_type)
     all_permissions = get_permissions(shared_car.car.tcu_type)
@@ -74,6 +80,11 @@ def allowed_commands_shared_access(shared_car: SharedAccess) -> list[int]:
 def check_command_permission_shared_access(shared_car: SharedAccess, command: int) -> tuple[Car | None, SharedAccess | None, bool]:
     if isinstance(shared_car, Car):
         return shared_car, None, True
+    now = timezone.now()
+    if shared_car.access_start is not None and shared_car.access_start > now:
+        return None, None, False
+    if shared_car.access_end is not None and now > shared_car.access_end:
+        return None, None, False
     if shared_car.admin_access:
         return shared_car.car, shared_car, True
     all_permissions = get_permissions(shared_car.car.tcu_type)
@@ -81,6 +92,11 @@ def check_command_permission_shared_access(shared_car: SharedAccess, command: in
     return shared_car.car, shared_car, any(k in shared_car.permissions for k in allowed_permissions)
 
 def check_permission_shared_access(shared_car: SharedAccess, permission: str) -> tuple[Car|None, SharedAccess|None,  bool]:
+    now = timezone.now()
+    if shared_car.access_start is not None and shared_car.access_start > now:
+        return None, None, False
+    if shared_car.access_end is not None and now > shared_car.access_end:
+        return None, None, False
     if shared_car.admin_access:
         return shared_car.car, shared_car, True
     return shared_car.car, shared_car, permission in shared_car.permissions

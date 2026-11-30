@@ -34,6 +34,7 @@ from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from tculink.utils import permissions
 import db.models
@@ -57,6 +58,7 @@ from .forms import Step2Form, Step3Form, SettingsForm, ChangeCarwingsPasswordFor
     ProbeConfigForm, Step0Form, ChangeCommandPinForm, CarTransferForm, SharedAccessForm
 from .serializers import MapLinkResolverResponseSerializer, MapLinkResolverInputSerializer
 from .utils import order_ts_future_last, get_permissible_car_or_404, get_permission_car_or_404
+from api.views import DenyAPIKey
 
 SETUP_STEPS = [
     {"index": 1, "name": _("TCU setup")},
@@ -310,13 +312,19 @@ def car_transfer(request, code):
 
 @login_required(login_url='signin')
 def shared_access_claim(request, code):
-    shared_access = get_object_or_404(db.models.SharedAccess, transfer_code=code, user=None)
+    now = timezone.now()
+    shared_access = get_object_or_404(
+        db.models.SharedAccess,
+        Q(access_end__isnull=True) | Q(access_end__gt=now),
+        transfer_code=code,
+        user=None,
+        access_start__lte=now,
+    )
 
     if request.method == 'POST':
         car = shared_access.car
         if car.owner != request.user:
-            shared_access.user = request.user
-            shared_access.save(update_fields=['user'])
+            SharedAccess.objects.filter(pk=shared_access.pk, user__isnull=True).update(user=request.user)
             messages.success(request, _("You now have access to %(car)s.") % {'car': car.nickname})
             return redirect('car_detail', vin=car.vin)
         messages.error(request, _("Access cannot be granted."))
@@ -862,7 +870,7 @@ def setup_step5(request):
 ## probe data viewer
 @login_required(login_url='signin')
 def probeviewer_home(request, vin):
-    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
+    car, __ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
 
     try:
         probe_config = ProbeConfig.objects.get(car=car)
@@ -981,7 +989,7 @@ def probeviewer_home(request, vin):
 
 @login_required(login_url='signin')
 def probeviewer_trip(request, vin, trip):
-    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
+    car, __ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
 
     trip = get_object_or_404(CRMTripRecord, car=car, pk=trip)
 
@@ -989,7 +997,7 @@ def probeviewer_trip(request, vin, trip):
 
 @login_required(login_url='signin')
 def channel_favicon(request, vin, channel_id):
-    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.BASIC_COMMANDS)
+    car, __ = get_permission_car_or_404(vin, request.user, CommonPermissions.BASIC_COMMANDS)
     try:
         chan_info = car.custom_channels[str(channel_id)]
         favicon_dat = get_user_icon(chan_info['url'])
@@ -1002,6 +1010,7 @@ def channel_favicon(request, vin, channel_id):
     return FileResponse(open(BASE_DIR / 'ui' / 'static' / 'chanicons' / 'unknown.png', "rb").read(), content_type="image/png")
 
 class SharedAccessCarOwnerMixin(LoginRequiredMixin):
+    permission_classes = [IsAuthenticated, DenyAPIKey]
 
     def dispatch(self, request, *args, **kwargs):
         # doing this hack, to add the decorators :)
@@ -1025,6 +1034,7 @@ class SharedAccessCarOwnerMixin(LoginRequiredMixin):
 
 class SharedAccessListView(SharedAccessCarOwnerMixin, ListView):
     template_name = "ui/shared_access_list.html"
+    permission_classes = [IsAuthenticated, DenyAPIKey]
 
     def get_queryset(self):
         return (
@@ -1053,6 +1063,7 @@ class SharedAccessCreateView(SharedAccessCarOwnerMixin, CreateView):
     model = SharedAccess
     form_class = SharedAccessForm
     template_name = "ui/shared_access_form.html"
+    permission_classes = [IsAuthenticated, DenyAPIKey]
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -1069,6 +1080,7 @@ class SharedAccessCreateView(SharedAccessCarOwnerMixin, CreateView):
 class SharedAccessDeleteView(SharedAccessCarOwnerMixin, DeleteView):
     template_name = "ui/shared_access_confirm_delete.html"
     context_object_name = "share"
+    permission_classes = [IsAuthenticated, DenyAPIKey]
 
     def get_queryset(self):
         return SharedAccess.objects.filter(car=self.car).select_related("user")
@@ -1082,6 +1094,7 @@ class SharedAccessUpdateView(SharedAccessCarOwnerMixin, UpdateView):
     form_class = SharedAccessForm
     template_name = "ui/shared_access_form.html"
     context_object_name = "share"
+    permission_classes = [IsAuthenticated, DenyAPIKey]
 
     def get_queryset(self):
         return SharedAccess.objects.filter(car=self.car).select_related("user")

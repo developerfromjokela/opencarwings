@@ -94,6 +94,7 @@ urlpatterns = [
     path("car/<str:vin>/sharedaccess/new/", views.SharedAccessCreateView.as_view(), name="shared_access_create"),
     path("car/<str:vin>/sharedaccess/<int:pk>/delete/", views.SharedAccessDeleteView.as_view(), name="shared_access_delete"),
     path("cars/<str:vin>/shared-access/<int:pk>/edit/", views.SharedAccessUpdateView.as_view(), name="shared_access_edit"),
+    path('api/sharedaccess/<str:code>/', api_views.shared_access_invite, name='shared_access_invite'),
     path('api/car/<str:vin>/', api_views.CarAPIView.as_view(), name='car_api'),
     path('api/car/<str:vin>/permissions/', api_views.permissions_api, name='car_permissions_api'),
     path('api/car/<str:vin>/sharedaccess/', api_views.SharedAccessListCreateApiView.as_view(), name='car_sharedaccess'),

@@ -191,9 +191,9 @@ class UserCarTransferTests(TestCase):
         response = self.client.post(self.url, {'recipient_email': 'buyer@example.com'})
         self.assertContains(response, 'reverify_2fa')
         self.assertFalse(CarTransferRequest.objects.exists())
-        # After the code is checked, the form is shown again, not submitted with missing data
+        # After the code is checked, the form is shown again (redirect), not submitted with missing data
         code = pyotp.TOTP(self.seller.otp_key).now()
-        response = self.client.post(self.url, {'reverify_2fa': '1', 'otp': code})
+        response = self.client.post(self.url, {'reverify_2fa': '1', 'otp': code}, follow=True)
         self.assertContains(response, 'Create transfer link')
         self.assertNotContains(response, 'This field is required')
         self.client.post(self.url, {'recipient_email': 'buyer@example.com'})

@@ -1,14 +1,15 @@
 import json
+from urllib.parse import parse_qs
 
+from Crypto import Random
+from Crypto.Cipher import AES
 from asgiref.sync import sync_to_async
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.utils import translation
 from django.utils.module_loading import import_string
-from Crypto.Cipher import AES
-from Crypto import Random
-from urllib.parse import parse_qs
-from db.models import Car
+
+from db.models import Car, SharedAccess
 
 
 class SMSGatewayConsumer(AsyncWebsocketConsumer):
@@ -135,6 +136,13 @@ class NotificationConsumer(AsyncWebsocketConsumer):
 
         obj_def = await sync_to_async(import_string)(message['object'])
         retrieved_obj = await database_sync_to_async(self.get_obj_query)(obj_def, message['data'])
+
+        if 'shared_access' in message and message['shared_access'] is not None:
+            try:
+                shared_access = await database_sync_to_async(self.get_obj_query)(SharedAccess, message['shared_access'])
+                retrieved_obj.shared_access = shared_access
+            except SharedAccess.DoesNotExist:
+                pass
 
         serialized_data = await sync_to_async(self.serialize_data)(message['serializer'], retrieved_obj)
 

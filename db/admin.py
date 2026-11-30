@@ -14,7 +14,7 @@ from .models import (
     Car, User, SendToCarLocation, CRMLatest, CRMLifetime, CRMExcessiveAirconRecord, CRMExcessiveIdlingRecord,
     CRMMonthlyRecord, CRMMSNRecord, CRMChargeRecord, CRMChargeHistoryRecord, CRMABSHistoryRecord, CRMTroubleRecord,
     CRMTripRecord, RoutePlan, DOTFile, CRMDistanceRecord, ProbeConfig, CommandTimerSetting, VehicleHealthInfo,
-    CarTransferRequest
+    CarTransferRequest, SharedAccess
 )
 
 
@@ -215,3 +215,9 @@ class CRMTripRecordAdmin(admin.ModelAdmin):
 @admin.register(DOTFile)
 class DOTFileAdmin(admin.ModelAdmin):
     list_display = ('car', 'upload_ts', 'capture_ts')
+
+@admin.register(SharedAccess)
+class SharedAccessAdmin(admin.ModelAdmin):
+    list_display = ('car', 'user', 'access_start', 'access_end', 'admin_access')
+    list_filter = ('access_start', 'access_end', 'admin_access')
+    search_fields = ('car', 'user')

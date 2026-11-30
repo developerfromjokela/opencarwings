@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 22:38+0000\n"
+"POT-Creation-Date: 2026-11-30 18:29+0000\n"
 "PO-Revision-Date: 2026-10-22 01:48+0300\n"
 "Last-Translator: Diogo Castro <diogorrcastro@gmail.com>\n"
 "Language-Team: Spanish <https://i18n.viaaq.eu/projects/opencarwings-server/"
@@ -19,29 +19,42 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.10\n"
 
-#: api/serializers.py:41 ui/forms.py:56
+#: api/serializers.py:41 ui/forms.py:64
 msgid "PIN codes do not match."
 msgstr "Los códigos PIN no coinciden."
 
-#: api/views.py:102
+#: api/views.py:184
+msgid "Car not found or insufficient permissions"
+msgstr ""
+
+#: api/views.py:186
 msgid "Too many timer commands, please delete one and try again"
 msgstr "Demasiados temporizadores, elimine uno y vuelva a intentarlo"
 
-#: api/views.py:374 api/views.py:422
+#: api/views.py:258
+#, fuzzy
+#| msgid "You have too many route plans, please delete one and try again."
+msgid ""
+"Vehicle has been shared too many times, please delete at least one share and "
+"try again."
+msgstr "Tienes demasiados planes de ruta, elimina uno y vuelve a intentarlo."
+
+#: api/views.py:592 api/views.py:647
 msgid "Invalid PIN, please try again"
 msgstr "PIN incorrecto, inténtalo de nuevo"
 
-#: api/views.py:377
+#: api/views.py:595 ui/serializers.py:236
 msgid "Invalid OTP, please try again"
 msgstr "Código OTP no válido, inténtalo de nuevo"
 
-#: api/views.py:420
+#: api/views.py:643
 msgid "Command PIN is not set up, please set up and try again"
 msgstr ""
 "No se ha configurado el PIN de comando, configúralo e inténtalo de nuevo"
 
-#: api/views.py:435 tculink/coordinators/continental2012.py:25
-#: tculink/coordinators/ficosa2016.py:134
+#: api/views.py:659 tculink/coordinators/continental2012.py:57
+#: tculink/coordinators/ficosa2016.py:184
+#: tculink/coordinators/ficosarenault.py:135
 msgid "Failed to send SMS message to TCU. Please try again in a moment."
 msgstr ""
 "No se pudo enviar el mensaje SMS al TCU. Por favor, intenta de nuevo en un "
@@ -51,277 +64,285 @@ msgstr ""
 msgid "Transfer link"
 msgstr "Enlace de transferencia"
 
-#: db/models.py:27
+#: db/models.py:38
 msgid "Charge stop"
 msgstr "Parada de carga"
 
-#: db/models.py:28 db/models.py:37 db/models.py:62 db/models.py:63
+#: db/models.py:39 db/models.py:48 db/models.py:73 db/models.py:74
 msgid "Charge start"
 msgstr "Inicio de carga"
 
-#: db/models.py:29
+#: db/models.py:40
 msgid "Charge cable reminder"
 msgstr "Recordatorio de cable de carga"
 
-#: db/models.py:30 db/models.py:64
+#: db/models.py:41 db/models.py:75
 msgid "A/C on"
 msgstr "Aire acondicionado encendido"
 
-#: db/models.py:31 db/models.py:65
+#: db/models.py:42 db/models.py:76
 msgid "A/C off"
 msgstr "Aire acondicionado apagado"
 
-#: db/models.py:32
+#: db/models.py:43
 msgid "Configuration read"
 msgstr "Configuración leída"
 
-#: db/models.py:33
+#: db/models.py:44
 msgid "A/C auto off"
 msgstr "Aire acondicionado apagado automáticamente"
 
-#: db/models.py:34
+#: db/models.py:45
 msgid "Quick charge stop"
 msgstr "Parada de carga rápida"
 
-#: db/models.py:35
+#: db/models.py:46
 msgid "Battery heater start"
 msgstr "Calentador de batería iniciado"
 
-#: db/models.py:36
+#: db/models.py:47
 msgid "Battery heater stop"
 msgstr "Calentador de batería detenido"
 
-#: db/models.py:38 db/models.py:67
+#: db/models.py:49 db/models.py:78
 msgid "Door unlock"
 msgstr "Desbloquear puertas"
 
-#: db/models.py:39 db/models.py:68
+#: db/models.py:50 db/models.py:79
 msgid "Door lock"
 msgstr "Bloquear puertas"
 
-#: db/models.py:40 tculink/httpgateway/ficosa/destinations/hornlight.py:102
+#: db/models.py:51 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
 msgid "Horn & Light"
 msgstr "Bocina y luces"
 
-#: db/models.py:41
+#: db/models.py:52
 msgid "Stop Horn & Light"
 msgstr "Detener bocina y luces"
 
-#: db/models.py:42 db/models.py:73
+#: db/models.py:53 db/models.py:84
 msgid "Remote Start"
 msgstr "Arranque remoto"
 
-#: db/models.py:43 db/models.py:74
+#: db/models.py:54 db/models.py:85
 msgid "Remote Stop"
 msgstr "Parada remota"
 
-#: db/models.py:44
+#: db/models.py:55
 msgid "Configuration Updated"
 msgstr "Configuración actualizada"
 
-#: db/models.py:45
+#: db/models.py:56
 msgid "Received new data"
 msgstr "Nuevos datos recibidos"
 
-#: db/models.py:46
+#: db/models.py:57
 msgid "Burglar alert"
 msgstr "Alerta de intrusión"
 
-#: db/models.py:47 tculink/gdc_proto/ficosa/utils.py:93
+#: db/models.py:58 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
 msgstr "Notificación de remolque"
 
-#: db/models.py:48 db/models.py:76
+#: db/models.py:59 db/models.py:87
 msgid "End Battery Lease Contract"
 msgstr "Finalizar restricciones del alquiler de batería"
 
-#: db/models.py:49
+#: db/models.py:60
 msgid "TCU Configuration error"
 msgstr "Error de configuración del TCU"
 
-#: db/models.py:50
+#: db/models.py:61
 msgid "Remote Start/Stop error"
 msgstr "Error de arranque/parada remoto"
 
-#: db/models.py:51
+#: db/models.py:62
 msgid "Horn & Light error"
 msgstr "Error de bocina y luz"
 
-#: db/models.py:52
+#: db/models.py:63
 msgid "Door Lock/Unlock error"
 msgstr "Error de bloqueo/desbloqueo de puertas"
 
-#: db/models.py:53
+#: db/models.py:64
 msgid "Charge error"
 msgstr "Error de carga"
 
-#: db/models.py:54
+#: db/models.py:65
 msgid "A/C error"
 msgstr "Error del aire acondicionado"
 
-#: db/models.py:55
+#: db/models.py:66
 msgid "Command timeout"
 msgstr "Tiempo de espera del comando"
 
-#: db/models.py:56 db/models.py:84 ui/templates/ui/account.html:15
-#: ui/templates/ui/car_detail.html:72 ui/templates/ui/car_list.html:18
+#: db/models.py:67 db/models.py:104 ui/templates/ui/account.html:15
+#: ui/templates/ui/car_detail.html:75 ui/templates/ui/car_list.html:18
 #: ui/templates/ui/car_transfer.html:15
 #: ui/templates/ui/car_transfer_create.html:16
 #: ui/templates/ui/change_carwings_password.html:17
 #: ui/templates/ui/change_command_pin.html:17
 #: ui/templates/ui/change_password.html:17
-#: ui/templates/ui/probeviewer/main.html:77
+#: ui/templates/ui/probeviewer/main.html:79
 #: ui/templates/ui/probeviewer/trip.html:107
 #: ui/templates/ui/reset_password_confirm.html:34
 #: ui/templates/ui/setup/step2.html:13 ui/templates/ui/setup/step3.html:13
 #: ui/templates/ui/setup/step4.html:13
+#: ui/templates/ui/shared_access_grant.html:15
+#: ui/templates/ui/shared_access_list.html:32
 msgid "Error"
 msgstr "Error"
 
-#: db/models.py:60 db/models.py:140
+#: db/models.py:71 db/models.py:160
 msgid "No command"
 msgstr "Sin comando"
 
-#: db/models.py:61
+#: db/models.py:72
 msgid "Refresh data"
 msgstr "Actualizar datos"
 
-#: db/models.py:66
+#: db/models.py:77
 msgid "Read configuration"
 msgstr "Leer configuración"
 
-#: db/models.py:69
+#: db/models.py:80
 msgid "Horn"
 msgstr "Bocina del coche"
 
 # e.g., "el siete de noviembre"
-#: db/models.py:70
+#: db/models.py:81
 msgid "Lights"
 msgstr "Luces"
 
-#: db/models.py:71 tculink/gdc_proto/ficosa/utils.py:94
+#: db/models.py:82 tculink/gdc_proto/ficosa/utils.py:94
 msgid "Horn & Lights"
 msgstr "Bocina y luces"
 
-#: db/models.py:72
+#: db/models.py:83
 msgid "Stop Horn & light"
 msgstr "Detener bocina y luz"
 
-#: db/models.py:75
+#: db/models.py:86
 msgid "Configuration Request"
 msgstr "Solicitud de configuración"
 
-#: db/models.py:82
+#: db/models.py:102
 msgid "Waiting"
 msgstr "Esperando"
 
-#: db/models.py:83 db/models.py:142 ui/templates/ui/account.html:14
-#: ui/templates/ui/car_detail.html:71 ui/templates/ui/car_list.html:17
+#: db/models.py:103 db/models.py:162 ui/templates/ui/account.html:14
+#: ui/templates/ui/car_detail.html:74 ui/templates/ui/car_list.html:17
 #: ui/templates/ui/car_transfer.html:14
 #: ui/templates/ui/car_transfer_create.html:15
 #: ui/templates/ui/change_carwings_password.html:16
 #: ui/templates/ui/change_command_pin.html:16
 #: ui/templates/ui/change_password.html:16
-#: ui/templates/ui/probeviewer/main.html:76
+#: ui/templates/ui/probeviewer/main.html:78
 #: ui/templates/ui/probeviewer/trip.html:106
 #: ui/templates/ui/reset_password_complete.html:10
 #: ui/templates/ui/reset_password_confirm.html:33
 #: ui/templates/ui/setup/step2.html:12 ui/templates/ui/setup/step3.html:12
 #: ui/templates/ui/setup/step4.html:12
+#: ui/templates/ui/shared_access_grant.html:14
+#: ui/templates/ui/shared_access_list.html:31
 msgid "Success"
 msgstr "Éxito"
 
-#: db/models.py:85
+#: db/models.py:105
 msgid "Timeout"
 msgstr "Tiempo de espera"
 
-#: db/models.py:86
+#: db/models.py:106
 msgid "Await response"
 msgstr "Esperando respuesta"
 
-#: db/models.py:90
+#: db/models.py:110
 msgid "Park"
 msgstr "Estacionar"
 
-#: db/models.py:91 ui/templates/ui/car_detail.html:1415
+#: db/models.py:111 ui/templates/ui/car_detail.html:1479
 msgid "Drive"
 msgstr "Conducir"
 
-#: db/models.py:92 ui/templates/ui/car_detail.html:1415
+#: db/models.py:112 ui/templates/ui/car_detail.html:1479
 msgid "Reverse"
 msgstr "Marcha atrás"
 
-#: db/models.py:96 db/models.py:106
+#: db/models.py:116 db/models.py:126
 msgid "Never"
 msgstr "Nunca"
 
-#: db/models.py:97 db/models.py:110
+#: db/models.py:117 db/models.py:130
 msgid "Every 30 minutes"
 msgstr "Cada 30 minutos"
 
-#: db/models.py:98 db/models.py:111
+#: db/models.py:118 db/models.py:131
 msgid "Every 45 minutes"
 msgstr "Cada 45 minutos"
 
-#: db/models.py:99 db/models.py:112
+#: db/models.py:119 db/models.py:132
 msgid "Every hour"
 msgstr "Cada hora"
 
-#: db/models.py:100 db/models.py:113
+#: db/models.py:120 db/models.py:133
 msgid "Every three hours"
 msgstr "Cada tres horas"
 
-#: db/models.py:101 db/models.py:114
+#: db/models.py:121 db/models.py:134
 msgid "Every 12 hours"
 msgstr "Cada 12 horas"
 
-#: db/models.py:102 db/models.py:115
+#: db/models.py:122 db/models.py:135
 msgid "Every day"
 msgstr "Cada día"
 
-#: db/models.py:107
+#: db/models.py:127
 msgid "Every 5 minutes"
 msgstr "Cada 5 minutos"
 
-#: db/models.py:108
+#: db/models.py:128
 msgid "Every 10 minutes"
 msgstr "Cada 10 minutos"
 
-#: db/models.py:109
+#: db/models.py:129
 msgid "Every 15 minutes"
 msgstr "Cada 15 minutos"
 
-#: db/models.py:135
+#: db/models.py:155
 msgid "Slow charge"
 msgstr "Carga lenta"
 
-#: db/models.py:136
+#: db/models.py:156
 msgid "Quick charge"
 msgstr "Carga rápida"
 
-#: db/models.py:141
+#: db/models.py:161
 msgid "Pending"
 msgstr "Pendiente"
 
-#: db/models.py:143
+#: db/models.py:163
 msgid "Failure"
 msgstr "Falla"
 
-#: db/models.py:144
+#: db/models.py:164
 msgid "Rejected"
 msgstr "Rechazado por coche"
 
-#: db/models.py:154
+#: db/models.py:174
 msgid "Continental 2012-2015"
 msgstr "Continental 2012-2015"
 
-#: db/models.py:155
+#: db/models.py:175
 msgid "Ficosa 2016-2019"
 msgstr "FICOSA / GMV Sistemas"
 
-#: db/models.py:166
+#: db/models.py:176
+msgid "Ficosa Renault"
+msgstr ""
+
+#: db/models.py:187
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
@@ -329,7 +350,7 @@ msgstr ""
 "Ingresa un nombre de usuario válido. Este valor solo puede contener letras "
 "minúsculas y mayúsculas a-z sin acentos, números y los caracteres /./-/_."
 
-#: db/models.py:174
+#: db/models.py:195
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
@@ -338,39 +359,44 @@ msgstr ""
 "minúsculas y mayúsculas a-z sin acentos, números y los caracteres /=/-/_/+/@/"
 "#/?/!."
 
-#: db/models.py:198
+#: db/models.py:219
 msgid "username"
 msgstr "nombre de usuario"
 
-#: db/models.py:202
+#: db/models.py:223
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
 msgstr "Requerido. 16 caracteres o menos. Solo letras, dígitos y /./-/_."
 
-#: db/models.py:206
+#: db/models.py:227
 msgid "A user with that username already exists."
 msgstr "Ya existe un usuario con ese nombre de usuario."
 
-#: db/models.py:401
+#: db/models.py:271
+#, python-brace-format
+msgid "Too many invalid PIN attempts, please try again later in {min} minutes"
+msgstr ""
+
+#: db/models.py:455
 msgid "created"
 msgstr "creado"
 
-#: db/models.py:402
+#: db/models.py:456
 msgid "expires"
 msgstr "expira"
 
-#: db/models.py:403
+#: db/models.py:457
 msgid "car"
 msgstr "Auto"
 
-#: db/models.py:404
+#: db/models.py:458 db/models.py:816
 msgid "transfer code"
 msgstr "código de transferencia"
 
-#: db/models.py:405
+#: db/models.py:459
 msgid "recipient email"
 msgstr "correo electrónico del destinatario"
 
-#: db/models.py:405
+#: db/models.py:459
 msgid ""
 "The transfer link is sent to this address. Only an account with this email "
 "can claim the car."
@@ -378,11 +404,11 @@ msgstr ""
 "El enlace de transferencia se envía a esta dirección. Solo una cuenta "
 "asociada a este correo electrónico podrá reclamar el coche."
 
-#: db/models.py:406
+#: db/models.py:460
 msgid "keep history"
 msgstr "conservar la historia"
 
-#: db/models.py:406
+#: db/models.py:460
 msgid ""
 "Keep the previous owner's alerts, trips, charges, vehicle data, saved "
 "locations, routes and timers on the car."
@@ -391,19 +417,35 @@ msgstr ""
 "vehículo, las ubicaciones guardadas, las rutas y los temporizadores del "
 "propietario anterior."
 
-#: db/models.py:407
+#: db/models.py:461
 msgid "previous owner"
 msgstr "antiguo propietario"
 
-#: db/models.py:410
+#: db/models.py:464
 #, python-format
 msgid "%(car)s to %(email)s"
 msgstr "%(car)s a %(email)s"
 
-#: db/models.py:433
+#: db/models.py:487
 #, python-format
 msgid "%(user)s is transferring a car to you"
 msgstr "%(user)s te va a ceder un coche"
+
+#: db/models.py:814
+#, fuzzy
+#| msgid "Success"
+msgid "Admin access"
+msgstr "Éxito"
+
+#: db/models.py:815 ui/forms.py:131
+#, fuzzy
+#| msgid "Version"
+msgid "Permissions"
+msgstr "Versión"
+
+#: db/models.py:823
+msgid "New shared access invitation has been created for your vehicle"
+msgstr ""
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Not authenticated"
@@ -1090,10 +1132,26 @@ msgstr "trigésimo"
 msgid "thirty-first"
 msgstr "trigésimo primero"
 
+#: tculink/coordinators/__init__.py:93
+#, fuzzy
+#| msgid "Vehicle journal"
+msgid "View Vehicle Journal"
+msgstr "Diario del vehículo"
+
+#: tculink/coordinators/__init__.py:94
+#, fuzzy
+#| msgid "Vehicle Code"
+msgid "Basic Vehicle Commands"
+msgstr "Código del vehículo"
+
+#: tculink/coordinators/__init__.py:95
+msgid "Sensitive Vehicle Commands"
+msgstr ""
+
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:32
-#: ui/templates/ui/car_detail.html:102
+#: ui/templates/ui/car_detail.html:105
 msgid "Vehicle Health Report"
 msgstr "Informe de salud del vehículo"
 
@@ -1147,8 +1205,8 @@ msgstr "Bloqueo y desbloqueo de puertas"
 #: tculink/gdc_proto/ficosa/utils.py:99 tculink/gdc_proto/ficosa/utils.py:100
 #: tculink/gdc_proto/ficosa/utils.py:101 tculink/gdc_proto/ficosa/utils.py:102
 #: tculink/gdc_proto/ficosa/utils.py:103 tculink/gdc_proto/ficosa/utils.py:104
-#: tculink/gdc_proto/ficosa/utils.py:198 tculink/gdc_proto/ficosa/utils.py:214
-#: tculink/gdc_proto/ficosa/utils.py:231 tculink/gdc_proto/ficosa/utils.py:248
+#: tculink/gdc_proto/ficosa/utils.py:246 tculink/gdc_proto/ficosa/utils.py:262
+#: tculink/gdc_proto/ficosa/utils.py:279 tculink/gdc_proto/ficosa/utils.py:296
 #, python-brace-format
 msgid "Probe Service {num}"
 msgstr "Servicio de probe {num}"
@@ -1189,38 +1247,44 @@ msgstr "Configuración de tarjeta SIM 2"
 msgid "Server Settings"
 msgstr "Configuración del servidor"
 
-#: tculink/gdc_proto/ficosa/utils.py:175
+#: tculink/gdc_proto/ficosa/utils.py:175 tculink/gdc_proto/ficosa/utils.py:203
 msgid "User ID"
 msgstr "ID de usuario"
 
-#: tculink/gdc_proto/ficosa/utils.py:176
+#: tculink/gdc_proto/ficosa/utils.py:176 tculink/gdc_proto/ficosa/utils.py:205
 msgid "User Password"
 msgstr "Contraseña de usuario"
 
-#: tculink/gdc_proto/ficosa/utils.py:204 tculink/gdc_proto/ficosa/utils.py:220
-#: tculink/gdc_proto/ficosa/utils.py:237 tculink/gdc_proto/ficosa/utils.py:254
+#: tculink/gdc_proto/ficosa/utils.py:198
+#, fuzzy
+#| msgid "Server Settings"
+msgid "TSP Server Settings"
+msgstr "Configuración del servidor"
+
+#: tculink/gdc_proto/ficosa/utils.py:252 tculink/gdc_proto/ficosa/utils.py:268
+#: tculink/gdc_proto/ficosa/utils.py:285 tculink/gdc_proto/ficosa/utils.py:302
 msgid "Data Configuration"
 msgstr "Configuración de recopilación de datos"
 
-#: tculink/gdc_proto/ficosa/utils.py:206 tculink/gdc_proto/ficosa/utils.py:240
+#: tculink/gdc_proto/ficosa/utils.py:254 tculink/gdc_proto/ficosa/utils.py:288
 msgid "EU Configuration (all data)"
 msgstr "Configuración de la UE (todos los datos)"
 
-#: tculink/gdc_proto/ficosa/utils.py:207 tculink/gdc_proto/ficosa/utils.py:225
-#: tculink/gdc_proto/ficosa/utils.py:241 tculink/gdc_proto/ficosa/utils.py:258
+#: tculink/gdc_proto/ficosa/utils.py:255 tculink/gdc_proto/ficosa/utils.py:273
+#: tculink/gdc_proto/ficosa/utils.py:289 tculink/gdc_proto/ficosa/utils.py:306
 msgid "Japan Configuration (all data)"
 msgstr "Configuración de Japón (datos completos)"
 
-#: tculink/gdc_proto/ficosa/utils.py:208 tculink/gdc_proto/ficosa/utils.py:242
-#: tculink/gdc_proto/ficosa/utils.py:259
+#: tculink/gdc_proto/ficosa/utils.py:256 tculink/gdc_proto/ficosa/utils.py:290
+#: tculink/gdc_proto/ficosa/utils.py:307
 msgid "USA Configuration (all data)"
 msgstr "Configuración de Estados Unidos (todos los datos)"
 
-#: tculink/gdc_proto/ficosa/utils.py:223 tculink/gdc_proto/ficosa/utils.py:257
+#: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
 msgstr "Configuración de la UE (menos datos)"
 
-#: tculink/gdc_proto/ficosa/utils.py:224
+#: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
 msgstr "Configuración de Estados Unidos (más datos)"
 
@@ -1307,20 +1371,20 @@ msgstr "¡Puertas bloqueadas con éxito!"
 msgid "Door Lock/Unlock"
 msgstr "Bloqueo/desbloqueo de puertas"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:92
-#: tculink/management/commands/tcuserver.py:297
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:93
+#: tculink/management/commands/tcuserver.py:284
 msgid "Vehicle is unplugged. Please check the situation if necessary."
 msgstr ""
 "El vehículo está desconectado. Por favor, verifica la situación si es "
 "necesario."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:93
-#: tculink/management/commands/tcuserver.py:298
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:94
+#: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
 msgstr "Recordatorio de enchufar el cargador"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:101
-#: tculink/management/commands/tcuserver.py:305
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:102
+#: tculink/management/commands/tcuserver.py:292
 msgid ""
 "The A/C preconditioning command could not be executed. One of the reasons "
 "behind such error could be: a) low state of charge b) command already "
@@ -1330,36 +1394,36 @@ msgstr ""
 "razones de este error podría ser: a) bajo estado de carga b) comando ya "
 "ejecutado c) error de TCU."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:103
-#: tculink/management/commands/tcuserver.py:307
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:104
+#: tculink/management/commands/tcuserver.py:294
 msgid "A/C preconditioning error"
 msgstr "Error de preacondicionamiento de A/C"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:109
-#: tculink/management/commands/tcuserver.py:313
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:110
+#: tculink/management/commands/tcuserver.py:300
 msgid "A/C preconditioning started"
 msgstr "Preacondicionamiento de A/C iniciado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:110
-#: tculink/management/commands/tcuserver.py:314
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:111
+#: tculink/management/commands/tcuserver.py:301
 msgid "A/C preconditioning has been successfully switched on"
 msgstr "El preacondicionamiento de A/C se ha activado correctamente"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:114
-#: tculink/management/commands/tcuserver.py:318
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:115
+#: tculink/management/commands/tcuserver.py:305
 msgid "The A/C preconditioning has finished unexpectedly"
 msgstr "El preacondicionamiento del A/C ha finalizado de forma inesperada"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:115
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:127
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:116
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:128
+#: tculink/management/commands/tcuserver.py:306
 #: tculink/management/commands/tcuserver.py:319
-#: tculink/management/commands/tcuserver.py:332
 msgid "A/C precondition stopped"
 msgstr "Preacondicionamiento de A/C detenido"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:120
-#: tculink/management/commands/tcuserver.py:324
-#: tculink/management/commands/tcuserver.py:411
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:121
+#: tculink/management/commands/tcuserver.py:311
+#: tculink/management/commands/tcuserver.py:398
 msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
@@ -1367,98 +1431,98 @@ msgstr ""
 "El preacondicionamiento de A/C ha finalizado y se ha desactivado después de "
 "funcionar durante un cierto tiempo."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:122
-#: tculink/management/commands/tcuserver.py:326
-#: tculink/management/commands/tcuserver.py:413
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:123
+#: tculink/management/commands/tcuserver.py:313
+#: tculink/management/commands/tcuserver.py:400
 msgid "A/C precondition finished"
 msgstr "Preacondicionamiento de A/C finalizado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:128
-#: tculink/management/commands/tcuserver.py:333
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:129
+#: tculink/management/commands/tcuserver.py:320
 msgid "A/C preconditioning has been successfully switched off"
 msgstr "El preacondicionamiento de A/C se ha desactivado correctamente"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:132
-#: tculink/management/commands/tcuserver.py:337
-#: tculink/management/commands/tcuserver.py:406
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:133
+#: tculink/management/commands/tcuserver.py:324
+#: tculink/management/commands/tcuserver.py:393
 msgid "A/C precondition notification"
 msgstr "Notificación de preacondicionamiento de A/C"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:133
-#: tculink/management/commands/tcuserver.py:338
-#: tculink/management/commands/tcuserver.py:360
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:134
+#: tculink/management/commands/tcuserver.py:325
+#: tculink/management/commands/tcuserver.py:347
 msgid "A/C preconditioning already switched off"
 msgstr "El preacondicionamiento del A/C ya está apagado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:138
-#: tculink/management/commands/tcuserver.py:344
-#: tculink/management/commands/tcuserver.py:417
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:139
+#: tculink/management/commands/tcuserver.py:331
+#: tculink/management/commands/tcuserver.py:404
 msgid "A/C preconditioning fault"
 msgstr "Fallo del preacondicionamiento del A/C"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:141
-#: tculink/management/commands/tcuserver.py:347
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:142
+#: tculink/management/commands/tcuserver.py:334
 msgid "The vehicle failed to start A/C preconditioning"
 msgstr ""
 "El vehículo falló al iniciar el preacondicionamiento del aire acondicionado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:144
-#: tculink/management/commands/tcuserver.py:350
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:145
+#: tculink/management/commands/tcuserver.py:337
 msgid "The A/C preconditioning has finished with error"
 msgstr "El preacondicionamiento del A/C ha finalizado con error"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:147
-#: tculink/management/commands/tcuserver.py:357
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:148
+#: tculink/management/commands/tcuserver.py:344
 msgid "A/C preconditioning could not be switched off"
 msgstr "El preacondicionamiento del A/C no pudo ser apagado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:172
-#: tculink/management/commands/tcuserver.py:381
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:173
+#: tculink/management/commands/tcuserver.py:368
 msgid "Charging notification"
 msgstr "Notificación de carga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:178
-#: tculink/management/commands/tcuserver.py:387
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:179
+#: tculink/management/commands/tcuserver.py:374
 msgid "Vehicle has finished charging."
 msgstr "El vehículo ha terminado de cargarse."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:179
-#: tculink/management/commands/tcuserver.py:388
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:180
+#: tculink/management/commands/tcuserver.py:375
 msgid "Charge finish notification"
 msgstr "Notificación de finalización de carga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:182
-#: tculink/management/commands/tcuserver.py:391
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:183
+#: tculink/management/commands/tcuserver.py:378
 msgid "Vehicle has finished quick-charging."
 msgstr "El vehículo ha terminado de cargarse rápidamente."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:183
-#: tculink/management/commands/tcuserver.py:392
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:184
+#: tculink/management/commands/tcuserver.py:379
 msgid "Quick-charge finish notification"
 msgstr "Notificación de finalización de carga rápida"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:186
-#: tculink/management/commands/tcuserver.py:395
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:187
+#: tculink/management/commands/tcuserver.py:382
 msgid "Charge interruption notification"
 msgstr "Notificación de interrupción de carga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:189
-#: tculink/management/commands/tcuserver.py:398
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:190
+#: tculink/management/commands/tcuserver.py:385
 msgid "Charging has been stopped due to an interruption"
 msgstr "La carga se ha detenido debido a una interrupción"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:191
-#: tculink/management/commands/tcuserver.py:400
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:192
+#: tculink/management/commands/tcuserver.py:387
 msgid "Quick-charging has been stopped due to an interruption"
 msgstr "La carga rápida se ha detenido debido a una interrupción"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:209
-#: tculink/management/commands/tcuserver.py:440
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:210
+#: tculink/management/commands/tcuserver.py:427
 msgid "Charge start command executed"
 msgstr "Comando de inicio de carga ejecutado"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:210
-#: tculink/management/commands/tcuserver.py:441
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:211
+#: tculink/management/commands/tcuserver.py:428
 msgid ""
 "Charging command has been sent successfully. If vehicle did not start "
 "charging, please check that the charging cable is connected and power is "
@@ -1468,13 +1532,13 @@ msgstr ""
 "cargar, por favor verifica que el cable de carga esté conectado y que haya "
 "energía disponible."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:215
-#: tculink/management/commands/tcuserver.py:444
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:216
+#: tculink/management/commands/tcuserver.py:431
 msgid "Charge start command executed with failure"
 msgstr "Comando de inicio de carga ejecutado con error"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:216
-#: tculink/management/commands/tcuserver.py:445
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:217
+#: tculink/management/commands/tcuserver.py:432
 msgid ""
 "Charging command has been sent successfully, but the vehicle did not start "
 "charging."
@@ -1482,43 +1546,43 @@ msgstr ""
 "El comando de carga se envió correctamente, pero el vehículo no inició la "
 "carga."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:221
-#: tculink/management/commands/tcuserver.py:450
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:222
+#: tculink/management/commands/tcuserver.py:437
 msgid "Charge start failure"
 msgstr "Inicio de carga fallido"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:222
-#: tculink/management/commands/tcuserver.py:451
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:223
+#: tculink/management/commands/tcuserver.py:438
 msgid "Charge start command failed to execute."
 msgstr "Comando de inicio de carga falló al ejecutarse."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:246
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:271
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:247
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblock charge failure"
 msgstr "Desbloquear fallo de carga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:247
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:248
 msgid "Unblocking charge features could not be completed."
 msgstr "Unblocking charge features could not be completed."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:251
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:276
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:252
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
 msgstr "Desbloquear la carga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:252
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
 msgstr "Unblock request sent successfully."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:272
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:273
 msgid "Unblocking charge features failed."
 msgstr "Falló el desbloqueo de las funciones de carga."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Charging has been unblocked successfully."
 msgstr "La carga se ha desbloqueado correctamente."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Failed to unblock charging, CAN Error!"
 msgstr "No se pudo desbloquear la carga, ¡Error CAN!"
 
@@ -1548,22 +1612,22 @@ msgstr ""
 msgid "Received new health report!"
 msgstr "¡Nuevo informe de salud recibido!"
 
-#: tculink/management/commands/tcuserver.py:165
+#: tculink/management/commands/tcuserver.py:152
 msgid "TCU ID does not match with specified ID, please double check!"
 msgstr ""
 "El ID de TCU no coincide con el ID especificado, ¡verifique nuevamente!"
 
-#: tculink/management/commands/tcuserver.py:174
+#: tculink/management/commands/tcuserver.py:161
 msgid "Navi ID does not match with specified ID, please double check!"
 msgstr ""
 "El ID de Navi no coincide con el ID especificado, ¡verifique nuevamente!"
 
-#: tculink/management/commands/tcuserver.py:183
+#: tculink/management/commands/tcuserver.py:170
 msgid "Sim ID does not match with specified ID, please double check!"
 msgstr ""
 "El ID de Sim no coincide con el ID especificado, ¡verifique nuevamente!"
 
-#: tculink/management/commands/tcuserver.py:201
+#: tculink/management/commands/tcuserver.py:188
 msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
@@ -1571,7 +1635,7 @@ msgstr ""
 "Error de autenticación. Falta el nombre de usuario o la contraseña. Inicie "
 "sesión con la unidad de navegación."
 
-#: tculink/management/commands/tcuserver.py:219
+#: tculink/management/commands/tcuserver.py:206
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
@@ -1579,23 +1643,23 @@ msgstr ""
 "Error de autenticación. ¡El nombre de usuario o la contraseña son "
 "incorrectos! Inicie sesión con la unidad de navegación."
 
-#: tculink/management/commands/tcuserver.py:353
-#: tculink/management/commands/tcuserver.py:420
+#: tculink/management/commands/tcuserver.py:340
+#: tculink/management/commands/tcuserver.py:407
 msgid ""
 "The A/C preconditioning is finished and switched off because of an error"
 msgstr ""
 "El preacondicionamiento del A/C ha finalizado y se ha apagado debido a un "
 "error"
 
-#: tculink/management/commands/tcuserver.py:473
+#: tculink/management/commands/tcuserver.py:460
 msgid "Battery heater notification"
 msgstr "Notificación del calentador de la batería"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned on"
 msgstr "El calentador de la batería se ha encendido"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned off"
 msgstr "El calentador de la batería se ha apagado"
 
@@ -1649,13 +1713,13 @@ msgstr ""
 "funcione. No se configurará mensajería automática. Mensaje SMS a enviar "
 "después de emitir un comando en el sitio web: {sms}"
 
-#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:317
+#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:322
 #: ui/templates/ui/landing.html:28 ui/templates/ui/signin.html:9
 msgid "Username"
 msgstr "Nombre de usuario"
 
-#: tculink/sms/monogoto.py:12 ui/forms.py:79 ui/forms.py:81
-#: ui/templates/ui/car_detail.html:318 ui/templates/ui/landing.html:37
+#: tculink/sms/monogoto.py:12 ui/forms.py:87 ui/forms.py:89
+#: ui/templates/ui/car_detail.html:323 ui/templates/ui/landing.html:37
 #: ui/templates/ui/signin.html:13
 msgid "Password"
 msgstr "Contraseña"
@@ -1742,71 +1806,77 @@ msgstr ""
 "Se enviará una solicitud POST a la URL del webhook especificada cuando sea "
 "necesario."
 
-#: ui/decorators.py:52 ui/views.py:504 ui/views.py:531 ui/views.py:567
+#: ui/decorators.py:60 ui/views.py:564 ui/views.py:591 ui/views.py:627
 msgid "Code is not valid!"
 msgstr "¡El código no es válido!"
 
-#: ui/forms.py:19 ui/forms.py:34 ui/templates/ui/car_detail.html:542
+#: ui/forms.py:26 ui/forms.py:42 ui/templates/ui/car_detail.html:553
 msgid "Nickname"
 msgstr "Apodo"
 
-#: ui/forms.py:20
+#: ui/forms.py:27
 msgid "Disable TCU authentication"
 msgstr "Desactivar autenticación del TCU"
 
-#: ui/forms.py:21 ui/templates/ui/car_detail.html:597
+#: ui/forms.py:28 ui/templates/ui/car_detail.html:608
 msgid "Show calculated battery percentage"
 msgstr "Mostrar porcentaje de batería calculado"
 
-#: ui/forms.py:22
+#: ui/forms.py:29
 msgid "HMAC Key"
 msgstr "Clave HMAC"
 
-#: ui/forms.py:59 ui/templates/ui/reset_password.html:26
+#: ui/forms.py:30
+#, fuzzy
+#| msgid "ABRP Error"
+msgid "ABRP Token"
+msgstr "Error ABRP"
+
+#: ui/forms.py:67 ui/templates/ui/reset_password.html:26
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: ui/forms.py:60
+#: ui/forms.py:68
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: ui/forms.py:61
+#: ui/forms.py:69
 msgid "Imperial Units"
 msgstr "Unidades imperiales"
 
-#: ui/forms.py:62
+#: ui/forms.py:70
 msgid "Timezone"
 msgstr "Zona horaria"
 
-#: ui/forms.py:80
+#: ui/forms.py:88
 msgid "Password Confirmation"
 msgstr "Confirmación de contraseña"
 
-#: ui/forms.py:108
+#: ui/forms.py:116
 msgid "Can include only letters, numbers, dashes, dots and underscores"
 msgstr "Solo puede incluir letras, números, guiones, puntos y guiones bajos"
 
-#: ui/forms.py:109
+#: ui/forms.py:117
 msgid "This password is used for signing in to your account inside the car"
 msgstr ""
 "Esta contraseña se usa para iniciar sesión en tu cuenta dentro del coche"
 
-#: ui/forms.py:114
+#: ui/forms.py:122
 msgid "Recipient email"
 msgstr "Correo electrónico del destinatario"
 
-#: ui/forms.py:115
+#: ui/forms.py:123
 msgid ""
 "The new owner must sign in with an account that uses this email address."
 msgstr ""
 "El nuevo propietario deberá iniciar sesión con una cuenta que utilice esta "
 "dirección de correo electrónico."
 
-#: ui/forms.py:116
+#: ui/forms.py:124
 msgid "Keep history"
 msgstr "Conservar la historia"
 
-#: ui/forms.py:117
+#: ui/forms.py:125
 msgid ""
 "Let the new owner see your alerts, trips, charges, probe data, saved "
 "locations, routes and timers for this car. If unchecked, they are deleted "
@@ -1816,7 +1886,31 @@ msgstr ""
 "sondeo, ubicaciones guardadas, rutas y temporizadores de este vehículo. Si "
 "no está marcada esta opción, se eliminarán al transferir el vehículo."
 
+#: ui/forms.py:155
+msgid "Must be after the start date."
+msgstr ""
+
+#: ui/serializers.py:199
+msgid "Vehicle not found or insufficient permissions"
+msgstr ""
+
+#: ui/templates/404.html:5 ui/templates/404.html:10
+msgid "404 Not Found"
+msgstr ""
+
+#: ui/templates/404.html:11
+msgid "Requested resource was not found."
+msgstr ""
+
+#: ui/templates/404.html:12 ui/templates/ui/probeviewer/main.html:59
+#: ui/templates/ui/probeviewer/trip.html:16
+#: ui/templates/ui/shared_access_list.html:9
+#: ui/templates/ui/signin_otp_re.html:18
+msgid "Back"
+msgstr "Atrás"
+
 #: ui/templates/emails/car_transfer.txt:1
+#: ui/templates/emails/new_shared_access.txt:1
 msgid "Hi!"
 msgstr "¡Hola!"
 
@@ -1848,51 +1942,72 @@ msgid "If you weren't expecting this, you can ignore this email."
 msgstr "Si no esperabas esto, puedes ignorar este correo electrónico."
 
 #: ui/templates/emails/car_transfer.txt:13
+#: ui/templates/emails/new_shared_access.txt:7
 msgid "Sincerely,"
 msgstr "Atentamente,"
 
-#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:73
+#: ui/templates/emails/new_shared_access.txt:3
+#, python-format
+msgid ""
+"We're letting you know, that a new shared access invitation was created for "
+"vehicle \"%(car)s\" (VIN %(vin)s)."
+msgstr ""
+
+#: ui/templates/emails/new_shared_access.txt:5
+msgid ""
+"If you didn't create this invitation, please take immediate action to secure "
+"your account, such as changing your password and enabling two-factor "
+"authentication."
+msgstr ""
+
+#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:76
 #: ui/templates/ui/car_list.html:19 ui/templates/ui/car_transfer.html:16
 #: ui/templates/ui/car_transfer_create.html:17
 #: ui/templates/ui/change_carwings_password.html:18
 #: ui/templates/ui/change_command_pin.html:18
 #: ui/templates/ui/change_password.html:18
-#: ui/templates/ui/probeviewer/main.html:78
+#: ui/templates/ui/probeviewer/main.html:80
 #: ui/templates/ui/probeviewer/trip.html:108
 #: ui/templates/ui/reset_password_confirm.html:35
 #: ui/templates/ui/setup/step2.html:14 ui/templates/ui/setup/step3.html:14
 #: ui/templates/ui/setup/step4.html:14
+#: ui/templates/ui/shared_access_grant.html:16
+#: ui/templates/ui/shared_access_list.html:33
 msgid "Notice"
 msgstr "Aviso"
 
-#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:74
+#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:77
 #: ui/templates/ui/car_list.html:20 ui/templates/ui/car_transfer.html:17
 #: ui/templates/ui/car_transfer_create.html:18
 #: ui/templates/ui/change_carwings_password.html:19
 #: ui/templates/ui/change_command_pin.html:19
 #: ui/templates/ui/change_password.html:19
-#: ui/templates/ui/probeviewer/main.html:79
+#: ui/templates/ui/probeviewer/main.html:81
 #: ui/templates/ui/probeviewer/trip.html:109
 #: ui/templates/ui/reset_password_confirm.html:36
 #: ui/templates/ui/setup/step2.html:15 ui/templates/ui/setup/step3.html:15
 #: ui/templates/ui/setup/step4.html:15
+#: ui/templates/ui/shared_access_grant.html:17
+#: ui/templates/ui/shared_access_list.html:34
 msgid "Warning"
 msgstr "Advertencia"
 
-#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:79
-#: ui/templates/ui/car_detail.html:700 ui/templates/ui/car_detail.html:719
-#: ui/templates/ui/car_detail.html:753 ui/templates/ui/car_detail.html:797
+#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:82
+#: ui/templates/ui/car_detail.html:727 ui/templates/ui/car_detail.html:746
+#: ui/templates/ui/car_detail.html:780 ui/templates/ui/car_detail.html:824
 #: ui/templates/ui/car_list.html:25 ui/templates/ui/car_transfer.html:22
 #: ui/templates/ui/car_transfer_create.html:23
 #: ui/templates/ui/change_carwings_password.html:24
 #: ui/templates/ui/change_command_pin.html:24
 #: ui/templates/ui/change_password.html:24
-#: ui/templates/ui/probeviewer/main.html:84
+#: ui/templates/ui/probeviewer/main.html:86
 #: ui/templates/ui/probeviewer/trip.html:114
 #: ui/templates/ui/reset_password_confirm.html:20
 #: ui/templates/ui/reset_password_confirm.html:41
 #: ui/templates/ui/setup/step2.html:20 ui/templates/ui/setup/step3.html:20
 #: ui/templates/ui/setup/step4.html:20
+#: ui/templates/ui/shared_access_grant.html:22
+#: ui/templates/ui/shared_access_list.html:39
 #: ui/templates/ui/snippets/security.html:12
 #: ui/templates/ui/snippets/security.html:49
 msgid "Close"
@@ -1942,11 +2057,12 @@ msgstr "Desactivar la autenticación de dos factores"
 msgid "Enable 2FA"
 msgstr "Activar la autenticación de dos factores"
 
-#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:432
-#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:683
-#: ui/templates/ui/car_detail.html:782 ui/templates/ui/car_detail.html:881
+#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:442
+#: ui/templates/ui/car_detail.html:512 ui/templates/ui/car_detail.html:710
+#: ui/templates/ui/car_detail.html:809 ui/templates/ui/car_detail.html:908
 #: ui/templates/ui/setup/step2.html:50 ui/templates/ui/setup/step3.html:36
 #: ui/templates/ui/setup/step4.html:63
+#: ui/templates/ui/shared_access_form.html:34
 #: ui/templates/ui/snippets/security.html:33
 msgid "Save"
 msgstr "Guardar"
@@ -1990,459 +2106,486 @@ msgstr "Editor VFlash"
 msgid "Back to cars"
 msgstr "Volver a los coches"
 
-#: ui/templates/ui/car_detail.html:41 ui/templates/ui/car_detail.html:1442
-#: ui/templates/ui/car_detail.html:1452 ui/templates/ui/car_list.html:64
+#: ui/templates/ui/car_detail.html:28 ui/templates/ui/car_detail.html:112
+#: ui/templates/ui/car_list.html:42 ui/templates/ui/shared_access_grant.html:4
+#: ui/templates/ui/shared_access_grant.html:8
+#: ui/templates/ui/shared_access_list.html:4
+#: ui/templates/ui/shared_access_list.html:15
+#, fuzzy
+#| msgid "Success"
+msgid "Shared Access"
+msgstr "Éxito"
+
+#: ui/templates/ui/car_detail.html:42 ui/templates/ui/car_detail.html:1504
+#: ui/templates/ui/car_detail.html:1514 ui/templates/ui/car_list.html:65
 msgid "Last connected"
 msgstr "Última conexión"
 
-#: ui/templates/ui/car_detail.html:61
+#: ui/templates/ui/car_detail.html:64
 msgid "Send command"
 msgstr "Enviar comando"
 
-#: ui/templates/ui/car_detail.html:96 ui/templates/ui/car_detail.html:123
+#: ui/templates/ui/car_detail.html:99 ui/templates/ui/car_detail.html:127
 msgid "Overview"
 msgstr "Resumen"
 
-#: ui/templates/ui/car_detail.html:97
+#: ui/templates/ui/car_detail.html:100
 msgid "EV Status"
 msgstr "Estado del vehículo eléctrico"
 
-#: ui/templates/ui/car_detail.html:98 ui/templates/ui/car_detail.html:252
+#: ui/templates/ui/car_detail.html:101 ui/templates/ui/car_detail.html:256
 msgid "Timers"
 msgstr "Temporizadores"
 
-#: ui/templates/ui/car_detail.html:99
+#: ui/templates/ui/car_detail.html:102
 msgid "Vehicle journal"
 msgstr "Diario del vehículo"
 
-#: ui/templates/ui/car_detail.html:100 ui/templates/ui/car_detail.html:891
+#: ui/templates/ui/car_detail.html:103 ui/templates/ui/car_detail.html:918
 msgid "Location"
 msgstr "Ubicación"
 
-#: ui/templates/ui/car_detail.html:102
-msgid "New!"
-msgstr "¡Nuevo!"
-
-#: ui/templates/ui/car_detail.html:104
+#: ui/templates/ui/car_detail.html:107
 msgid "Recent Alerts"
 msgstr "Alertas recientes"
 
-#: ui/templates/ui/car_detail.html:105
+#: ui/templates/ui/car_detail.html:108
 msgid "Route Planner"
 msgstr "Planificador de rutas"
 
-#: ui/templates/ui/car_detail.html:107
+#: ui/templates/ui/car_detail.html:110
 msgid "Basic Info"
 msgstr "Información básica"
 
-#: ui/templates/ui/car_detail.html:108
+#: ui/templates/ui/car_detail.html:111
 #: ui/templates/ui/ficosa/configuration.html:5
 msgid "TCU Configuration"
 msgstr "Configuración del TCU"
 
-#: ui/templates/ui/car_detail.html:109 ui/templates/ui/car_detail.html:530
+#: ui/templates/ui/car_detail.html:112
+msgid "New!"
+msgstr "¡Nuevo!"
+
+#: ui/templates/ui/car_detail.html:113 ui/templates/ui/car_detail.html:541
 msgid "Settings"
 msgstr "Configuraciones"
 
-#: ui/templates/ui/car_detail.html:130 ui/templates/ui/car_detail.html:344
+#: ui/templates/ui/car_detail.html:134 ui/templates/ui/car_detail.html:349
 msgid "Range (AC On)"
 msgstr "Autonomía (A/C encendido)"
 
-#: ui/templates/ui/car_detail.html:135 ui/templates/ui/car_detail.html:345
+#: ui/templates/ui/car_detail.html:139 ui/templates/ui/car_detail.html:350
 msgid "Range (AC Off)"
 msgstr "Autonomía (A/C apagado)"
 
-#: ui/templates/ui/car_detail.html:141 ui/templates/ui/car_detail.html:144
-#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:145 ui/templates/ui/car_detail.html:148
+#: ui/templates/ui/car_detail.html:345 ui/templates/ui/car_detail.html:346
 msgid "State of Charge"
 msgstr "Estado de carga"
 
-#: ui/templates/ui/car_detail.html:144 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:148 ui/templates/ui/car_detail.html:346
 msgid "Nominal"
 msgstr "Nominal"
 
-#: ui/templates/ui/car_detail.html:161
+#: ui/templates/ui/car_detail.html:165
 msgid "EMPTY"
 msgstr "VACÍO"
 
-#: ui/templates/ui/car_detail.html:162
+#: ui/templates/ui/car_detail.html:166
 msgid "FULL"
 msgstr "LLENO"
 
-#: ui/templates/ui/car_detail.html:167 ui/templates/ui/car_detail.html:334
-#: ui/templates/ui/car_detail.html:335 ui/templates/ui/car_detail.html:337
+#: ui/templates/ui/car_detail.html:171 ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:342
 msgid "Charge time"
 msgstr "Tiempo de carga"
 
-#: ui/templates/ui/car_detail.html:175
+#: ui/templates/ui/car_detail.html:179
 msgid "Charge Cable"
 msgstr "Cable de carga"
 
-#: ui/templates/ui/car_detail.html:180
+#: ui/templates/ui/car_detail.html:184
 msgid "Plugged In,Unplugged"
 msgstr "Conectado,Desconectado"
 
-#: ui/templates/ui/car_detail.html:182 ui/templates/ui/car_detail.html:1341
+#: ui/templates/ui/car_detail.html:186 ui/templates/ui/car_detail.html:1404
 msgid "No Power"
 msgstr "Sin energía"
 
-#: ui/templates/ui/car_detail.html:189
+#: ui/templates/ui/car_detail.html:193
 msgid "Car status"
 msgstr "Estado del coche"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:195
-#: ui/templates/ui/car_detail.html:1347 ui/templates/ui/car_detail.html:1349
-#: ui/templates/ui/car_detail.html:1367
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:199
+#: ui/templates/ui/car_detail.html:1410 ui/templates/ui/car_detail.html:1412
+#: ui/templates/ui/car_detail.html:1430
 msgid "On"
 msgstr "Encendido"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:1347
-#: ui/templates/ui/car_detail.html:1415
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:1410
+#: ui/templates/ui/car_detail.html:1479
 msgid "Parked"
 msgstr "Estacionado"
 
-#: ui/templates/ui/car_detail.html:195 ui/templates/ui/car_detail.html:1349
+#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1412
 msgid "Driving"
 msgstr "Conduciendo"
 
-#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1353
-#: ui/templates/ui/probeviewer/main.html:504
-#: ui/templates/ui/probeviewer/main.html:578
+#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:1416
+#: ui/templates/ui/probeviewer/main.html:506
+#: ui/templates/ui/probeviewer/main.html:580
 msgid "Charging finished"
 msgstr "Carga finalizada"
 
-#: ui/templates/ui/car_detail.html:201 ui/templates/ui/car_detail.html:1355
+#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:1418
 msgid "Charging interrupted"
 msgstr "Carga interrumpida"
 
-#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:348
-#: ui/templates/ui/car_detail.html:1357
+#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:353
+#: ui/templates/ui/car_detail.html:1420
 msgid "Charging"
 msgstr "Cargando"
 
-#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:353
-#: ui/templates/ui/car_detail.html:1359
+#: ui/templates/ui/car_detail.html:209 ui/templates/ui/car_detail.html:358
+#: ui/templates/ui/car_detail.html:1422
 msgid "Battery heater active"
 msgstr "Calentador de batería activo"
 
-#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:1361
-#: ui/templates/ui/car_detail.html:1367
+#: ui/templates/ui/car_detail.html:211 ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1430
 msgid "Off"
 msgstr "Apagado"
 
-#: ui/templates/ui/car_detail.html:214
+#: ui/templates/ui/car_detail.html:218
 msgid "AC Status"
 msgstr "Estado del aire acondicionado"
 
-#: ui/templates/ui/car_detail.html:216
+#: ui/templates/ui/car_detail.html:220
 msgid "On,Off"
 msgstr "Encendido,Apagado"
 
-#: ui/templates/ui/car_detail.html:225 ui/templates/ui/car_detail.html:324
-#: ui/templates/ui/car_detail.html:357 ui/templates/ui/car_detail.html:379
+#: ui/templates/ui/car_detail.html:229 ui/templates/ui/car_detail.html:329
+#: ui/templates/ui/car_detail.html:362 ui/templates/ui/car_detail.html:387
 #: ui/templates/ui/ficosa/veh_health.html:29
-#: ui/templates/ui/probeviewer/main.html:173
-#: ui/templates/ui/probeviewer/main.html:201
+#: ui/templates/ui/probeviewer/main.html:175
+#: ui/templates/ui/probeviewer/main.html:203
 msgid "Last Updated"
 msgstr "Última actualización"
 
-#: ui/templates/ui/car_detail.html:234
-#: ui/templates/ui/probeviewer/main.html:129
+#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/probeviewer/main.html:131
 msgid "Odometer"
 msgstr "Odómetro"
 
-#: ui/templates/ui/car_detail.html:235
+#: ui/templates/ui/car_detail.html:239
 msgid "Navi version"
 msgstr "Versión del sistema de navegación"
 
-#: ui/templates/ui/car_detail.html:236
+#: ui/templates/ui/car_detail.html:240
 msgid "Map version"
 msgstr "Versión de mapas"
 
-#: ui/templates/ui/car_detail.html:237
+#: ui/templates/ui/car_detail.html:241
 msgid "TCU version (from navi)"
 msgstr "Versión del TCU (desde navegación)"
 
-#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/car_detail.html:242
 msgid "TCU version (from TCU)"
 msgstr "Versión del TCU (desde TCU)"
 
-#: ui/templates/ui/car_detail.html:239 ui/templates/ui/car_detail.html:240
-#: ui/templates/ui/car_detail.html:241 ui/templates/ui/car_detail.html:242
+#: ui/templates/ui/car_detail.html:243 ui/templates/ui/car_detail.html:244
+#: ui/templates/ui/car_detail.html:245 ui/templates/ui/car_detail.html:246
 msgid "Vehicle Code"
 msgstr "Código del vehículo"
 
-#: ui/templates/ui/car_detail.html:246
+#: ui/templates/ui/car_detail.html:250
 msgid "Last Connection"
 msgstr "Última conexión"
 
-#: ui/templates/ui/car_detail.html:252 ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:256 ui/templates/ui/car_detail.html:397
 #: ui/templates/ui/car_list.html:33
 msgid "Add"
 msgstr "Añadir"
 
-#: ui/templates/ui/car_detail.html:261
+#: ui/templates/ui/car_detail.html:265
 msgid "Mon"
 msgstr "Lun"
 
-#: ui/templates/ui/car_detail.html:264
+#: ui/templates/ui/car_detail.html:268
 msgid "Tue"
 msgstr "Mar"
 
-#: ui/templates/ui/car_detail.html:267
+#: ui/templates/ui/car_detail.html:271
 msgid "Wed"
 msgstr "Mié"
 
-#: ui/templates/ui/car_detail.html:270
+#: ui/templates/ui/car_detail.html:274
 msgid "Thu"
 msgstr "Jue"
 
-#: ui/templates/ui/car_detail.html:273
+#: ui/templates/ui/car_detail.html:277
 msgid "Fri"
 msgstr "Vie"
 
-#: ui/templates/ui/car_detail.html:276
+#: ui/templates/ui/car_detail.html:280
 msgid "Sat"
 msgstr "Sáb"
 
-#: ui/templates/ui/car_detail.html:279
+#: ui/templates/ui/car_detail.html:283
 msgid "Sun"
 msgstr "Dom"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "Last run"
 msgstr "Último tiempo"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "result"
 msgstr "resultado"
 
-#: ui/templates/ui/car_detail.html:288 ui/templates/ui/car_detail.html:397
-#: ui/templates/ui/car_detail.html:1791 ui/templates/ui/car_detail.html:2735
+#: ui/templates/ui/car_detail.html:292 ui/templates/ui/car_detail.html:407
+#: ui/templates/ui/car_detail.html:1867 ui/templates/ui/car_detail.html:2813
+#: ui/templates/ui/shared_access_list.html:71
 msgid "Edit"
 msgstr "Edit"
 
-#: ui/templates/ui/car_detail.html:294 ui/templates/ui/car_detail.html:403
-#: ui/templates/ui/car_detail.html:1796 ui/templates/ui/car_detail.html:2740
+#: ui/templates/ui/car_detail.html:298 ui/templates/ui/car_detail.html:413
+#: ui/templates/ui/car_detail.html:1872 ui/templates/ui/car_detail.html:2818
+#: ui/templates/ui/shared_access_confirm_delete.html:18
+#: ui/templates/ui/shared_access_list.html:69
 msgid "Delete"
 msgstr "Delete"
 
-#: ui/templates/ui/car_detail.html:300 ui/templates/ui/car_detail.html:2682
+#: ui/templates/ui/car_detail.html:304 ui/templates/ui/car_detail.html:2760
 msgid "No timers added"
 msgstr "No se han añadido temporizadores"
 
-#: ui/templates/ui/car_detail.html:304
+#: ui/templates/ui/car_detail.html:308
 msgid "Note: Times are shown in local local timezone"
 msgstr "Nota: Los horarios se muestran en la zona horaria local"
 
-#: ui/templates/ui/car_detail.html:315
+#: ui/templates/ui/car_detail.html:320
 msgid "PPP Dial Code"
 msgstr "Código de marcación PPP"
 
-#: ui/templates/ui/car_detail.html:321
+#: ui/templates/ui/car_detail.html:326
 msgid "Server"
 msgstr "Servidor"
 
-#: ui/templates/ui/car_detail.html:322
+#: ui/templates/ui/car_detail.html:327
 msgid "Proxy"
 msgstr "Proxy"
 
-#: ui/templates/ui/car_detail.html:323
+#: ui/templates/ui/car_detail.html:328
 msgid "Connection Type"
 msgstr "Tipo de conexión"
 
-#: ui/templates/ui/car_detail.html:332
+#: ui/templates/ui/car_detail.html:337
 msgid "Car on"
 msgstr "Coche encendido"
 
-#: ui/templates/ui/car_detail.html:332 ui/templates/ui/car_detail.html:336
-#: ui/templates/ui/car_detail.html:346 ui/templates/ui/car_detail.html:347
-#: ui/templates/ui/car_detail.html:348 ui/templates/ui/car_detail.html:349
-#: ui/templates/ui/car_detail.html:350 ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:337 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:351 ui/templates/ui/car_detail.html:352
 #: ui/templates/ui/car_detail.html:353 ui/templates/ui/car_detail.html:354
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:355 ui/templates/ui/car_detail.html:357
+#: ui/templates/ui/car_detail.html:358 ui/templates/ui/car_detail.html:359
+#: ui/templates/ui/car_detail.html:385
 msgid "Yes,No"
 msgstr "Sí,No"
 
-#: ui/templates/ui/car_detail.html:333
+#: ui/templates/ui/car_detail.html:338
 msgid "Gear"
 msgstr "Marcha"
 
-#: ui/templates/ui/car_detail.html:336
+#: ui/templates/ui/car_detail.html:341
 msgid "6kW OBC exists"
 msgstr "Existe un cargador integrado de 6 kW"
 
-#: ui/templates/ui/car_detail.html:338
+#: ui/templates/ui/car_detail.html:343
 msgid "Charge bars"
 msgstr "Barras de carga"
 
-#: ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:344
 #: ui/templates/ui/probeviewer/trip.html:237
 msgid "Capacity bars"
 msgstr "Barras de capacidad"
 
-#: ui/templates/ui/car_detail.html:340
+#: ui/templates/ui/car_detail.html:345
 msgid "Display"
 msgstr "Pantalla"
 
-#: ui/templates/ui/car_detail.html:342
+#: ui/templates/ui/car_detail.html:347
 msgid "State of Health"
 msgstr "Estado de salud"
 
-#: ui/templates/ui/car_detail.html:343
+#: ui/templates/ui/car_detail.html:348
 msgid "Remaining kWh"
 msgstr "kWh restantes"
 
-#: ui/templates/ui/car_detail.html:346
+#: ui/templates/ui/car_detail.html:351
 msgid "Plugged in"
 msgstr "Conectado"
 
-#: ui/templates/ui/car_detail.html:347
+#: ui/templates/ui/car_detail.html:352
 msgid "Power Available"
 msgstr "Energía disponible"
 
-#: ui/templates/ui/car_detail.html:349
+#: ui/templates/ui/car_detail.html:354
 msgid "Quick-charging"
 msgstr "Carga rápida"
 
-#: ui/templates/ui/car_detail.html:350
+#: ui/templates/ui/car_detail.html:355
 msgid "Preconditioning (A/C)"
 msgstr "Preacondicionamiento (A/C)"
 
-#: ui/templates/ui/car_detail.html:351
+#: ui/templates/ui/car_detail.html:356
 msgid "GIDs remaining"
 msgstr "GIDs restantes"
 
-#: ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:357
 msgid "Battery heater exists"
 msgstr "Existe calentador de batería"
 
-#: ui/templates/ui/car_detail.html:354
+#: ui/templates/ui/car_detail.html:359
 msgid "Battery Lease Contract's Charging Block Active"
 msgstr "Bloque de carga del contrato de arrendamiento de la batería activo"
 
-#: ui/templates/ui/car_detail.html:355
+#: ui/templates/ui/car_detail.html:360
 msgid "Cabin Temperature"
 msgstr "Temperatura del habitáculo"
 
-#: ui/templates/ui/car_detail.html:356
+#: ui/templates/ui/car_detail.html:361
 msgid "Counter"
 msgstr "Contador"
 
-#: ui/templates/ui/car_detail.html:364
+#: ui/templates/ui/car_detail.html:370
 msgid "Send location to car"
 msgstr "Enviar punto del mapa al coche"
 
-#: ui/templates/ui/car_detail.html:366 ui/templates/ui/car_detail.html:420
-#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:2034
+#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:430
+#: ui/templates/ui/car_detail.html:439 ui/templates/ui/car_detail.html:2112
 msgid "Search for locations or enter google/apple maps link"
 msgstr "Buscar ubicaciones o ingresar enlace de Google/Apple Maps"
 
-#: ui/templates/ui/car_detail.html:370 ui/templates/ui/car_detail.html:1457
+#: ui/templates/ui/car_detail.html:376 ui/templates/ui/car_detail.html:1520
 msgid "Last shared location"
 msgstr "Último punto del mapa compartido"
 
-#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:1459
+#: ui/templates/ui/car_detail.html:378 ui/templates/ui/car_detail.html:1522
 msgid "No past shared location"
 msgstr "No hay puntos del mapa compartidos anteriormente"
 
-#: ui/templates/ui/car_detail.html:375
+#: ui/templates/ui/car_detail.html:381
 #: ui/templates/ui/ficosa/configuration.html:27
 msgid "Send"
 msgstr "Enviar"
 
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:385
 msgid "At Home"
 msgstr "En casa"
 
-#: ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:386
+msgid "Coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:389
+msgid "Copy coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:390
+msgid "Walk to car in Google Maps"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:397
 msgid "Route plans"
 msgstr "Route plans"
 
-#: ui/templates/ui/car_detail.html:409 ui/templates/ui/car_detail.html:1774
+#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:1850
 msgid "No route plans added"
 msgstr "No se agregaron planes de ruta"
 
-#: ui/templates/ui/car_detail.html:414
+#: ui/templates/ui/car_detail.html:424
 msgid "Add/Edit a route plan"
 msgstr "Add/Edit a route plan"
 
-#: ui/templates/ui/car_detail.html:416
+#: ui/templates/ui/car_detail.html:426
 msgid "Name of the plan"
 msgstr "Nombre del plan"
 
-#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:704
+#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:731
 msgid "Starting point"
 msgstr "Punto de partida"
 
-#: ui/templates/ui/car_detail.html:426
+#: ui/templates/ui/car_detail.html:436
 msgid "Add waypoint"
 msgstr "Añadir punto de ruta"
 
-#: ui/templates/ui/car_detail.html:428 ui/templates/ui/car_detail.html:705
+#: ui/templates/ui/car_detail.html:438 ui/templates/ui/car_detail.html:732
 msgid "Destination point"
 msgstr "Punto de destino"
 
-#: ui/templates/ui/car_detail.html:433
+#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/shared_access_confirm_delete.html:21
+#: ui/templates/ui/shared_access_form.html:37
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/car_detail.html:453
 msgid "Favorite channels"
 msgstr "Canales favoritos"
 
-#: ui/templates/ui/car_detail.html:452 ui/templates/ui/car_detail.html:453
-#: ui/templates/ui/car_detail.html:454 ui/templates/ui/car_detail.html:455
-#: ui/templates/ui/car_detail.html:456 ui/templates/ui/car_detail.html:457
-#: ui/templates/ui/car_detail.html:458 ui/templates/ui/car_detail.html:461
 #: ui/templates/ui/car_detail.html:462 ui/templates/ui/car_detail.html:463
 #: ui/templates/ui/car_detail.html:464 ui/templates/ui/car_detail.html:465
 #: ui/templates/ui/car_detail.html:466 ui/templates/ui/car_detail.html:467
-#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:2260
+#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:471
+#: ui/templates/ui/car_detail.html:472 ui/templates/ui/car_detail.html:473
+#: ui/templates/ui/car_detail.html:474 ui/templates/ui/car_detail.html:475
+#: ui/templates/ui/car_detail.html:476 ui/templates/ui/car_detail.html:477
+#: ui/templates/ui/car_detail.html:478 ui/templates/ui/car_detail.html:2338
 msgid "No selected channel"
 msgstr "Ningún canal seleccionado"
 
-#: ui/templates/ui/car_detail.html:474
+#: ui/templates/ui/car_detail.html:484
 msgid "Custom channels"
 msgstr "Mis canales"
 
-#: ui/templates/ui/car_detail.html:482 ui/templates/ui/car_detail.html:483
-#: ui/templates/ui/car_detail.html:484 ui/templates/ui/car_detail.html:485
-#: ui/templates/ui/car_detail.html:486 ui/templates/ui/car_detail.html:487
-#: ui/templates/ui/car_detail.html:488 ui/templates/ui/car_detail.html:489
 #: ui/templates/ui/car_detail.html:492 ui/templates/ui/car_detail.html:493
 #: ui/templates/ui/car_detail.html:494 ui/templates/ui/car_detail.html:495
 #: ui/templates/ui/car_detail.html:496 ui/templates/ui/car_detail.html:497
 #: ui/templates/ui/car_detail.html:498 ui/templates/ui/car_detail.html:499
-#: ui/templates/ui/car_detail.html:2336
+#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:503
+#: ui/templates/ui/car_detail.html:504 ui/templates/ui/car_detail.html:505
+#: ui/templates/ui/car_detail.html:506 ui/templates/ui/car_detail.html:507
+#: ui/templates/ui/car_detail.html:508 ui/templates/ui/car_detail.html:509
+#: ui/templates/ui/car_detail.html:2414
 msgid "No content"
 msgstr "Sin contenido"
 
-#: ui/templates/ui/car_detail.html:511
+#: ui/templates/ui/car_detail.html:522
 msgid "Type"
 msgstr "Tipo"
 
-#: ui/templates/ui/car_detail.html:512
+#: ui/templates/ui/car_detail.html:523
 msgid "Timestamp"
 msgstr "Marca de tiempo"
 
-#: ui/templates/ui/car_detail.html:513
+#: ui/templates/ui/car_detail.html:524
 msgid "Additional Data"
 msgstr "Datos adicionales"
 
-#: ui/templates/ui/car_detail.html:537
+#: ui/templates/ui/car_detail.html:548
 msgid "Car Identification"
 msgstr "Identificación del automóvil"
 
-#: ui/templates/ui/car_detail.html:560
+#: ui/templates/ui/car_detail.html:571
 msgid "Leave empty to use default key"
 msgstr "Dejar vacío para usar la clave predeterminada"
 
-#: ui/templates/ui/car_detail.html:568
+#: ui/templates/ui/car_detail.html:579
 msgid "Skip authentication from TCU"
 msgstr "Omitir autenticación desde el TCU"
 
-#: ui/templates/ui/car_detail.html:569
+#: ui/templates/ui/car_detail.html:580
 msgid ""
 "On AZE0 (2013) and newer LEAFs, username and password inserted to navi are "
 "not saved due to an error. In this case, check this box to skip the "
@@ -2452,19 +2595,19 @@ msgstr ""
 "insertados en el sistema de navegación no se guardan debido a un error. En "
 "este caso, marca esta casilla para omitir la autenticación"
 
-#: ui/templates/ui/car_detail.html:577
+#: ui/templates/ui/car_detail.html:588
 msgid "Battery & vehicle"
 msgstr "Batería y vehículo"
 
-#: ui/templates/ui/car_detail.html:582
+#: ui/templates/ui/car_detail.html:593
 msgid "Car color"
 msgstr "Color del coche"
 
-#: ui/templates/ui/car_detail.html:590
+#: ui/templates/ui/car_detail.html:601
 msgid "Maximum GIDs value"
 msgstr "Valor máximo de GIDs"
 
-#: ui/templates/ui/car_detail.html:592
+#: ui/templates/ui/car_detail.html:603
 #, python-format
 msgid ""
 "OpenCARWINGS will try to auto-detect your battery size and fill this field. "
@@ -2475,7 +2618,7 @@ msgstr ""
 "completar este campo. Para coches con batería cambiada/reemplazada, ingresa "
 "la cantidad máxima de GIDs cuando la batería es nueva (SoH 100%%)."
 
-#: ui/templates/ui/car_detail.html:598
+#: ui/templates/ui/car_detail.html:609
 msgid ""
 "On AZE0 (>2013) generation cars, it is possible to see available battery "
 "capacity in percentage. For ZE0, such feature was never implemented. By "
@@ -2487,311 +2630,343 @@ msgstr ""
 "implementó. Al habilitar esta opción, se calculará el valor porcentual de "
 "'pantalla', que puede no ser preciso."
 
-#: ui/templates/ui/car_detail.html:606
+#: ui/templates/ui/car_detail.html:617
 msgid "Refresh intervals"
 msgstr "Intervalos de actualización"
 
-#: ui/templates/ui/car_detail.html:611
+#: ui/templates/ui/car_detail.html:622
 msgid "Periodic data refresh interval"
 msgstr "Intervalo de actualización periódica de datos"
 
-#: ui/templates/ui/car_detail.html:619
+#: ui/templates/ui/car_detail.html:630
 msgid "Periodic data refresh interval (while driving or charging)"
 msgstr ""
 "Intervalo de actualización periódica de datos (mientras conduces o cargas)"
 
-#: ui/templates/ui/car_detail.html:631 ui/templates/ui/setup/step4.html:29
+#: ui/templates/ui/car_detail.html:642 ui/templates/ui/setup/step4.html:29
 msgid "SMS provider"
 msgstr "Proveedor de SMS"
 
-#: ui/templates/ui/car_detail.html:669
+#: ui/templates/ui/car_detail.html:680
+msgid "3rd-party services"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:686
+msgid "Leave this value empty to disable ABRP integration."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:687
+msgid ""
+"Data from OpenCARWINGS will be sent to ABRP. ABRP User Token can be found in "
+"ABRP APP, Live Data > Edit connections > Custom connection."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:695
 msgid "Transfer ownership"
 msgstr "Transferencia de propiedad"
 
-#: ui/templates/ui/car_detail.html:674
+#: ui/templates/ui/car_detail.html:700
 #, python-format
 msgid "A transfer link for %(email)s is waiting to be used."
 msgstr ""
 "Hay un enlace de transferencia para %(email)s esperando a ser utilizado."
 
-#: ui/templates/ui/car_detail.html:676
+#: ui/templates/ui/car_detail.html:702
 msgid "Send the new owner a link that moves the car to their account."
 msgstr ""
 "Envía al nuevo propietario un enlace para transferir el coche a su cuenta."
 
-#: ui/templates/ui/car_detail.html:678
+#: ui/templates/ui/car_detail.html:704
 msgid "Manage transfer"
 msgstr "Gestionar la transferencia"
 
-#: ui/templates/ui/car_detail.html:678
+#: ui/templates/ui/car_detail.html:704
 msgid "Transfer this car"
 msgstr "Transferir este coche"
 
-#: ui/templates/ui/car_detail.html:684
+#: ui/templates/ui/car_detail.html:711
 msgid "Remove car"
 msgstr "Eliminar coche"
 
-#: ui/templates/ui/car_detail.html:703
+#: ui/templates/ui/car_detail.html:730
 msgid "Set car location as"
 msgstr "Establecer la ubicación del vehículo como"
 
-#: ui/templates/ui/car_detail.html:722
+#: ui/templates/ui/car_detail.html:749
 msgid "Select data channel"
 msgstr "Seleccionar canal de datos"
 
-#: ui/templates/ui/car_detail.html:757
+#: ui/templates/ui/car_detail.html:784
 msgid "Edit data channel"
 msgstr "Editar canal de datos"
 
-#: ui/templates/ui/car_detail.html:758
+#: ui/templates/ui/car_detail.html:785
 msgid "Channel name"
 msgstr "Nombre del canal"
 
-#: ui/templates/ui/car_detail.html:762
+#: ui/templates/ui/car_detail.html:789
 msgid "Channel icon"
 msgstr "Icono del canal"
 
-#: ui/templates/ui/car_detail.html:773
+#: ui/templates/ui/car_detail.html:800
 msgid "Data URL"
 msgstr "URL de datos"
 
-#: ui/templates/ui/car_detail.html:775
+#: ui/templates/ui/car_detail.html:802
 msgid "Data URL format and documentation"
 msgstr "Formato y documentación de la URL de datos"
 
-#: ui/templates/ui/car_detail.html:779
+#: ui/templates/ui/car_detail.html:806
 msgid "Allow sending current vehicle location"
 msgstr "Permitir enviar la ubicación actual del vehículo"
 
-#: ui/templates/ui/car_detail.html:801 ui/templates/ui/car_detail.html:2440
+#: ui/templates/ui/car_detail.html:828 ui/templates/ui/car_detail.html:2517
 msgid "Edit timer"
 msgstr "Editar temporizador"
 
-#: ui/templates/ui/car_detail.html:802
+#: ui/templates/ui/car_detail.html:829
 msgid "Timer name"
 msgstr "Nombre del temporizador"
 
-#: ui/templates/ui/car_detail.html:807
+#: ui/templates/ui/car_detail.html:834
 msgid "Enabled"
 msgstr "Activado"
 
-#: ui/templates/ui/car_detail.html:810
+#: ui/templates/ui/car_detail.html:837
 msgid "Select time"
 msgstr "Seleccionar hora"
 
-#: ui/templates/ui/car_detail.html:820
+#: ui/templates/ui/car_detail.html:847
 msgid "Command"
 msgstr "Comando"
 
-#: ui/templates/ui/car_detail.html:830
+#: ui/templates/ui/car_detail.html:857
 msgid "One-time"
 msgstr "Una sola vez"
 
-#: ui/templates/ui/car_detail.html:833
+#: ui/templates/ui/car_detail.html:860
 msgid "Repeating"
 msgstr "Repetición semanal"
 
-#: ui/templates/ui/car_detail.html:845
+#: ui/templates/ui/car_detail.html:872
 msgid "Select date"
 msgstr "Seleccionar fecha"
 
-#: ui/templates/ui/car_detail.html:851
+#: ui/templates/ui/car_detail.html:878
 msgid "Monday"
 msgstr "Lunes"
 
-#: ui/templates/ui/car_detail.html:855
+#: ui/templates/ui/car_detail.html:882
 msgid "Tuesday"
 msgstr "Martes"
 
-#: ui/templates/ui/car_detail.html:859
+#: ui/templates/ui/car_detail.html:886
 msgid "Wednesday"
 msgstr "Miércoles"
 
-#: ui/templates/ui/car_detail.html:863
+#: ui/templates/ui/car_detail.html:890
 msgid "Thursday"
 msgstr "Jueves"
 
-#: ui/templates/ui/car_detail.html:867
+#: ui/templates/ui/car_detail.html:894
 msgid "Friday"
 msgstr "Viernes"
 
-#: ui/templates/ui/car_detail.html:871
+#: ui/templates/ui/car_detail.html:898
 msgid "Saturday"
 msgstr "Sábado"
 
-#: ui/templates/ui/car_detail.html:875
+#: ui/templates/ui/car_detail.html:902
 msgid "Sunday"
 msgstr "Domingo"
 
-#: ui/templates/ui/car_detail.html:892
+#: ui/templates/ui/car_detail.html:919
 msgid "Select a location for this point before saving."
 msgstr "Seleccione una ubicación para este punto antes de guardar."
 
-#: ui/templates/ui/car_detail.html:910
+#: ui/templates/ui/car_detail.html:922
+msgid "Coordinates copied."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:923
+msgid "Could not copy coordinates. Select and copy them manually."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:941
 msgid "SMS from your device"
 msgstr "Enviar SMS desde tu dispositivo"
 
-#: ui/templates/ui/car_detail.html:1271 ui/templates/ui/car_detail.html:1273
-#: ui/templates/ui/car_detail.html:1277 ui/templates/ui/car_detail.html:1278
-#: ui/templates/ui/car_detail.html:1519 ui/templates/ui/car_detail.html:1527
-#: ui/templates/ui/car_detail.html:1528
+#: ui/templates/ui/car_detail.html:1331 ui/templates/ui/car_detail.html:1333
+#: ui/templates/ui/car_detail.html:1338 ui/templates/ui/car_detail.html:1339
+#: ui/templates/ui/car_detail.html:1585 ui/templates/ui/car_detail.html:1594
+#: ui/templates/ui/car_detail.html:1595
 #: ui/templates/ui/ficosa/configuration.html:331
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "Error sending command"
 msgstr "Error al enviar el comando"
 
-#: ui/templates/ui/car_detail.html:1342
+#: ui/templates/ui/car_detail.html:1405
 msgid "Plugged In"
 msgstr "Conectado"
 
-#: ui/templates/ui/car_detail.html:1342
+#: ui/templates/ui/car_detail.html:1405
 msgid "Unplugged"
 msgstr "Desconectado"
 
-#: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
-#: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
-#: ui/templates/ui/car_detail.html:1403 ui/templates/ui/car_detail.html:1410
-#: ui/templates/ui/car_detail.html:1416 ui/templates/ui/car_detail.html:1417
-#: ui/templates/ui/car_detail.html:1418 ui/templates/ui/car_detail.html:1419
-#: ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "Yes"
 msgstr "Sí"
 
-#: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
-#: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
-#: ui/templates/ui/car_detail.html:1403 ui/templates/ui/car_detail.html:1410
-#: ui/templates/ui/car_detail.html:1416 ui/templates/ui/car_detail.html:1417
-#: ui/templates/ui/car_detail.html:1418 ui/templates/ui/car_detail.html:1419
-#: ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "No"
 msgstr "No"
 
-#: ui/templates/ui/car_detail.html:1557 ui/templates/ui/car_detail.html:1565
-#: ui/templates/ui/car_detail.html:1566
+#: ui/templates/ui/car_detail.html:1626 ui/templates/ui/car_detail.html:1634
+#: ui/templates/ui/car_detail.html:1635
 msgid "Error sending location to car"
 msgstr "Error al enviar la ubicación al coche"
 
-#: ui/templates/ui/car_detail.html:1559
+#: ui/templates/ui/car_detail.html:1628
 msgid "Location sent!"
 msgstr "¡Punto del mapa enviado!"
 
-#: ui/templates/ui/car_detail.html:1615 ui/templates/ui/car_detail.html:1678
-#: ui/templates/ui/car_detail.html:2073
+#: ui/templates/ui/car_detail.html:1684 ui/templates/ui/car_detail.html:1747
+#: ui/templates/ui/car_detail.html:2151
 msgid "No address"
 msgstr "Sin dirección"
 
-#: ui/templates/ui/car_detail.html:1625 ui/templates/ui/car_detail.html:1952
+#: ui/templates/ui/car_detail.html:1694 ui/templates/ui/car_detail.html:2030
 msgid "Could not get location from map link"
 msgstr "No se pudo obtener la ubicación desde el enlace"
 
-#: ui/templates/ui/car_detail.html:1631 ui/templates/ui/car_detail.html:1703
-#: ui/templates/ui/car_detail.html:1958 ui/templates/ui/car_detail.html:2010
+#: ui/templates/ui/car_detail.html:1700 ui/templates/ui/car_detail.html:1772
+#: ui/templates/ui/car_detail.html:2036 ui/templates/ui/car_detail.html:2088
 msgid "Error searching locations"
 msgstr "Error al buscar ubicaciones"
 
-#: ui/templates/ui/car_detail.html:1697 ui/templates/ui/car_detail.html:2004
+#: ui/templates/ui/car_detail.html:1766 ui/templates/ui/car_detail.html:2082
 msgid "Search did not find any locations"
 msgstr "La búsqueda no encontró ninguna ubicación"
 
-#: ui/templates/ui/car_detail.html:1722
+#: ui/templates/ui/car_detail.html:1792
 msgid "Connection established!"
 msgstr "¡Conexión establecida!"
 
-#: ui/templates/ui/car_detail.html:1727
+#: ui/templates/ui/car_detail.html:1797
 msgid "Reconnecting..."
 msgstr "Reconectando..."
 
-#: ui/templates/ui/car_detail.html:2018
+#: ui/templates/ui/car_detail.html:1806
+#, fuzzy
+#| msgid "Last Updated"
+msgid "Shared Access Updated"
+msgstr "Última actualización"
+
+#: ui/templates/ui/car_detail.html:1806
+msgid "Please refresh the page"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:2096
 msgid "Cannot add a new waypoint"
 msgstr "No se puede agregar un nuevo punto de ruta"
 
-#: ui/templates/ui/car_detail.html:2018
+#: ui/templates/ui/car_detail.html:2096
 msgid "Maximum number of waypoints reached"
 msgstr "Número máximo de puntos de ruta alcanzados"
 
-#: ui/templates/ui/car_detail.html:2051
+#: ui/templates/ui/car_detail.html:2129
 msgid "Waypoint"
 msgstr "Punto de ruta"
 
-#: ui/templates/ui/car_detail.html:2117 ui/templates/ui/car_detail.html:2126
-#: ui/templates/ui/car_detail.html:2127
+#: ui/templates/ui/car_detail.html:2195 ui/templates/ui/car_detail.html:2204
+#: ui/templates/ui/car_detail.html:2205
 msgid "Error saving the route plan"
 msgstr "Error al guardar el plan de ruta"
 
-#: ui/templates/ui/car_detail.html:2119
+#: ui/templates/ui/car_detail.html:2197
 msgid "Route plan saved!"
 msgstr "¡Plan de ruta guardado!"
 
-#: ui/templates/ui/car_detail.html:2155
+#: ui/templates/ui/car_detail.html:2233
 msgid "Cannot add new route plan"
 msgstr "No se puede agregar un nuevo plan de ruta"
 
-#: ui/templates/ui/car_detail.html:2155
+#: ui/templates/ui/car_detail.html:2233
 msgid "You have too many route plans, please delete one and try again."
 msgstr "Tienes demasiados planes de ruta, elimina uno y vuelve a intentarlo."
 
-#: ui/templates/ui/car_detail.html:2225
+#: ui/templates/ui/car_detail.html:2303
 msgid "Are you sure you want to delete this route plan?"
 msgstr "¿Estás seguro de que deseas eliminar este plan de ruta?"
 
-#: ui/templates/ui/car_detail.html:2238 ui/templates/ui/car_detail.html:2245
-#: ui/templates/ui/car_detail.html:2246
+#: ui/templates/ui/car_detail.html:2316 ui/templates/ui/car_detail.html:2323
+#: ui/templates/ui/car_detail.html:2324
 msgid "Error deleting the route plan"
 msgstr "Error al eliminar el plan de ruta"
 
-#: ui/templates/ui/car_detail.html:2240
+#: ui/templates/ui/car_detail.html:2318
 msgid "Route plan removed!"
 msgstr "¡Plan de ruta eliminado!"
 
-#: ui/templates/ui/car_detail.html:2405 ui/templates/ui/car_detail.html:2413
-#: ui/templates/ui/car_detail.html:2414
+#: ui/templates/ui/car_detail.html:2482 ui/templates/ui/car_detail.html:2490
+#: ui/templates/ui/car_detail.html:2491
 msgid "Error saving CARWINGS settings"
 msgstr "Error al guardar la configuración de CARWINGS"
 
-#: ui/templates/ui/car_detail.html:2407
+#: ui/templates/ui/car_detail.html:2484
 msgid "CARWINGS settings saved!"
 msgstr "¡Configuración de CARWINGS guardada!"
 
-#: ui/templates/ui/car_detail.html:2420
+#: ui/templates/ui/car_detail.html:2497
 msgid "Add timer"
 msgstr "Añadir temporizador"
 
-#: ui/templates/ui/car_detail.html:2571 ui/templates/ui/car_detail.html:2574
+#: ui/templates/ui/car_detail.html:2647 ui/templates/ui/car_detail.html:2650
 msgid "Missing field"
 msgstr "Campo faltante"
 
-#: ui/templates/ui/car_detail.html:2571
+#: ui/templates/ui/car_detail.html:2647
 msgid "Please enter valid date for the timer"
 msgstr "Por favor, introduzca una fecha válida para el temporizador"
 
-#: ui/templates/ui/car_detail.html:2574
+#: ui/templates/ui/car_detail.html:2650
 msgid "Please select at least one weekday"
 msgstr "Por favor seleccione al menos un día de la semana"
 
-#: ui/templates/ui/car_detail.html:2595 ui/templates/ui/car_detail.html:2603
-#: ui/templates/ui/car_detail.html:2604 ui/templates/ui/car_detail.html:2626
-#: ui/templates/ui/car_detail.html:2635 ui/templates/ui/car_detail.html:2636
+#: ui/templates/ui/car_detail.html:2671 ui/templates/ui/car_detail.html:2679
+#: ui/templates/ui/car_detail.html:2680 ui/templates/ui/car_detail.html:2702
+#: ui/templates/ui/car_detail.html:2711 ui/templates/ui/car_detail.html:2712
 msgid "Error saving the timer"
 msgstr "Error al guardar el temporizador"
 
-#: ui/templates/ui/car_detail.html:2597 ui/templates/ui/car_detail.html:2628
+#: ui/templates/ui/car_detail.html:2673 ui/templates/ui/car_detail.html:2704
 msgid "Timer saved!"
 msgstr "¡Temporizador guardado!"
 
-#: ui/templates/ui/car_detail.html:2643
+#: ui/templates/ui/car_detail.html:2719
 msgid "Are you sure you want to delete this timer?"
 msgstr "¿Estás seguro que deseas eliminar este temporizador?"
 
-#: ui/templates/ui/car_detail.html:2652
+#: ui/templates/ui/car_detail.html:2728
 msgid "Timer removed!"
 msgstr "¡Temporizador eliminado!"
 
-#: ui/templates/ui/car_detail.html:2655 ui/templates/ui/car_detail.html:2657
-#: ui/templates/ui/car_detail.html:2661 ui/templates/ui/car_detail.html:2662
+#: ui/templates/ui/car_detail.html:2731 ui/templates/ui/car_detail.html:2733
+#: ui/templates/ui/car_detail.html:2738 ui/templates/ui/car_detail.html:2739
 msgid "Error deleting the timer"
 msgstr "Error al eliminar el temporizador"
 
@@ -2799,7 +2974,7 @@ msgstr "Error al eliminar el temporizador"
 msgid "My cars"
 msgstr "Mis coches"
 
-#: ui/templates/ui/car_list.html:70
+#: ui/templates/ui/car_list.html:71
 msgid "No cars added."
 msgstr "No hay coches añadidos."
 
@@ -2820,6 +2995,7 @@ msgstr ""
 
 #: ui/templates/ui/car_transfer.html:40
 #: ui/templates/ui/car_transfer_create.html:38
+#: ui/templates/ui/shared_access_grant.html:40
 msgid "VIN"
 msgstr "VIN"
 
@@ -2865,6 +3041,7 @@ msgid "Copied"
 msgstr "Copiada"
 
 #: ui/templates/ui/car_transfer_create.html:48
+#: ui/templates/ui/shared_access_list.html:90
 msgid "Copy"
 msgstr "Copiar"
 
@@ -3019,10 +3196,11 @@ msgstr ""
 "a tu aplicación de autenticación, es la única forma de volver a acceder a tu "
 "cuenta. No volverá a mostrarse."
 
-#: ui/templates/ui/enroll_2fa_re.html:23 ui/templates/ui/setup/step0.html:72
-#: ui/templates/ui/snippets/security.html:59
-msgid "Continue"
-msgstr "Continuar"
+#: ui/templates/ui/enroll_2fa_re.html:21
+#, fuzzy
+#| msgid "Enter recovery code"
+msgid "I have saved my recovery code"
+msgstr "Introduce el código de recuperación"
 
 #: ui/templates/ui/ficosa/configuration.html:11
 msgid "Select a menu to get started"
@@ -3141,12 +3319,12 @@ msgid "Read at"
 msgstr "Leído a las"
 
 #: ui/templates/ui/ficosa/veh_health.html:80
-#: ui/templates/ui/probeviewer/main.html:942
+#: ui/templates/ui/probeviewer/main.html:944
 msgid "ECU"
 msgstr "ECU"
 
 #: ui/templates/ui/ficosa/veh_health.html:81
-#: ui/templates/ui/probeviewer/main.html:943
+#: ui/templates/ui/probeviewer/main.html:945
 msgid "Code"
 msgstr "Código"
 
@@ -3155,7 +3333,7 @@ msgid "Warning Light"
 msgstr "Luz de Advertencia"
 
 #: ui/templates/ui/ficosa/veh_health.html:96
-#: ui/templates/ui/probeviewer/main.html:953
+#: ui/templates/ui/probeviewer/main.html:955
 msgid "No long trouble codes reported"
 msgstr "No hay códigos de falla largos reportados"
 
@@ -3209,97 +3387,91 @@ msgid "Get Started"
 msgstr "Comenzar"
 
 #: ui/templates/ui/probeviewer/main.html:10
-#: ui/templates/ui/probeviewer/main.html:63
+#: ui/templates/ui/probeviewer/main.html:65
 #: ui/templates/ui/probeviewer/trip.html:10
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Vehicle data viewer"
 msgstr "Visor de datos del vehículo"
 
-#: ui/templates/ui/probeviewer/main.html:57
-#: ui/templates/ui/probeviewer/trip.html:16
-#: ui/templates/ui/signin_otp_re.html:18
-msgid "Back"
-msgstr "Atrás"
-
-#: ui/templates/ui/probeviewer/main.html:102
+#: ui/templates/ui/probeviewer/main.html:104
 msgid "Latest"
 msgstr "Más reciente"
 
-#: ui/templates/ui/probeviewer/main.html:103
+#: ui/templates/ui/probeviewer/main.html:105
 msgid "Lifetime statistics"
 msgstr "Estadísticas de por vida"
 
-#: ui/templates/ui/probeviewer/main.html:104
+#: ui/templates/ui/probeviewer/main.html:106
 msgid "DOT-files"
 msgstr "DOT-datos"
 
-#: ui/templates/ui/probeviewer/main.html:105
-#: ui/templates/ui/probeviewer/main.html:367
+#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:369
 msgid "Trips"
 msgstr "Viajes"
 
-#: ui/templates/ui/probeviewer/main.html:106
+#: ui/templates/ui/probeviewer/main.html:108
 msgid "Monthly statistics"
 msgstr "Estadísticas mensuales"
 
-#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:109
 msgid "Location history"
 msgstr "Historial de ubicaciones"
 
-#: ui/templates/ui/probeviewer/main.html:108
+#: ui/templates/ui/probeviewer/main.html:110
 msgid "Charging history"
 msgstr "Historial de carga"
 
-#: ui/templates/ui/probeviewer/main.html:109
+#: ui/templates/ui/probeviewer/main.html:111
 msgid "Charges"
 msgstr "Cargas"
 
-#: ui/templates/ui/probeviewer/main.html:110
+#: ui/templates/ui/probeviewer/main.html:112
 msgid "Excessive idling history"
 msgstr "Historial de ralentí excesivo"
 
-#: ui/templates/ui/probeviewer/main.html:111
+#: ui/templates/ui/probeviewer/main.html:113
 msgid "Excessive A/C history"
 msgstr "Historial de uso excesivo de aire acondicionado"
 
-#: ui/templates/ui/probeviewer/main.html:112
+#: ui/templates/ui/probeviewer/main.html:114
 msgid "ABS history"
 msgstr "Historial de ABS"
 
-#: ui/templates/ui/probeviewer/main.html:113
+#: ui/templates/ui/probeviewer/main.html:115
 msgid "DTC history"
 msgstr "Historial de códigos DTC"
 
-#: ui/templates/ui/probeviewer/main.html:114
+#: ui/templates/ui/probeviewer/main.html:116
 msgid "MSN history"
 msgstr "Historial de MSN"
 
-#: ui/templates/ui/probeviewer/main.html:130
+#: ui/templates/ui/probeviewer/main.html:132
 msgid "Phone contacts in memory"
 msgstr "Contactos telefónicos en memoria"
 
-#: ui/templates/ui/probeviewer/main.html:131
+#: ui/templates/ui/probeviewer/main.html:133
 msgid "Locations saved in address book"
 msgstr "Ubicaciones guardadas en la libreta de direcciones"
 
-#: ui/templates/ui/probeviewer/main.html:135
-#: ui/templates/ui/probeviewer/main.html:169
+#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:171
 msgid "Telemetry configuration"
 msgstr "Configuración de telemetría"
 
-#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:139
 msgid "Telemetry Configuration ID"
 msgstr "ID de configuración de telemetría"
 
-#: ui/templates/ui/probeviewer/main.html:139
+#: ui/templates/ui/probeviewer/main.html:141
 msgid "New Telemetry Configuration ID"
 msgstr "Nueva ID de configuración de telemetría"
 
-#: ui/templates/ui/probeviewer/main.html:142
+#: ui/templates/ui/probeviewer/main.html:144
 msgid "Configuration update status"
 msgstr "Estado de actualización de la configuración"
 
-#: ui/templates/ui/probeviewer/main.html:145
+#: ui/templates/ui/probeviewer/main.html:147
 msgid ""
 "Please turn on the car for vehicle data auto-update or access a CARWINGS "
 "data channel to perform configuration update."
@@ -3308,137 +3480,137 @@ msgstr ""
 "un canal de datos CARWINGS para realizar la actualización de la "
 "configuración."
 
-#: ui/templates/ui/probeviewer/main.html:149
+#: ui/templates/ui/probeviewer/main.html:151
 msgid "Cancel update"
 msgstr "Cancelar actualización"
 
-#: ui/templates/ui/probeviewer/main.html:155
+#: ui/templates/ui/probeviewer/main.html:157
 msgid "New Telemetry Configuration"
 msgstr "Nueva configuración de telemetría"
 
-#: ui/templates/ui/probeviewer/main.html:163
+#: ui/templates/ui/probeviewer/main.html:165
 msgid "Update"
 msgstr "Actualizar"
 
-#: ui/templates/ui/probeviewer/main.html:170
+#: ui/templates/ui/probeviewer/main.html:172
 msgid "Telemetry configuration has moved to 'TCU Configuration' tab!"
 msgstr ""
 "¡La configuración de telemetría se ha trasladado a la pestaña «Configuración "
 "de TCU»!"
 
-#: ui/templates/ui/probeviewer/main.html:177
-#: ui/templates/ui/probeviewer/main.html:205
+#: ui/templates/ui/probeviewer/main.html:179
+#: ui/templates/ui/probeviewer/main.html:207
 msgid "No vehicle data available"
 msgstr "No hay datos del vehículo disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:190
+#: ui/templates/ui/probeviewer/main.html:192
 #: ui/templates/ui/probeviewer/trip.html:147
 msgid "A/C usage"
 msgstr "Uso del aire acondicionado"
 
-#: ui/templates/ui/probeviewer/main.html:191
+#: ui/templates/ui/probeviewer/main.html:193
 msgid "Headlights usage"
 msgstr "Uso de faros"
 
-#: ui/templates/ui/probeviewer/main.html:192
-#: ui/templates/ui/probeviewer/main.html:366
+#: ui/templates/ui/probeviewer/main.html:194
+#: ui/templates/ui/probeviewer/main.html:368
 #: ui/templates/ui/probeviewer/trip.html:32
 msgid "Average speed"
 msgstr "Velocidad promedio"
 
-#: ui/templates/ui/probeviewer/main.html:193
+#: ui/templates/ui/probeviewer/main.html:195
 msgid "Energy regeneration"
 msgstr "Regeneración de energía"
 
-#: ui/templates/ui/probeviewer/main.html:194
-#: ui/templates/ui/probeviewer/main.html:198
+#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:200
 msgid "Energy consumption"
 msgstr "Consumo de energía"
 
-#: ui/templates/ui/probeviewer/main.html:195
+#: ui/templates/ui/probeviewer/main.html:197
 msgid "Runtime"
 msgstr "Tiempo de funcionamiento"
 
-#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:198
 msgid "Lifetime data mileage"
 msgstr "Kilometraje de datos de por vida"
 
-#: ui/templates/ui/probeviewer/main.html:234
+#: ui/templates/ui/probeviewer/main.html:236
 msgid "Download CSV"
 msgstr "Descargar CSV"
 
-#: ui/templates/ui/probeviewer/main.html:279
+#: ui/templates/ui/probeviewer/main.html:281
 msgid "No DOT data available"
 msgstr "No hay datos DOT disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:280
+#: ui/templates/ui/probeviewer/main.html:282
 msgid "DOT data comes available on next startup after a trip."
 msgstr ""
 "Los datos DOT estarán disponibles en el siguiente arranque después de un "
 "viaje."
 
-#: ui/templates/ui/probeviewer/main.html:341
+#: ui/templates/ui/probeviewer/main.html:343
 msgid "No trip data available"
 msgstr "No hay datos de viaje disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:364
+#: ui/templates/ui/probeviewer/main.html:366
 msgid "Driving distance"
 msgstr "Distancia recorrida"
 
-#: ui/templates/ui/probeviewer/main.html:365
+#: ui/templates/ui/probeviewer/main.html:367
 msgid "Driving time"
 msgstr "Tiempo de conducción"
 
-#: ui/templates/ui/probeviewer/main.html:368
+#: ui/templates/ui/probeviewer/main.html:370
 #: ui/templates/ui/probeviewer/trip.html:195
 msgid "Regenerated energy"
 msgstr "Energía regenerada"
 
-#: ui/templates/ui/probeviewer/main.html:369
+#: ui/templates/ui/probeviewer/main.html:371
 msgid "Consumed energy"
 msgstr "Energía consumida"
 
-#: ui/templates/ui/probeviewer/main.html:372
+#: ui/templates/ui/probeviewer/main.html:374
 #: ui/templates/ui/probeviewer/trip.html:83
 #: ui/templates/ui/probeviewer/trip.html:89
 msgid "Average consumption"
 msgstr "Consumo medio"
 
-#: ui/templates/ui/probeviewer/main.html:379
+#: ui/templates/ui/probeviewer/main.html:381
 #: ui/templates/ui/probeviewer/trip.html:153
 msgid "Average acceleration"
 msgstr "Aceleración promedio"
 
-#: ui/templates/ui/probeviewer/main.html:418
+#: ui/templates/ui/probeviewer/main.html:420
 msgid "No monthly analytics available"
 msgstr "No hay análisis mensuales disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:419
+#: ui/templates/ui/probeviewer/main.html:421
 msgid "Monthly analytics information comes available at the end of the month."
 msgstr ""
 "La información de análisis mensuales estará disponible al final del mes."
 
-#: ui/templates/ui/probeviewer/main.html:437
+#: ui/templates/ui/probeviewer/main.html:439
 msgid "Single Day"
 msgstr "Un solo día"
 
-#: ui/templates/ui/probeviewer/main.html:441
+#: ui/templates/ui/probeviewer/main.html:443
 msgid "Single Week"
 msgstr "Semana única"
 
-#: ui/templates/ui/probeviewer/main.html:445
+#: ui/templates/ui/probeviewer/main.html:447
 msgid "Single Month"
 msgstr "Mes único"
 
-#: ui/templates/ui/probeviewer/main.html:473
+#: ui/templates/ui/probeviewer/main.html:475
 msgid "Export to GPX"
 msgstr "Exportar a GPX"
 
-#: ui/templates/ui/probeviewer/main.html:480
+#: ui/templates/ui/probeviewer/main.html:482
 msgid "No location available"
 msgstr "Ubicación no disponible"
 
-#: ui/templates/ui/probeviewer/main.html:481
+#: ui/templates/ui/probeviewer/main.html:483
 msgid ""
 "Location information comes available on next startup, if your current "
 "configuration allows it."
@@ -3446,91 +3618,91 @@ msgstr ""
 "La información de ubicación estará disponible en el próximo inicio, si su "
 "configuración actual lo permite."
 
-#: ui/templates/ui/probeviewer/main.html:507
+#: ui/templates/ui/probeviewer/main.html:509
 msgid "State at start"
 msgstr "Estado al inicio"
 
-#: ui/templates/ui/probeviewer/main.html:508
+#: ui/templates/ui/probeviewer/main.html:510
 msgid "State at end"
 msgstr "Estado al final"
 
-#: ui/templates/ui/probeviewer/main.html:509
-#: ui/templates/ui/probeviewer/main.html:582
+#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:584
 msgid "Charging type"
 msgstr "Tipo de carga"
 
-#: ui/templates/ui/probeviewer/main.html:510
+#: ui/templates/ui/probeviewer/main.html:512
 msgid "Charged energy"
 msgstr "Energía cargada"
 
-#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:513
 msgid "Cell temp. (start)"
 msgstr "Temperatura de celda (inicio)"
 
-#: ui/templates/ui/probeviewer/main.html:511
-#: ui/templates/ui/probeviewer/main.html:512
 #: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "avg/max/min"
 msgstr "promedio/máximo/mínimo"
 
-#: ui/templates/ui/probeviewer/main.html:512
+#: ui/templates/ui/probeviewer/main.html:514
 msgid "Cell temp. (end)"
 msgstr "Temperatura de celda (final)"
 
-#: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "Cell volt. (start)"
 msgstr "Voltaje de celda (inicio)"
 
-#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:516
 msgid "Charges while ign. off"
 msgstr "Cargas con encendido apagado"
 
-#: ui/templates/ui/probeviewer/main.html:554
+#: ui/templates/ui/probeviewer/main.html:556
 msgid "No charging history available"
 msgstr "No hay historial de carga disponible"
 
-#: ui/templates/ui/probeviewer/main.html:555
+#: ui/templates/ui/probeviewer/main.html:557
 msgid ""
 "Charging history may become available on next startup after the charging."
 msgstr ""
 "El historial de carga puede estar disponible en el próximo arranque después "
 "de la carga."
 
-#: ui/templates/ui/probeviewer/main.html:581
+#: ui/templates/ui/probeviewer/main.html:583
 msgid "Charge count"
 msgstr "Conteo de cargas"
 
-#: ui/templates/ui/probeviewer/main.html:622
+#: ui/templates/ui/probeviewer/main.html:624
 msgid "No charge data available"
 msgstr "No hay datos de carga disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:623
+#: ui/templates/ui/probeviewer/main.html:625
 msgid "Charging data may become available on next startup after the charging."
 msgstr ""
 "Los datos de carga pueden estar disponibles en el próximo arranque después "
 "de la carga."
 
-#: ui/templates/ui/probeviewer/main.html:646
+#: ui/templates/ui/probeviewer/main.html:648
 msgid "Operation time"
 msgstr "Tiempo de operación"
 
-#: ui/templates/ui/probeviewer/main.html:647
+#: ui/templates/ui/probeviewer/main.html:649
 msgid "Vehicle speed at start"
 msgstr "Velocidad del vehículo al inicio"
 
-#: ui/templates/ui/probeviewer/main.html:648
+#: ui/templates/ui/probeviewer/main.html:650
 msgid "Vehicle speed at end"
 msgstr "Velocidad del vehículo al final"
 
-#: ui/templates/ui/probeviewer/main.html:649
+#: ui/templates/ui/probeviewer/main.html:651
 msgid "Road type"
 msgstr "Tipo de carretera"
 
-#: ui/templates/ui/probeviewer/main.html:689
+#: ui/templates/ui/probeviewer/main.html:691
 msgid "No ABS data available"
 msgstr "No hay datos de ABS disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:690
+#: ui/templates/ui/probeviewer/main.html:692
 msgid ""
 "ABS data may become available on next startup if your vehicle configuration "
 "allows it."
@@ -3538,29 +3710,29 @@ msgstr ""
 "Los datos de ABS pueden estar disponibles en el próximo arranque si la "
 "configuración del vehículo lo permite."
 
-#: ui/templates/ui/probeviewer/main.html:707
-#: ui/templates/ui/probeviewer/main.html:779
-#: ui/templates/ui/probeviewer/main.html:851
-#: ui/templates/ui/probeviewer/main.html:923
-#: ui/templates/ui/probeviewer/main.html:1016
+#: ui/templates/ui/probeviewer/main.html:709
+#: ui/templates/ui/probeviewer/main.html:781
+#: ui/templates/ui/probeviewer/main.html:853
+#: ui/templates/ui/probeviewer/main.html:925
+#: ui/templates/ui/probeviewer/main.html:1018
 msgid "Date and time"
 msgstr "Fecha y hora"
 
-#: ui/templates/ui/probeviewer/main.html:710
-#: ui/templates/ui/probeviewer/main.html:854
+#: ui/templates/ui/probeviewer/main.html:712
+#: ui/templates/ui/probeviewer/main.html:856
 #: ui/templates/ui/probeviewer/trip.html:45
 msgid "Duration"
 msgstr "Duración"
 
-#: ui/templates/ui/probeviewer/main.html:762
-#: ui/templates/ui/probeviewer/main.html:834
-#: ui/templates/ui/probeviewer/main.html:906
+#: ui/templates/ui/probeviewer/main.html:764
+#: ui/templates/ui/probeviewer/main.html:836
+#: ui/templates/ui/probeviewer/main.html:908
 msgid "No idling data available"
 msgstr "No hay datos de ralentí disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:763
-#: ui/templates/ui/probeviewer/main.html:835
-#: ui/templates/ui/probeviewer/main.html:907
+#: ui/templates/ui/probeviewer/main.html:765
+#: ui/templates/ui/probeviewer/main.html:837
+#: ui/templates/ui/probeviewer/main.html:909
 msgid ""
 "Idling data may become available on next startup if your vehicle "
 "configuration allows it."
@@ -3568,20 +3740,20 @@ msgstr ""
 "Los datos de ralentí pueden estar disponibles en el próximo arranque si la "
 "configuración del vehículo lo permite."
 
-#: ui/templates/ui/probeviewer/main.html:782
+#: ui/templates/ui/probeviewer/main.html:784
 msgid "Consumption"
 msgstr "Consumo"
 
-#: ui/templates/ui/probeviewer/main.html:926
-#: ui/templates/ui/probeviewer/main.html:1019
+#: ui/templates/ui/probeviewer/main.html:928
+#: ui/templates/ui/probeviewer/main.html:1021
 msgid "Data"
 msgstr "Datos"
 
-#: ui/templates/ui/probeviewer/main.html:999
+#: ui/templates/ui/probeviewer/main.html:1001
 msgid "No DTC data available"
 msgstr "No hay datos de DTC disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:1000
+#: ui/templates/ui/probeviewer/main.html:1002
 msgid ""
 "DTC data may become available on next startup if your vehicle has active DTC "
 "trouble code."
@@ -3589,27 +3761,27 @@ msgstr ""
 "Los datos de DTC pueden estar disponibles en el próximo arranque si el "
 "vehículo tiene un código de problema DTC activo."
 
-#: ui/templates/ui/probeviewer/main.html:1071
+#: ui/templates/ui/probeviewer/main.html:1073
 msgid "No MSN data available"
 msgstr "No hay datos de MSN disponibles"
 
-#: ui/templates/ui/probeviewer/main.html:1072
+#: ui/templates/ui/probeviewer/main.html:1074
 msgid "MSN data may become available on next startup."
 msgstr "Los datos de MSN pueden estar disponibles en el próximo arranque."
 
-#: ui/templates/ui/probeviewer/main.html:1280
-#: ui/templates/ui/probeviewer/main.html:1281
-#: ui/templates/ui/probeviewer/main.html:1353
+#: ui/templates/ui/probeviewer/main.html:1282
+#: ui/templates/ui/probeviewer/main.html:1283
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "Error loading DOT file"
 msgstr "Error al cargar el archivo DOT"
 
-#: ui/templates/ui/probeviewer/main.html:1353
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "No usable GPS points found in this file."
 msgstr "No se encontraron puntos GPS utilizables en este archivo."
 
-#: ui/templates/ui/probeviewer/main.html:1483
-#: ui/templates/ui/probeviewer/main.html:1487
-#: ui/templates/ui/probeviewer/main.html:1488
+#: ui/templates/ui/probeviewer/main.html:1485
+#: ui/templates/ui/probeviewer/main.html:1489
+#: ui/templates/ui/probeviewer/main.html:1490
 msgid "Error loading location history"
 msgstr "Error al cargar el historial de ubicaciones"
 
@@ -3946,6 +4118,11 @@ msgstr "Tipo de dispositivo TCU"
 msgid "No car models available."
 msgstr "No hay modelos de vehículos disponibles."
 
+#: ui/templates/ui/setup/step0.html:72
+#: ui/templates/ui/snippets/security.html:59
+msgid "Continue"
+msgstr "Continuar"
+
 #: ui/templates/ui/setup/step1.html:4 ui/templates/ui/setup/step2.html:4
 #: ui/templates/ui/setup/step3.html:4 ui/templates/ui/setup/step4.html:4
 #: ui/templates/ui/setup/step5.html:4 ui/templates/ui/setup/stepbase.html:4
@@ -4082,6 +4259,103 @@ msgstr ""
 msgid "Finish"
 msgstr "Finalizar"
 
+#: ui/templates/ui/shared_access_confirm_delete.html:3
+#: ui/templates/ui/shared_access_confirm_delete.html:7
+msgid "Delete shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:10
+#, python-format
+msgid "<strong>%(name)s</strong> will lose access to %(car)s."
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:12
+#, python-format
+msgid "This pending invitation for %(car)s will stop working."
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+msgid "Edit shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+#: ui/templates/ui/shared_access_list.html:22
+#, fuzzy
+#| msgid "No Destination"
+msgid "New invitation"
+msgstr "Sin destino"
+
+#: ui/templates/ui/shared_access_form.html:30
+msgid "NOTE: basic read-only vehicle information is granted automatically"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:34
+#, fuzzy
+#| msgid "Car Identification"
+msgid "Create invitation"
+msgstr "Identificación del automóvil"
+
+#: ui/templates/ui/shared_access_grant.html:31
+#, python-format
+msgid ""
+"<strong>%(owner)s</strong> has invited you to share access to their car."
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:45
+msgid "You get access to:"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:49
+#, fuzzy
+#| msgid "Success"
+msgid "Full access"
+msgstr "Éxito"
+
+#: ui/templates/ui/shared_access_grant.html:51
+#: ui/templates/ui/shared_access_list.html:79
+msgid "Vehicle status and information"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:59
+#, fuzzy, python-format
+#| msgid "The link expires on %(expires)s."
+msgid "Shared access ends on %(expires)s."
+msgstr "El enlace caduca en %(expires)s."
+
+#: ui/templates/ui/shared_access_grant.html:64
+msgid "Accept"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:52
+msgid "Pending invitation"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:54
+#, fuzzy
+#| msgid "expires"
+msgid "Expired"
+msgstr "expira"
+
+#: ui/templates/ui/shared_access_list.html:56
+msgid "Scheduled"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:58
+#, fuzzy
+#| msgid "Activate"
+msgid "Active"
+msgstr "Activar"
+
+#: ui/templates/ui/shared_access_list.html:77
+msgid "Full access (administrator)"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:96
+msgid "This car is not shared with anyone yet."
+msgstr ""
+
 #: ui/templates/ui/signin.html:10
 msgid "Enter username"
 msgstr "Ingresa el nombre de usuario"
@@ -4201,27 +4475,27 @@ msgstr "Exportar"
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: ui/views.py:58
+#: ui/views.py:62
 msgid "TCU setup"
 msgstr "Configuración del TCU"
 
-#: ui/views.py:59
+#: ui/views.py:63
 msgid "TCU identifiers"
 msgstr "Identificadores del TCU"
 
-#: ui/views.py:60
+#: ui/views.py:64
 msgid "Basic information"
 msgstr "Información básica"
 
-#: ui/views.py:61
+#: ui/views.py:65
 msgid "SMS configuration"
 msgstr "Configuración de SMS"
 
-#: ui/views.py:62
+#: ui/views.py:66
 msgid "Car added"
 msgstr "Coche añadido"
 
-#: ui/views.py:131 ui/views.py:258
+#: ui/views.py:135 ui/views.py:262
 msgid ""
 "It is recommended to enable 2FA for enhanced security. Please do so by "
 "clicking your username, on top right corner."
@@ -4230,19 +4504,19 @@ msgstr ""
 "seguridad. Para ello, haz clic en tu nombre de usuario, en la esquina "
 "superior derecha."
 
-#: ui/views.py:147
+#: ui/views.py:151
 msgid "Account successfully updated!"
 msgstr "¡Cuenta actualizada con éxito!"
 
-#: ui/views.py:150 ui/views.py:833
+#: ui/views.py:154 ui/views.py:893
 msgid "Please fill the form correctly and try again."
 msgstr "Por favor, completa el formulario correctamente y vuelve a intentarlo."
 
-#: ui/views.py:226
+#: ui/views.py:230
 msgid "Command Pin successfully changed"
 msgstr "El pin de comando se ha cambiado correctamente"
 
-#: ui/views.py:271
+#: ui/views.py:288
 msgid ""
 "Transfer link not found! It may have expired, or the transfer is already "
 "completed."
@@ -4250,7 +4524,7 @@ msgstr ""
 "¡No se ha encontrado el enlace de transferencia! Es posible que haya "
 "caducado o que la transferencia ya se haya completado."
 
-#: ui/views.py:275
+#: ui/views.py:292
 msgid ""
 "This link was sent to a different email address. Sign in with the account "
 "that uses that address."
@@ -4258,7 +4532,7 @@ msgstr ""
 "Este enlace se envió a una dirección de correo electrónico diferente. Inicia "
 "sesión con la cuenta asociada a esa dirección."
 
-#: ui/views.py:282
+#: ui/views.py:299
 #, python-format
 msgid ""
 "You now own %(car)s. To let the car connect, sign in on its navigation unit "
@@ -4268,47 +4542,61 @@ msgstr ""
 "sesión en su unidad de navegación con tu nombre de usuario y contraseña de "
 "CARWINGS."
 
-#: ui/views.py:284
+#: ui/views.py:301
 #, python-format
 msgid "You now own %(car)s."
 msgstr "Ahora posees %(car)s."
 
-#: ui/views.py:305
+#: ui/views.py:320
+#, fuzzy, python-format
+#| msgid "You now own %(car)s."
+msgid "You now have access to %(car)s."
+msgstr "Ahora posees %(car)s."
+
+#: ui/views.py:322
+msgid "Access cannot be granted."
+msgstr ""
+
+#: ui/views.py:351
 msgid "The transfer link was cancelled."
 msgstr "El enlace de transferencia fue cancelado."
 
-#: ui/views.py:311
+#: ui/views.py:357
 msgid "This is your own email address. Enter the new owner's address."
 msgstr ""
 "Esta es tu dirección de correo electrónico. Introduce la dirección del nuevo "
 "propietario."
 
-#: ui/views.py:317
+#: ui/views.py:363
 #, python-format
 msgid "Transfer link created for %(email)s."
 msgstr "Enlace de transferencia creado para %(email)s."
 
-#: ui/views.py:374
+#: ui/views.py:424
 msgid "Successfully saved settings."
 msgstr "Configuraciones guardadas con éxito."
 
-#: ui/views.py:376 ui/views.py:707 ui/views.py:727
+#: ui/views.py:426 ui/views.py:767 ui/views.py:787
 msgid "Please fill the form correctly"
 msgstr "Por favor, completa el formulario correctamente"
 
-#: ui/views.py:379 ui/views.py:763
+#: ui/views.py:429 ui/views.py:823
 msgid "Please fill all necessary fields and try again."
 msgstr "Por favor, completa todos los campos necesarios y vuelve a intentarlo."
 
-#: ui/views.py:383
+#: ui/views.py:432
+msgid "Insufficient permissions."
+msgstr ""
+
+#: ui/views.py:435
 msgid "Waiting for first connection.."
 msgstr "Esperando la primera conexión..."
 
-#: ui/views.py:433
+#: ui/views.py:493
 msgid "Sign-up is not enabled on this instance"
 msgstr "El registro no está habilitado en esta instancia"
 
-#: ui/views.py:453
+#: ui/views.py:513
 msgid ""
 "Your current timezone is UTC. Please set your local timezone in account "
 "settings."
@@ -4316,58 +4604,70 @@ msgstr ""
 "Tu zona horaria actual es UTC. Por favor, configura tu zona horaria local en "
 "los ajustes de tu cuenta."
 
-#: ui/views.py:479
+#: ui/views.py:539
 msgid "Invalid username or password."
 msgstr "Nombre de usuario o contraseña inválidos."
 
-#: ui/views.py:497 ui/views.py:523
+#: ui/views.py:557 ui/views.py:583
 msgid "2FA Authentication is not enabled!"
 msgstr "¡La autenticación de dos factores no está activada!"
 
-#: ui/views.py:529
+#: ui/views.py:589
 msgid "2FA was reset, please setup again in account settings."
 msgstr ""
 "Se ha restablecido la autenticación de dos factores (2FA); por favor, vuelve "
 "a configurarla en los ajustes de la cuenta."
 
-#: ui/views.py:540
+#: ui/views.py:600
 msgid "2FA is already enabled."
 msgstr "La autenticación de dos factores ya está activada."
 
-#: ui/views.py:594
+#: ui/views.py:654
 msgid "2FA was disabled successfully!"
 msgstr "¡La autenticación de dos factores se ha desactivado correctamente!"
 
-#: ui/views.py:602
+#: ui/views.py:662
 msgid "Command PIN is strictly enforced on this server, it cannot be disabled."
 msgstr ""
 "El PIN de comando es obligatorio en este servidor; no se puede desactivar."
 
-#: ui/views.py:606
+#: ui/views.py:666
 msgid "Command PIN was disabled successfully!"
 msgstr "¡El PIN de comando se ha desactivado correctamente!"
 
-#: ui/views.py:694
+#: ui/views.py:754
 msgid "Car is already added. Please remove and try again."
 msgstr "El coche ya está añadido. Por favor, elimínalo y vuelve a intentarlo."
 
-#: ui/views.py:744
+#: ui/views.py:804
 msgid "Please select a provider for SMS."
 msgstr "Por favor, selecciona un proveedor para SMS."
 
-#: ui/views.py:816
+#: ui/views.py:876
 msgid "This function is not available for TCU Model"
 msgstr "Esta función no está disponible para el modelo TCU"
 
-#: ui/views.py:825
+#: ui/views.py:885
 msgid "Update requested! Update will occur on next boot."
 msgstr ""
 "¡Actualización solicitada! La actualización se realizará la próxima vez que "
 "inicie el sistema."
 
-#: ui/views.py:831
+#: ui/views.py:891
 msgid "Update request cancelled!"
 msgstr "¡Solicitud de actualización cancelada!"
+
+#: ui/views.py:1065
+msgid "Invitation created. Copy the link and send it to the user."
+msgstr ""
+
+#: ui/views.py:1078
+msgid "Shared access removed."
+msgstr ""
+
+#: ui/views.py:1096
+msgid "Shared access updated."
+msgstr ""
 
 msgid "Tools"
 msgstr "Utilidades"
@@ -4384,11 +4684,11 @@ msgid "Hologram IoT SIM Card"
 msgstr "Tarjeta SIM de Hologram IoT"
 
 msgid ""
-"In order to receive vehicle data, CARWINGS navigation unit must have correct "
-"connection settings."
+"In order to receive vehicle data, CARWINGS navigation unit must have "
+"correct connection settings."
 msgstr ""
-"Para recibir datos del vehículo, la unidad de navegación CARWINGS debe tener "
-"configuraciones de conexión correctas."
+"Para recibir datos del vehículo, la unidad de navegación CARWINGS debe "
+"tener configuraciones de conexión correctas."
 
 msgid "Trip information comes available on next startup after the trip."
 msgstr ""
@@ -4410,8 +4710,8 @@ msgstr "Recupera el control de tu Nissan LEAF"
 
 msgid ""
 "The iconic Nissan LEAF deserves more than abandonment. With the "
-"manufacturer's support fading, the community steps up. Sign up now to bring "
-"your LEAF back to life!"
+"manufacturer's support fading, the community steps up. Sign up now to "
+"bring your LEAF back to life!"
 msgstr ""
 "El icónico Nissan LEAF merece más que el abandono. Con el soporte del "
 "fabricante desvaneciéndose, la comunidad da un paso adelante. ¡Regístrate "
@@ -4425,9 +4725,6 @@ msgstr "Dirección"
 
 msgid "Result"
 msgstr "Resultado"
-
-msgid "Version"
-msgstr "Versión"
 
 msgid "OpenCARWINGS"
 msgstr "OpenCARWINGS"
@@ -4538,11 +4835,11 @@ msgid "This channel does not exist and cannot be added to favorites list"
 msgstr "Este canal no existe y no se puede agregar a la lista de favoritos."
 
 msgid ""
-"You may sign in with your username and CARWINGS password in navigation unit "
-"like showed below."
+"You may sign in with your username and CARWINGS password in navigation "
+"unit like showed below."
 msgstr ""
-"Puedes iniciar sesión con tu nombre de usuario y contraseña de CARWINGS en "
-"la unidad de navegación como se muestra a continuación."
+"Puedes iniciar sesión con tu nombre de usuario y contraseña de CARWINGS "
+"en la unidad de navegación como se muestra a continuación."
 
 msgid "International Phone number of TCU (+xxxxxxxxxxxx)"
 msgstr "Número de teléfono internacional de TCU (+xxxxxxxxxxxx)"

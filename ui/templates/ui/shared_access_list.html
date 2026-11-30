@@ -1,0 +1,99 @@
+{% extends 'ui/base.html' %}
+{% load i18n %}
+{% load static %}
+{% block title %} {% translate "Shared Access" %} {% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 px-4 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 space-y-4 sm:space-y-0">
+        <div>
+            <a href="/car/{{ car.vin }}" class="inline-block mt-6 text-blue-500 hover:underline text-sm sm:text-base">{% translate "Back" %}</a>
+            <div class="flex flex-row items-center">
+                {% with 'car/'|add:car.color|add:'.png' as car_static %}
+                      <img src="{% static car_static %}" style="padding-right: 15px; max-height: 60px; object-fit: cover"/>
+                    {% endwith %}
+                <h1 class="text-2xl sm:text-3xl font-semibold text-gray-800 dark:text-gray-200 align-center content-center">
+                    <span class="text-sm">{% translate 'Shared Access' %}<br/></span>
+                    {{ car.nickname }}
+                </h1>
+            </div>
+        </div>
+        <a href="{% url 'shared_access_create' car.vin %}"
+           class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-3.5 py-1.5">
+            {% translate "New invitation" %}
+        </a>
+    </div>
+
+    <div id="messages" class="mb-6">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}bg-red-100 border-red-400 text-red-700{% endif %} px-4 py-3 rounded relative {% if message.tags == 'success' %}bg-green-100 border-green-400 text-green-700{% endif %} {% if message.tags == 'info' %}bg-blue-100 border-blue-400 text-blue-700{% endif %} {% if message.tags == 'warning' %}bg-yellow-100 border-yellow-400 text-yellow-700{% endif %}" role="alert">
+                    <strong class="font-bold">
+                        {% if message.tags == 'success' %}{% translate "Success" %}!{% endif %}
+                        {% if message.tags == 'error' %}{% translate "Error" %}!{% endif %}
+                        {% if message.tags == 'info' %}{% translate "Notice" %}:{% endif %}
+                        {% if message.tags == 'warning' %}{% translate "Warning" %}:{% endif %}
+                    </strong>
+                    <span class="block sm:inline">{{ message }}</span>
+                    <span class="absolute top-0 bottom-0 right-0 px-4 py-3 cursor-pointer" onclick="this.parentElement.style.display='none';">
+                        <svg class="fill-current h-6 w-6" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <title>{% translate "Close" %}</title>
+                            <path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/>
+                        </svg>
+                    </span>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    {% for share in shares %}
+        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md space-y-2">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200 align-center content-center flex flex-row items-center gap-2">
+                        {% if share.is_pending %}{% translate "Pending invitation" %}{% else %}{{ share.user.username }} ({{ share.user.email }}){% endif %}
+                        {% if share.is_expired %}
+                            <span class="text-xs px-1 py-0.5 rounded bg-gray-200 text-gray-700">{% translate "Expired" %}</span>
+                        {% elif share.is_future %}
+                            <span class="text-xs px-1 py-0.5 rounded bg-yellow-100 text-yellow-700">{% translate "Scheduled" %}</span>
+                        {% elif not share.is_pending %}
+                            <span class="text-xs px-1 py-0.5 rounded bg-green-100 text-green-700">{% translate "Active" %}</span>
+                        {% endif %}
+                    </h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        {{ share.access_start|date:"DATETIME_FORMAT" }}
+                        &ndash;
+                        {% if share.access_end %}{{ share.access_end|date:"DATETIME_FORMAT" }}{% else %}∞{% endif %}
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="{% url 'shared_access_delete' car.vin share.pk %}"
+                       class="text-sm text-red-600 hover:underline">{% translate "Delete" %}</a>
+                    <a href="{% url 'shared_access_edit' car.vin share.pk %}"
+                       class="text-sm text-blue-600 hover:underline">{% translate "Edit" %}</a>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+                {% if share.admin_access %}
+                    {% translate "Full access (administrator)" %}
+                {% else %}
+                    {% translate "Vehicle status and information" %}{% for p in share.permissions %}, {{ p }}{% endfor %}
+                {% endif %}
+            </p>
+
+            {% if share.is_pending %}
+                <div class="flex gap-2">
+                    <input type="text" readonly value="{{ share.transfer_url }}"
+                           class="flex-1 text-sm rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-2 py-1"
+                           onclick="this.select()">
+                    <button type="button" class="text-sm text-blue-700 hover:underline"
+                            onclick="navigator.clipboard.writeText('{{ share.transfer_url|escapejs }}')">
+                        {% translate "Copy" %}
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p class="text-gray-600 dark:text-gray-400">{% translate "This car is not shared with anyone yet." %}</p>
+    {% endfor %}
+</div>
+{% endblock %}

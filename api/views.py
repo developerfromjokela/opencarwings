@@ -5,6 +5,7 @@ from dateutil import parser
 from dateutil.parser import ParserError
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import Q, FilteredRelation
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.module_loading import import_string
@@ -15,7 +16,7 @@ from rest_framework import status, permissions
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import APIException
 from rest_framework.generics import get_object_or_404, RetrieveAPIView, UpdateAPIView, DestroyAPIView, CreateAPIView, \
-    ListAPIView
+    ListAPIView, RetrieveUpdateDestroyAPIView, ListCreateAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.exceptions import TokenError
@@ -28,12 +29,16 @@ from api.models import TokenMetadata
 from api.serializers import JWTTokenObtainPairSerializer, TokenMetadataUpdateSerializer, TokenMetadataSerializer, \
     JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer
 from db import CommandPinError
-from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS
-from tculink.coordinators import TCUCoordinatorError, CommandArgumentError, SMSProviderError
+from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS, SharedAccess
+from tculink.coordinators import TCUCoordinatorError, CommandArgumentError, SMSProviderError, Command, get_permissions, \
+    CommonPermissions
 from tculink.coordinators.stub import send_command_using_provider
+from tculink.utils import permissions as ocw_permissions
 from ui.serializers import CarSerializer, CarSerializerList, AlertHistorySerializer, \
     CommandResponseSerializer, CommandErrorSerializer, CarUpdatingSerializer, CRMDistanceRecordSerializer, \
-    CommandTimerSettingSerializer, AlertHistoryFullSerializer
+    CommandTimerSettingSerializer, TCUPermissionSerializer, SharedAccessSerializer, SharedAccessOwnerSerializer, \
+    SharedAccessModifySerializer
+from ui.utils import get_permissible_car_or_404, get_permission_car_or_404
 
 logger = logging.getLogger("api")
 
@@ -47,7 +52,54 @@ class IsCarOwner(permissions.BasePermission):
     def has_object_permission(self, request, view, car_obj):
         return car_obj.owner.id == request.user.id
 
+class HasReadOnlyAccess(permissions.BasePermission):
+    # for view permission
+    def has_permission(self, request, view):
+        return request.user and request.user.is_authenticated
 
+    # for object level permissions
+    def has_object_permission(self, request, view, car_obj):
+        if car_obj.owner.id == request.user.id:
+            return True
+        _, shared_access = ocw_permissions.get_permissible_car(car_obj, request.user)
+        return shared_access is not None
+
+class HasAdminAccess(permissions.BasePermission):
+    # for view permission
+    def has_permission(self, request, view):
+        return request.user and request.user.is_authenticated
+
+    # for object level permissions
+    def has_object_permission(self, request, view, car_obj):
+        if car_obj.owner.id == request.user.id:
+            return True
+        _, shared_access = ocw_permissions.get_permissible_car(car_obj, request.user)
+        return shared_access is not None and shared_access.is_admin
+
+class HasBasicAccess(permissions.BasePermission):
+    # for view permission
+    def has_permission(self, request, view):
+        return request.user and request.user.is_authenticated
+
+    # for object level permissions
+    def has_object_permission(self, request, view, car_obj):
+        if car_obj.owner.id == request.user.id:
+            return True
+        return ocw_permissions.check_permission(car_obj, request.user, CommonPermissions.BASIC_COMMANDS)[2]
+
+class HasCarPermission(permissions.BasePermission):
+    def __init__(self, permission: str):
+        self.car_permission = permission
+
+    # for view permission
+    def has_permission(self, request, view):
+        return request.user and request.user.is_authenticated
+
+    # for object level permissions
+    def has_object_permission(self, request, view, car_obj):
+        if car_obj.owner.id == request.user.id:
+            return True
+        return ocw_permissions.check_permission(car_obj, request.user, self.car_permission)[2]
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['cars'],
@@ -67,11 +119,41 @@ class IsCarOwner(permissions.BasePermission):
     tags=['cars'],
     responses={status.HTTP_204_NO_CONTENT: "Success"}
 ))
-class CarAPIView(RetrieveAPIView, UpdateAPIView, DestroyAPIView):
-    permission_classes = [IsAuthenticated, IsCarOwner]
-    queryset = Car.objects.all()
+class CarAPIView(RetrieveUpdateDestroyAPIView):
     serializer_class = CarSerializer
     lookup_field = 'vin'
+
+    def get_permissions(self):
+        if self.request.method in permissions.SAFE_METHODS:
+            classes = [IsAuthenticated, HasReadOnlyAccess]
+        elif self.request.method == 'DELETE':
+            classes = [IsAuthenticated, IsCarOwner]
+        else:  # put + patch
+            classes = [IsAuthenticated, HasBasicAccess]
+        return [cls() for cls in classes]
+
+    def get_queryset(self):
+        if getattr(self, 'swagger_fake_view', False):
+            return Car.objects.none()
+
+        now = timezone.now()
+        user = self.request.user
+
+        return (
+            Car.objects
+            .annotate(
+                shared_access=FilteredRelation(
+                    "sharedaccess",
+                    condition=(
+                            Q(sharedaccess__user=user)
+                            & Q(sharedaccess__access_start__lte=now)
+                            & (Q(sharedaccess__access_end__isnull=True) | Q(sharedaccess__access_end__gt=now))
+                    ),
+                )
+            )
+            .select_related("shared_access")
+            .filter(Q(owner=user) | Q(shared_access__isnull=False))
+        )
 
     def update(self, request, *args, **kwargs):
         partial = kwargs.pop('partial', False)
@@ -80,8 +162,6 @@ class CarAPIView(RetrieveAPIView, UpdateAPIView, DestroyAPIView):
         serializer.is_valid(raise_exception=True)
         self.perform_update(serializer)
         return Response(CarSerializer(instance).data)
-
-
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['cars'],
@@ -98,7 +178,10 @@ class CommandTimerApiView(ListAPIView, CreateAPIView):
 
     def perform_create(self, serializer):
         car_vin = self.kwargs['vin']
-        car = Car.objects.get(vin=car_vin)
+        user = self.request.user
+        car, __, allowed = ocw_permissions.check_permission(car_vin, user, CommonPermissions.BASIC_COMMANDS)
+        if not allowed:
+            raise APIException(_("Car not found or insufficient permissions"), 404)
         if car.timer_commands.count() > 5:
             raise APIException(_("Too many timer commands, please delete one and try again"), 400)
         serializer.save()
@@ -108,12 +191,77 @@ class CommandTimerApiView(ListAPIView, CreateAPIView):
 
     def get_queryset(self):
         car_vin = self.kwargs['vin']
+        user = self.request.user
         try:
-            car_timers = Car.objects.get(vin=car_vin, owner=self.request.user).timer_commands.all()
+            car, _, allowed = ocw_permissions.check_permission(car_vin, user, CommonPermissions.BASIC_COMMANDS)
+            if not allowed:
+                raise Car.DoesNotExist()
+            car_timers = car.timer_commands.all()
         except Car.DoesNotExist:
             car_timers = []
         return car_timers
 
+@method_decorator(name='get', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+))
+@method_decorator(name='put', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    request_body=SharedAccessModifySerializer(),
+    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+))
+@method_decorator(name='patch', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    request_body=SharedAccessModifySerializer(),
+    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+))
+@method_decorator(name='delete', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    responses={status.HTTP_204_NO_CONTENT: "Success"}
+))
+class SharedAccessRetrieveApiView(RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SharedAccessOwnerSerializer
+    lookup_field = 'id'
+
+    def get_queryset(self):
+        car_vin = self.kwargs['vin']
+        user = self.request.user
+        return SharedAccess.objects.filter(car__vin=car_vin, car__owner=user)
+
+@method_decorator(name='get', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    responses={status.HTTP_200_OK: SharedAccessSerializer(many=True)}
+))
+@method_decorator(name='post', decorator=swagger_auto_schema(
+    tags=['shared access'],
+    operation_description='Create new shared access invite (requires 2FA code if enabled)',
+    request_body=SharedAccessModifySerializer(),
+    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+))
+class SharedAccessListCreateApiView(ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = SharedAccessOwnerSerializer
+
+    def get_serializer(self, *args, **kwargs):
+        if self.request.method != 'GET':
+            kwargs.setdefault('context', self.get_serializer_context())
+            create_serializer =  SharedAccessModifySerializer(*args, **kwargs)
+            create_serializer.fields["otp_code"].required = self.request.user.is_2fa_enabled()
+            create_serializer.fields["otp_code"].allow_null = not self.request.user.is_2fa_enabled()
+            return create_serializer
+        return super().get_serializer(*args, **kwargs)
+
+    def perform_create(self, serializer):
+        car_vin = self.kwargs['vin']
+        if SharedAccess.objects.filter(car__vin=car_vin).count() > 20:
+            raise APIException(_("Vehicle has been shared too many times, please delete at least one share and try again."), 400)
+        serializer.save()
+
+    def get_queryset(self):
+        car_vin = self.kwargs['vin']
+        user = self.request.user
+        return SharedAccess.objects.filter(car__vin=car_vin, car__owner=user)
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['cars'],
@@ -140,8 +288,12 @@ class CommandTimerRetrieveApiView(RetrieveAPIView, UpdateAPIView, DestroyAPIView
 
     def get_queryset(self):
         car_vin = self.kwargs['vin']
+        user = self.request.user
         try:
-            car_timers = Car.objects.get(vin=car_vin, owner=self.request.user).timer_commands.all()
+            car, _, allowed = ocw_permissions.check_permission(car_vin, user, CommonPermissions.BASIC_COMMANDS)
+            if not allowed:
+                raise Car.DoesNotExist()
+            car_timers = car.timer_commands.all()
         except Car.DoesNotExist:
             car_timers = []
         return car_timers
@@ -265,9 +417,26 @@ def sign_out(request):
 def cars_api(request):
     if not request.user.is_authenticated:
         return Response(status=status.HTTP_401_UNAUTHORIZED)
-    car = Car.objects.filter(owner=request.user)
+    now = timezone.now()
+    user = request.user
 
-    serializer = CarSerializerList(car, many=True)
+    cars = (
+        Car.objects
+        .annotate(
+            shared_access=FilteredRelation(
+                "sharedaccess",
+                condition=(
+                        Q(sharedaccess__user=user)
+                        & Q(sharedaccess__access_start__lte=now)
+                        & (Q(sharedaccess__access_end__isnull=True) | Q(sharedaccess__access_end__gt=now))
+                ),
+            )
+        )
+        .select_related("shared_access")
+        .filter(Q(owner=user) | Q(shared_access__isnull=False))
+    )
+
+    serializer = CarSerializerList(cars, many=True)
     return Response(serializer.data)
 
 @swagger_auto_schema(
@@ -275,7 +444,7 @@ def cars_api(request):
     method='get',
     tags=['alerts'],
     responses={
-        200: AlertHistoryFullSerializer(many=True),
+        200: AlertHistorySerializer(many=True),
         401: 'Not authorized',
         404: 'Car not found',
     }
@@ -284,11 +453,29 @@ def cars_api(request):
 def alerts_api(request, vin):
     if not request.user.is_authenticated:
         return Response(status=status.HTTP_401_UNAUTHORIZED)
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, _ = get_permissible_car_or_404(vin, request.user)
     alerts = AlertHistory.objects.filter(car=car).order_by('-timestamp')[:25]
     serializer = AlertHistorySerializer(alerts, many=True)
     return Response(serializer.data)
 
+
+@swagger_auto_schema(
+    operation_description="Retrieve supported permissions for a vehicle",
+    method='get',
+    tags=['cars'],
+    responses={
+        200: TCUPermissionSerializer(many=True),
+        401: 'Not authorized',
+        404: 'Car not found',
+    }
+)
+@api_view(['GET'])
+def permissions_api(request, vin):
+    if not request.user.is_authenticated:
+        return Response(status=status.HTTP_401_UNAUTHORIZED)
+    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    serializer = TCUPermissionSerializer(get_permissions(car.tcu_type), many=True)
+    return Response(serializer.data)
 
 
 @swagger_auto_schema(
@@ -325,12 +512,12 @@ def probe_location_hist(request, vin):
     if not request.user.is_authenticated:
         return Response(status=status.HTTP_401_UNAUTHORIZED)
 
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
 
     start_date = request.query_params.get('start')
     end_date = request.query_params.get('end')
 
-    alerts = CRMDistanceRecord.objects.filter(car=car).order_by('-timestamp')
+    locations = CRMDistanceRecord.objects.filter(car=car).order_by('-timestamp')
     if start_date and end_date:
         try:
             start = parser.parse(start_date)
@@ -342,7 +529,7 @@ def probe_location_hist(request, vin):
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
-            alerts = alerts.filter(timestamp__range=[start, end])
+            locations = locations.filter(timestamp__range=[start, end])
         except ParserError:
             return Response(
                 {'error': 'Invalid date format'},
@@ -354,9 +541,9 @@ def probe_location_hist(request, vin):
             status=status.HTTP_400_BAD_REQUEST
         )
     else:
-        alerts = alerts[:25]
+        locations = locations[:25]
 
-    serializer = CRMDistanceRecordSerializer(alerts, many=True)
+    serializer = CRMDistanceRecordSerializer(locations, many=True)
     return Response(serializer.data)
 
 @swagger_auto_schema(
@@ -438,14 +625,17 @@ def change_command_pin(request):
 def command_api(request, vin):
     if not request.user.is_authenticated:
         return Response(status=status.HTTP_401_UNAUTHORIZED)
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, shared_access = get_permissible_car_or_404(vin, request.user)
     command_type = request.data.get('command_type')
     command_payload = request.data.get('command_payload', None)
     command_pin = request.data.get('command_pin', None)
 
+    supported_commands = ocw_permissions.allowed_commands_car(car, request.user)
     try:
         command_type = int(command_type)
-        if command_type in dict(COMMAND_TYPES):
+        if command_type in Command:
+            if command_type not in supported_commands:
+                return Response({'error': 'Command not supported'}, status=status.HTTP_400_BAD_REQUEST)
             try:
                 if command_type in SENSITIVE_COMMANDS:
                     if not request.user.is_command_pin_set() and hasattr(django.conf.settings,

@@ -27,3 +27,4 @@ PyOTP~=2.12.0
 qrcode~=8.2
 Twisted[tls,http2]~=26.10.0
 xxhash~=4.1.0
+django-stubs-ext==6.1.2

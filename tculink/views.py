@@ -98,3 +98,12 @@ def ficosa_http_gateway(request):
     if request.method != 'POST' or request.headers.get('Content-Type') != 'application/octet-stream':
         return redirect('/')
     return ficosa.handle_request(request)
+
+@authentication_classes([])
+@permission_classes([])
+@csrf_exempt
+def ficosa_http_gateway_renault(request):
+    """Handle FICOSA TCU POST request."""
+    if request.method != 'POST' or request.headers.get('Content-Type') != 'application/octet-stream':
+        return redirect('/')
+    return ficosa.handle_request_renault(request)

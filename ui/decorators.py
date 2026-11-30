@@ -2,7 +2,8 @@ import time
 from functools import wraps
 
 from django.contrib import messages
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
@@ -48,7 +49,14 @@ def require_recent_2fa(view_func):
             otp_code = request.POST.get('otp')
             if otp_code and request.user.verify_otp(otp_code):
                 request.session['last_2fa'] = time.time()
-                return view_func(request, *args, **kwargs)
+                next_path = request.POST.get('next_path', '')
+                if not url_has_allowed_host_and_scheme(
+                        next_path,
+                        allowed_hosts={request.get_host()},
+                        require_https=request.is_secure(),
+                ):
+                    next_path = request.path
+                return redirect(next_path)
             messages.error(request, _("Code is not valid!"))
 
         return render(request, 'ui/reverify_otp.html', {

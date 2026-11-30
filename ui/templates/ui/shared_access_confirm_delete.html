@@ -1,0 +1,25 @@
+{% extends 'ui/base.html' %}
+{% load i18n %}
+{% block title %} {% translate "Delete shared access" %} {% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-10 px-4 space-y-6">
+    <h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">{% translate "Delete shared access" %}</h1>
+    <p class="text-gray-700 dark:text-gray-300">
+        {% if share.user %}
+            {% blocktranslate with name=share.user.username car=car.nickname %}<strong>{{ name }}</strong> will lose access to {{ car }}.{% endblocktranslate %}
+        {% else %}
+            {% blocktranslate with car=car.nickname %}This pending invitation for {{ car }} will stop working.{% endblocktranslate %}
+        {% endif %}
+    </p>
+    <form method="post" class="flex gap-3">
+        {% csrf_token %}
+        <button type="submit" class="text-white bg-red-700 hover:bg-red-800 font-medium rounded-lg text-sm px-3.5 py-1.5">
+            {% translate "Delete" %}
+        </button>
+        <a href="{% url 'shared_access_list' car.vin %}" class="text-sm text-gray-600 dark:text-gray-400 px-3.5 py-1.5">
+            {% translate "Cancel" %}
+        </a>
+    </form>
+</div>
+{% endblock %}

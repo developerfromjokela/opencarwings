@@ -1,13 +1,16 @@
 from random import randint
+from typing import Final
 
-from django.utils import timezone
-
-from db.models import Car, COMMAND_TYPES
-from tculink.coordinators import InvalidCommandError, SMSError, CommandArgumentError
-from tculink.coordinators.stub import TCULink
-from tculink.sms import send_using_provider, SMSType
 from django.conf import settings
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from frozenlist import FrozenList
+
+from db.models import Car
+from tculink.coordinators import InvalidCommandError, SMSError, CommandArgumentError, Command, CommonPermissions
+from tculink.coordinators.stub import TCULink, TCUPermission
+from tculink.sms import send_using_provider, SMSType
+
 
 def convert_abrp(car: Car):
     power = 0
@@ -36,13 +39,16 @@ def convert_abrp(car: Car):
     }
 
 class Continental2012(TCULink):
-    CODE = 'continental2012'
-    SUPPORTED_COMMANDS = [1,2,3,4,5]
-    REQUIRED_SMS_TYPES = [SMSType.TEXT]
-
+    CODE: Final = 'continental2012'
+    SUPPORTED_COMMANDS = FrozenList([Command.REFRESH_DATA,Command.CHARGE_START,Command.AC_ON,Command.AC_OFF,Command.READ_CONFIGURATION])
+    REQUIRED_SMS_TYPES = FrozenList([SMSType.TEXT])
+    PERMISSIONS = FrozenList([
+        TCUPermission(code = CommonPermissions.BASIC_COMMANDS, name=CommonPermissions.NAMES[CommonPermissions.BASIC_COMMANDS], commands=FrozenList(SUPPORTED_COMMANDS)),
+        TCUPermission(code = CommonPermissions.READ_PROBE, name=CommonPermissions.NAMES[CommonPermissions.READ_PROBE]),
+    ])
 
     def send_command(self, command: int, payload, car: Car):
-        if command in dict(COMMAND_TYPES) and command in self.SUPPORTED_COMMANDS:
+        if command in Command and command in self.SUPPORTED_COMMANDS:
             if payload is not None and set(payload.keys()) != {"timer"}:
                 raise CommandArgumentError("Command does not support payload field")
             try:

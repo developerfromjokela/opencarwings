@@ -24,7 +24,7 @@ from rest_framework.authtoken.models import Token
 
 from api.utils import OTPNotEnabledError
 from db import CommandPinError
-from tculink.coordinators import COORDINATORS
+from tculink.coordinators import COORDINATORS, Command
 
 PIN_LOCKOUT_DURATION = timedelta(minutes=15)
 MAX_INVALID_PIN_ATTEMPTS = 5
@@ -68,26 +68,35 @@ ALERT_TYPES = (
 )
 
 COMMAND_TYPES = (
-    (0, _('No command')),
-    (1, _('Refresh data')),
-    (2, _('Charge start')),
-    (6, _('Charge start')+' 80%'),
-    (3, _('A/C on')),
-    (4, _('A/C off')),
-    (5, _('Read configuration')),
-    (7, _('Door unlock')),
-    (8, _('Door lock')),
-    (9, _('Horn')),
-    (10, _('Lights')),
-    (11, _('Horn & Lights')),
-    (12, _('Stop Horn & light')),
-    (13, _('Remote Start')),
-    (14, _('Remote Stop')),
-    (15, _("Configuration Request")),
-    (16, _('End Battery Lease Contract'))
+    (Command.NO_COMMAND, _('No command')),
+    (Command.REFRESH_DATA, _('Refresh data')),
+    (Command.CHARGE_START, _('Charge start')),
+    (Command.CHARGE_START_80, _('Charge start')+' 80%'),
+    (Command.AC_ON, _('A/C on')),
+    (Command.AC_OFF, _('A/C off')),
+    (Command.READ_CONFIGURATION, _('Read configuration')),
+    (Command.DOOR_UNLOCK, _('Door unlock')),
+    (Command.DOOR_LOCK, _('Door lock')),
+    (Command.HORN, _('Horn')),
+    (Command.LIGHTS, _('Lights')),
+    (Command.HORN_AND_LIGHTS, _('Horn & Lights')),
+    (Command.STOP_HORN_LIGHTS, _('Stop Horn & light')),
+    (Command.REMOTE_START, _('Remote Start')),
+    (Command.REMOTE_STOP, _('Remote Stop')),
+    (Command.CONFIGURATION_REQUEST, _("Configuration Request")),
+    (Command.END_BATTERY_LEASE, _('End Battery Lease Contract'))
 )
 
-SENSITIVE_COMMANDS = [7,8,9,10,11,12,13,14,16]
+SENSITIVE_COMMANDS = [
+    Command.DOOR_UNLOCK,
+    Command.DOOR_LOCK,
+    Command.HORN,
+    Command.LIGHTS,Command.HORN_AND_LIGHTS,
+    Command.STOP_HORN_LIGHTS,
+    Command.REMOTE_START,
+    Command.REMOTE_STOP,
+    Command.END_BATTERY_LEASE
+]
 
 COMMAND_RESULTS = (
     (-1, _('Waiting')),
@@ -489,6 +498,7 @@ class CarTransferRequest(models.Model):
     def claim(self, user):
         car = self.car
         car.owner = user
+        SharedAccess.objects.filter(car=car).delete() # delete all shared access before becoming owner
         if not self.keep_history:
             for model in (AlertHistory, CRMLatest, CRMLifetime, CRMExcessiveAirconRecord, CRMExcessiveIdlingRecord,
                           CRMMonthlyRecord, CRMMSNRecord, CRMChargeRecord, CRMChargeHistoryRecord,
@@ -497,6 +507,7 @@ class CarTransferRequest(models.Model):
             for dot in DOTFile.objects.filter(car=car):
                 dot.file.delete(save=False)
                 dot.delete()
+            car.abrp_token = None
             car.send_to_car_location.all().delete()
             car.route_plans.all().delete()
             car.timer_commands.all().delete()
@@ -792,3 +803,34 @@ class DOTFile(models.Model):
     capture_ts = models.DateTimeField(null=True, default=None, blank=True)
     upload_ts = models.DateTimeField(default=timezone.now)
     file = models.FileField(upload_to="probe/dotfiles/%Y/%m/%d/")
+
+## Shared access
+
+class SharedAccess(models.Model):
+    car = models.ForeignKey(Car, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, default=None)
+    access_start = models.DateTimeField(default=timezone.now)
+    access_end = models.DateTimeField(default=None, null=True, blank=True)
+    admin_access = models.BooleanField(_("Admin access"), default=False)
+    permissions = models.JSONField(_("Permissions"), default=list)
+    transfer_code = models.CharField(_("transfer code"), max_length=32, default=generate_transfer_code)
+
+    def send_owner_notification(self):
+        """Send notification to owner. Returns boolean."""
+        body = render_to_string('emails/new_shared_access.txt', {
+            'car': self.car
+        })
+        subject = _('New shared access invitation has been created for your vehicle')
+        try:
+            send_mail(f'{subject} - OpenCARWINGS', body, settings.DEFAULT_FROM_EMAIL, [self.car.owner.email])
+        except (smtplib.SMTPException, OSError):
+            return False
+        return True
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["user", "car"])
+        ]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "car"], name="unique_shared_access")
+        ]

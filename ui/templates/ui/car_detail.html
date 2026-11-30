@@ -25,6 +25,7 @@
                         </div>
                         <div class="carrier" id="carrier">{{ car.carrier }}</div>
                     </div>
+                    {% if shared_access %}<i class="mic material-symbols-outlined mr-2" title="{% trans 'Shared Access' %}">share</i>{% endif %}
                     {{ car.nickname }}
                     {% now "U" as current_time %}
                     {% if car.last_connection %}
@@ -50,6 +51,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-3 space-y-3 sm:space-y-0">
                 <div class="flex items-center">
                     <div class="spinner mx-3 flex-0" id="command-spinner"></div>
+                    {% if command_choices %}
                     <select id="command-select" class="flex-1 sm:w-auto border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600">
                         {% for value, label in command_choices %}
                             {% if value != 15 %}
@@ -57,8 +59,9 @@
                             {% endif %}
                         {% endfor %}
                     </select>
+                    {% endif %}
                 </div>
-                <button id="send-command" class="bg-blue-500 text-white rounded-md hover:bg-blue-600 flex-1 sm:w-auto">{% translate "Send command" %}</button>
+                {% if command_choices %}<button id="send-command" class="bg-blue-500 text-white rounded-md hover:bg-blue-600 flex-1 sm:w-auto">{% translate "Send command" %}</button>{% endif %}
             </div>
         </div>
 
@@ -95,18 +98,19 @@
           <div class="tab-nav border-b border-gray-200 dark:border-gray-700 flex overflow-x-auto whitespace-nowrap scroll-smooth hide-scrollbar">
             <button class="tab-btn px-3 py-2 hover:text-blue-500 focus:outline-none {% if not show_settings %}text-blue-500 border-b-2 border-blue-500{% else %}text-gray-600 dark:text-gray-400{% endif %} text-sm sm:text-base" data-tab="overview">{% translate "Overview" %}</button>
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="ev-status">{% translate "EV Status" %}</button>
-            <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="timers">{% translate "Timers" %}</button>
-            <a href="/car/{{ car.vin }}/probeviewer" class="px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base">{% translate "Vehicle journal" %}</a>
+            {% if basic_allowed %}<button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="timers">{% translate "Timers" %}</button>{% endif %}
+            {% if probe_allowed %}<a href="/car/{{ car.vin }}/probeviewer" class="px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base">{% translate "Vehicle journal" %}</a>{% endif %}
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="location">{% translate "Location" %}</button>
             {% if car.tcu_type != 'continental2012' %}
-            <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="veh-health">{% translate "Vehicle Health Report" %}<span class="ml-2 bg-blue-500 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-sm">{% translate "New!" %}</span></button>
+            <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="veh-health">{% translate "Vehicle Health Report" %}</button>
             {% endif %}
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="recent-alerts">{% translate "Recent Alerts" %}</button>
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="routeplanner">{% translate "Route Planner" %}</button>
-            <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="carwings">CARWINGS</button>
+            {% if basic_allowed %}<button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="carwings">CARWINGS</button>{% endif %}
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="basic-info">{% translate "Basic Info" %}</button>
             <button class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base" data-tab="tcu-config">{% translate "TCU Configuration" %}</button>
-            <button class="tab-btn px-3 py-2 hover:text-blue-500 focus:outline-none {% if show_settings %}text-blue-500 border-b-2 border-blue-500{% else %}text-gray-600 dark:text-gray-400{% endif %} text-sm sm:text-base" data-tab="settings">{% translate "Settings" %}</button>
+            {% if car.owner == request.user %}<a href="{% url 'shared_access_list' car.vin %}" class="tab-btn px-3 py-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 focus:outline-none text-sm sm:text-base">{% translate "Shared Access" %}<span class="ml-2 bg-blue-500 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-sm">{% translate "New!" %}</span></a>{% endif %}
+            {% if is_admin %}<button class="tab-btn px-3 py-2 hover:text-blue-500 focus:outline-none {% if show_settings %}text-blue-500 border-b-2 border-blue-500{% else %}text-gray-600 dark:text-gray-400{% endif %} text-sm sm:text-base" data-tab="settings">{% translate "Settings" %}</button>{% endif %}
           </div>
 
           <button class="scroll-arrow right-arrow absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray:700 text-gray-600 dark:text-gray-300 p-2 rounded-full hidden">
@@ -246,7 +250,7 @@
                     <div><dt class="text-gray-700 dark:text-gray-300 font-semibold">{% translate "Last Connection" %}:</dt><dd class="text-gray-600 dark:text-gray-300" id="last_connection">{{ car.last_connection|default:"Never"|date:"Y-m-d H:i" }}</dd></div>
                 </dl>
             </div>
-
+            {% if basic_allowed %}
             <div id="timers" class="tab-content">
                 <div class="mb-6" style="min-height: 450px; min-width: 350px;">
                     <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200 flex items-center">{% translate "Timers" %} <button onclick="addNewTimer()" class="ml-2 px-2 py-1 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none">{% translate "Add" %}</button></h2>
@@ -304,6 +308,7 @@
                 <div><dd class="text-gray-600 dark:text-gray-300">{% translate "Note: Times are shown in local local timezone" %}</dd></div>
 
             </div>
+            {% endif %}
 
             <!-- TCU Configuration -->
             {% if car.tcu_type != 'continental2012' %}
@@ -361,6 +366,7 @@
             <!-- Location -->
             <div id="location" class="tab-content">
                 <div id="map" class="map mb-4"></div>
+                {% if basic_allowed %}
                 <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-4 flex items-center">{% translate "Send location to car" %}<div class="spinner ml-2" id="send-to-car-spinner"></div></h2>
                 <form id="send-to-car-search-form">
                     <input type="search" required minlength="2" placeholder="{% translate "Search for locations or enter google/apple maps link" %}" id="send-to-car-search" class="w-full p-2 border rounded dark:bg-gray-600 mt-1 dark:bg-gray-700 dark:border-gray-800">
@@ -374,6 +380,7 @@
                 </div>
                 <button class="btn-s-disabled text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 me-2 mb-2 mt-5 " id="send-to-car-submit" disabled="disabled">{% translate "Send" %}</button>
                 <hr class="mt-2 mb-2"/>
+                {% endif %}
                 <dl class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-sm sm:text-base">
                     <div><dt class="text-gray-700 dark:text-gray-300">{% translate "At Home" %}:</dt><dd class="text-gray-600 dark:text-gray-300" id="home">{{ car.location.home|yesno:_("Yes,No") }}</dd></div>
                     <div><dt class="text-gray-700 dark:text-gray-300">{% translate "Coordinates" %}:</dt><dd class="text-gray-600 dark:text-gray-300" id="car-coordinates">{{ car.location.lat }},{{ car.location.lon }}</dd></div>
@@ -387,7 +394,7 @@
             <div id="routeplanner" class="tab-content">
                 <div class="flex flex-col md:flex-row gap-3 sm:gap-4" style="min-height: 500px;">
                     <div id="routeplans" class="mb-6" style="min-width: 350px; max-width: 500px;">
-                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-4 flex items-center">{% translate "Route plans" %} <button onclick="addNewPlan()" class="ml-2 px-2 py-1 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none">{% translate "Add" %}</button></h2>
+                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-4 flex items-center">{% translate "Route plans" %} {% if basic_allowed %}<button onclick="addNewPlan()" class="ml-2 px-2 py-1 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none">{% translate "Add" %}</button>{% endif %}</h2>
                         <div id="routeplans-list" class="mt-2 space-y-2">
                             {% for plan in car.route_plans.all %}
                                 <div class="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
@@ -439,7 +446,7 @@
                     <div id="routeplanmap" class="map mb-4 flex-1 rounded-md" style="min-height: 300px;"></div>
                 </div>
             </div>
-
+            {% if basic_allowed %}
             <div id="carwings" class="tab-content" data-accordion="open">
                   <h2 id="favorite-heading">
                     <button type="button" class="collapsing-btn flex items-center justify-between w-full text-gray-900  p-5 font-medium rtl:text-right border border-b-0 border-gray-200 focus:ring-4 focus:ring-gray-200 gap-3" data-accordion-target="#favorite-body" aria-expanded="true" aria-controls="favorite-body">
@@ -504,6 +511,7 @@
                   </div>
                 <button onclick="saveCarwingsSettings()" class="btn-s-disabled text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 me-2 mb-2 mt-5 " id="carwings-save" disabled="disabled">{% translate "Save" %}</button>
             </div>
+            {% endif %}
 
             <!-- Recent Alerts -->
             <div id="recent-alerts" class="tab-content">
@@ -681,7 +689,7 @@
                             </div>
                         </div>
                     </details>
-
+                    {% if request.user == car.owner %}
                     <details class="settings-group border rounded-lg dark:border-gray-600 mt-5">
                         <summary class="settings-summary cursor-pointer select-none list-none flex items-center justify-between p-3 font-medium text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-700 rounded-lg">
                             <span>{% translate "Transfer ownership" %}</span>
@@ -696,6 +704,7 @@
                             <a href="{% url 'car_transfer_create' vin=car.vin %}" class="inline-block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2">{% if pending_transfer %}{% translate "Manage transfer" %}{% else %}{% translate "Transfer this car" %}{% endif %}</a>
                         </div>
                     </details>
+                    {% endif %}
 
                     <div class="pt-2">
                         <button class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 me-2 mb-2 mt-5" type="submit">{% translate "Save" %}</button>
@@ -922,6 +931,7 @@
 
         const imperial = {{ imperial }};
         const has2fa = {{ has_2fa }};
+        const basicAllowed = {{ basic_allowed|yesno:"true,false" }}
         const sensitiveCommands = JSON.parse(document.getElementById('sensitiveCommands').textContent);
         let hasPin = {{ has_pin }};
         const pinEnforce = {{ pin_enforce }};
@@ -1215,16 +1225,21 @@
                 commandSpinner.classList.remove('success')
             if ((commandType === -1 && requested) || commandType === 3) {
                 commandSpinner.style.display = 'inline-block';
-                sendCommandButton.disabled = true;
-                sendCommandButton.classList.add('opacity-50', 'cursor-not-allowed');
+                if (sendCommandButton) {
+                    sendCommandButton.disabled = true;
+                    sendCommandButton.classList.add('opacity-50', 'cursor-not-allowed');
+                }
             } else {
                 commandSpinner.style.display = 'none';
-                sendCommandButton.disabled = false;
-                sendCommandButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                if (sendCommandButton) {
+                    sendCommandButton.disabled = false;
+                    sendCommandButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
             }
         }
 
         function updateSendToCarState(enabled, searching) {
+            if (!basicAllowed) return
             sendToCarButton.disabled = enabled ? "" : "disabled";
             sendToCarSpinner.style.display = searching ? "inline-block" : "none";
         }
@@ -1302,20 +1317,21 @@
         function removeCarConfirm() {
             if (confirm("Do you really want to delete this car?")) {
                 fetch(`/api/car/${vin}/`, {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': '{{ csrf_token }}'
-                }
-                })
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}'
+                        }
+                    })
                     .then(resp => {
                         if (resp.status === 204) {
                             window.location.href = "/"
-                        } else if (resp.json()) {
-                            let data = resp.json();
-                            showNotification({title: '{% translate "Error sending command" %}', message: data.error ?? data, type: 'error'});
                         } else {
-                            showNotification({title: '{% translate "Error sending command" %}', message: resp.statusText, type: 'error'});
+                            resp.json().then(data => {
+                                showNotification({title: '{% translate "Error sending command" %}', message: data.error ?? data, type: 'error'});
+                            }).catch((_) => {
+                                showNotification({title: '{% translate "Error sending command" %}', message: resp.statusText, type: 'error'});
+                            })
                         }
                     })
                     .catch(error => {
@@ -1373,8 +1389,10 @@
                 }
             }
 
-            updateFvtChnItems();
-            updateCustomChnItems();
+            if (basicAllowed) {
+                updateFvtChnItems();
+                updateCustomChnItems();
+            }
 
             carColor = data.color;
             carName = data.nickname;
@@ -1496,11 +1514,13 @@
                 connectionStatus.title = '{% translate 'Last connected' %}: N/A'
             }
 
-            sendToCarResults.innerHTML = '';
-            if (data.send_to_car_location) {
-                sendToCarResults.innerText  = `{% translate "Last shared location" %}: ${data.send_to_car_location.name}`;
-            } else {
-                sendToCarResults.innerText = '{% translate "No past shared location" %}'
+            if (sendToCarResults) {
+                sendToCarResults.innerHTML = '';
+                if (data.send_to_car_location) {
+                    sendToCarResults.innerText  = `{% translate "Last shared location" %}: ${data.send_to_car_location.name}`;
+                } else {
+                    sendToCarResults.innerText = '{% translate "No past shared location" %}'
+                }
             }
 
             updateCommandState(data.command_result, data.command_requested);
@@ -1549,6 +1569,7 @@
                     body.command_pin = pin.toString();
                 }
             }
+            updateCommandState(-1, true);
             fetch(`/api/command/${vin}/`, {
                 method: 'POST',
                 headers: {
@@ -1559,8 +1580,9 @@
             })
             .then(response => response.json())
             .then(data => {
-                if (data.error) {
-                    showNotification({title: '{% translate "Error sending command" %}', message: data.error ?? data, type: 'error'})
+                if (data.error || data.detail) {
+                    updateCommandState(0, false);
+                    showNotification({title: '{% translate "Error sending command" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                 } else {
                     if (currentSmsConfig && currentSmsConfig.provider === 'ondevice') {
                         window.location.href = `sms:${currentSmsConfig.phone}?body={{ sms_message }}`;
@@ -1568,149 +1590,89 @@
                 }
             })
             .catch(error => {
+                updateCommandState(0, false);
                 console.error('{% translate "Error sending command" %}:', error);
                 showNotification({title: '{% translate "Error sending command" %}', message: error.error ?? error, type: 'error'})
             });
         }
 
-        sendCommandButton.addEventListener('click', () => {
-            if (sendCommandButton.disabled) return;
+        if (sendCommandButton) {
+            sendCommandButton.addEventListener('click', () => {
+                if (sendCommandButton.disabled) return;
 
-            const commandType = commandSelect.value;
-            sendCommand(commandType)
-        });
-
-
-        sendToCarButton.addEventListener('click', () => {
-            updateSendToCarState(false, true);
-
-            const sendToCarOption = JSON.parse(sendToCarResults.querySelector('input[name="send-to-car-option"]:checked').value);
-
-            fetch(`/api/car/${vin}/`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': '{{ csrf_token }}'
-                },
-                body: JSON.stringify({ send_to_car_location: sendToCarOption })
-            })
-            .then(response => response.json())
-            .then(data => {
-                updateSendToCarState(false, false);
-                if (data.error) {
-                    showNotification({title: '{% translate "Error sending location to car" %}', message: data.error ?? data, type: 'error'})
-                } else {
-                    showNotification({message: "{% translate "Location sent!" %}", type: "success"});
-                    updateCarUIElements(data);
-                }
-            })
-            .catch(error => {
-                updateSendToCarState(false, false);
-                console.error('{% translate "Error sending location to car" %}:', error);
-                showNotification({title: '{% translate "Error sending location to car" %}', message: error.error ?? error, type: 'error'})
+                const commandType = commandSelect.value;
+                sendCommand(commandType)
             });
-        })
+        }
 
-        document.getElementById('send-to-car-search-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            updateSendToCarState(false, true);
-            map.invalidateSize();
-            sendToCarResults.innerHTML = '';
+        if (sendToCarButton) {
+            sendToCarButton.addEventListener('click', () => {
+                updateSendToCarState(false, true);
 
-            const searchFieldValue = sendToCarSearch.value.trim();
-            let linkMatchResult = mapUrlRegex.exec(searchFieldValue);
-            if (linkMatchResult && linkMatchResult.length > 0) {
-                fetch('/api/maplink/resolve', {
-                    method: 'POST',
+                const sendToCarOption = JSON.parse(sendToCarResults.querySelector('input[name="send-to-car-option"]:checked').value);
+
+                fetch(`/api/car/${vin}/`, {
+                    method: 'PATCH',
                     headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': '{{ csrf_token }}'
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
                     },
-                    body: JSON.stringify({url: linkMatchResult[0]})
-                }).then(response => response.json())
+                    body: JSON.stringify({ send_to_car_location: sendToCarOption })
+                })
+                .then(response => response.json())
                 .then(data => {
                     updateSendToCarState(false, false);
-                    if (data.location) {
-                        const location = data.location;
-
-                        // Create list element
-                        const ul = document.createElement('ul');
-                        ul.className = 'space-y-2';
-                        const li = document.createElement('li');
-                        li.className = 'bg-gray-100 p-4 py-2 rounded-lg hover:bg-gray-200 transition flex items-start';
-
-                        if (location.name === location.address) {
-                            location.name = undefined;
-                        }
-
-                        const jsonValue = JSON.stringify({lat: location.lat, lon: location.lon, name: (location.name || location.address).substring(0, 32)});
-
-                        li.innerHTML = `
-                          <div class="flex items-center space-x-3">
-                            <input type="radio" class="h-4 w-4 text-blue-600 rounded" name="send-to-car-option" checked />
-                            <div class="flex flex-col">
-                              <h3 class="text-sm font-semibold text-gray-800 stc-locname"></h3>
-                              <p class="text-sm text-gray-600 stc-locaddr" style="display: ${location.name ? "block" : "none"}"></p>
-                            </div>
-                          </div>
-                        `;
-
-                        li.querySelector('.stc-locname').innerText = location.name || location.address;
-                        li.querySelector('.stc-locaddr').innerText = location.address || '{% translate "No address" %}';
-
-                        li.querySelector('input[type="radio"]').value = jsonValue;
-                        ul.appendChild(li);
-                        sendToCarResults.appendChild(ul);
-
-                        marker = updateMap(location.lat, location.lon, map, marker, 16)
-                        updateSendToCarState(true, false);
-
+                    if (data.error || data.detail) {
+                        showNotification({title: '{% translate "Error sending location to car" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                     } else {
-                        sendToCarResults.innerText = '{% translate "Could not get location from map link" %}'
+                        showNotification({message: "{% translate "Location sent!" %}", type: "success"});
+                        updateCarUIElements(data);
                     }
                 })
                 .catch(error => {
                     updateSendToCarState(false, false);
-                    console.error(error);
-                    sendToCarResults.innerText = '{% translate "Error searching locations" %}: '+error.error ?? error;
+                    console.error('{% translate "Error sending location to car" %}:', error);
+                    showNotification({title: '{% translate "Error sending location to car" %}', message: error.error ?? error, type: 'error'})
                 });
-                return
-            }
+            })
 
-            fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q: searchFieldValue, format: 'json', addressdetails: 1, limit: 5}).toString())
-                .then(response => response.json())
-                .then(data => {
-                    updateSendToCarState(false, false);
-                    if (data.length > 0) {
-                          // Create list element
-                          const ul = document.createElement('ul');
-                          ul.className = 'space-y-2';
+            document.getElementById('send-to-car-search-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                updateSendToCarState(false, true);
+                map.invalidateSize();
+                sendToCarResults.innerHTML = '';
 
-                          data.forEach(location => {
+                const searchFieldValue = sendToCarSearch.value.trim();
+                let linkMatchResult = mapUrlRegex.exec(searchFieldValue);
+                if (linkMatchResult && linkMatchResult.length > 0) {
+                    fetch('/api/maplink/resolve', {
+                        method: 'POST',
+                        headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                        },
+                        body: JSON.stringify({url: linkMatchResult[0]})
+                    }).then(response => response.json())
+                    .then(data => {
+                        updateSendToCarState(false, false);
+                        if (data.location) {
+                            const location = data.location;
+
+                            // Create list element
+                            const ul = document.createElement('ul');
+                            ul.className = 'space-y-2';
                             const li = document.createElement('li');
                             li.className = 'bg-gray-100 p-4 py-2 rounded-lg hover:bg-gray-200 transition flex items-start';
 
-                            // Extract address components
-                            const address = location.address || {};
-                            const addressParts = [
-                                (address.road ? [address.road,
-                                address.house_number].join(" ") : ''),
-                              address.neighbourhood,
-                              address.suburb,
-                              address.town,
-                              address.postcode,
-                              address.country
-                            ].filter(part => part).join(', ');
-
-                            if (location.name === address.road) {
+                            if (location.name === location.address) {
                                 location.name = undefined;
                             }
 
-                            const jsonValue = JSON.stringify({lat: location.lat, lon: location.lon, name: (location.name || address.road).substring(0, 32)});
+                            const jsonValue = JSON.stringify({lat: location.lat, lon: location.lon, name: (location.name || location.address).substring(0, 32)});
 
                             li.innerHTML = `
                               <div class="flex items-center space-x-3">
-                                <input type="radio" class="h-4 w-4 text-blue-600 rounded" name="send-to-car-option" />
+                                <input type="radio" class="h-4 w-4 text-blue-600 rounded" name="send-to-car-option" checked />
                                 <div class="flex flex-col">
                                   <h3 class="text-sm font-semibold text-gray-800 stc-locname"></h3>
                                   <p class="text-sm text-gray-600 stc-locaddr" style="display: ${location.name ? "block" : "none"}"></p>
@@ -1718,35 +1680,99 @@
                               </div>
                             `;
 
-                            li.querySelector('.stc-locname').innerText = location.name || addressParts;
-                            li.querySelector('.stc-locaddr').innerText = addressParts || '{% translate "No address" %}';
+                            li.querySelector('.stc-locname').innerText = location.name || location.address;
+                            li.querySelector('.stc-locaddr').innerText = location.address || '{% translate "No address" %}';
 
                             li.querySelector('input[type="radio"]').value = jsonValue;
-
-
-
-                            li.addEventListener('click', (event) => {
-                                const checkbox = li.querySelector('div > input[type="radio"]');
-                                if (event.target !== checkbox) {
-                                    checkbox.checked = !checkbox.checked;
-                                }
-                                updateSendToCarState(true, false)
-                                marker = updateMap(location.lat, location.lon, map, marker, 16)
-                            });
                             ul.appendChild(li);
-                          });
+                            sendToCarResults.appendChild(ul);
 
-                          sendToCarResults.appendChild(ul);
-                    } else {
-                        sendToCarResults.innerText = '{% translate "Search did not find any locations" %}'
-                    }
-                })
-                .catch(error => {
-                    updateSendToCarState(false, false);
-                    console.error(error);
-                    sendToCarResults.innerText = '{% translate "Error searching locations" %}: '+error.error ?? error;
-                });
-        })
+                            marker = updateMap(location.lat, location.lon, map, marker, 16)
+                            updateSendToCarState(true, false);
+
+                        } else {
+                            sendToCarResults.innerText = '{% translate "Could not get location from map link" %}'
+                        }
+                    })
+                    .catch(error => {
+                        updateSendToCarState(false, false);
+                        console.error(error);
+                        sendToCarResults.innerText = '{% translate "Error searching locations" %}: '+error.error ?? error;
+                    });
+                    return
+                }
+
+                fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q: searchFieldValue, format: 'json', addressdetails: 1, limit: 5}).toString())
+                    .then(response => response.json())
+                    .then(data => {
+                        updateSendToCarState(false, false);
+                        if (data.length > 0) {
+                              // Create list element
+                              const ul = document.createElement('ul');
+                              ul.className = 'space-y-2';
+
+                              data.forEach(location => {
+                                const li = document.createElement('li');
+                                li.className = 'bg-gray-100 p-4 py-2 rounded-lg hover:bg-gray-200 transition flex items-start';
+
+                                // Extract address components
+                                const address = location.address || {};
+                                const addressParts = [
+                                    (address.road ? [address.road,
+                                    address.house_number].join(" ") : ''),
+                                  address.neighbourhood,
+                                  address.suburb,
+                                  address.town,
+                                  address.postcode,
+                                  address.country
+                                ].filter(part => part).join(', ');
+
+                                if (location.name === address.road) {
+                                    location.name = undefined;
+                                }
+
+                                const jsonValue = JSON.stringify({lat: location.lat, lon: location.lon, name: (location.name || address.road).substring(0, 32)});
+
+                                li.innerHTML = `
+                                  <div class="flex items-center space-x-3">
+                                    <input type="radio" class="h-4 w-4 text-blue-600 rounded" name="send-to-car-option" />
+                                    <div class="flex flex-col">
+                                      <h3 class="text-sm font-semibold text-gray-800 stc-locname"></h3>
+                                      <p class="text-sm text-gray-600 stc-locaddr" style="display: ${location.name ? "block" : "none"}"></p>
+                                    </div>
+                                  </div>
+                                `;
+
+                                li.querySelector('.stc-locname').innerText = location.name || addressParts;
+                                li.querySelector('.stc-locaddr').innerText = addressParts || '{% translate "No address" %}';
+
+                                li.querySelector('input[type="radio"]').value = jsonValue;
+
+
+
+                                li.addEventListener('click', (event) => {
+                                    const checkbox = li.querySelector('div > input[type="radio"]');
+                                    if (event.target !== checkbox) {
+                                        checkbox.checked = !checkbox.checked;
+                                    }
+                                    updateSendToCarState(true, false)
+                                    marker = updateMap(location.lat, location.lon, map, marker, 16)
+                                });
+                                ul.appendChild(li);
+                              });
+
+                              sendToCarResults.appendChild(ul);
+                        } else {
+                            sendToCarResults.innerText = '{% translate "Search did not find any locations" %}'
+                        }
+                    })
+                    .catch(error => {
+                        updateSendToCarState(false, false);
+                        console.error(error);
+                        sendToCarResults.innerText = '{% translate "Error searching locations" %}: '+error.error ?? error;
+                    });
+            })
+        }
 
         let firstTimeConnect = true;
 
@@ -1774,6 +1800,12 @@
         function ws_msg(ws_event) {
             const data = JSON.parse(ws_event.data);
             switch (data.type) {
+                case 'shared_access':
+                    if (data.data.id === carId) {
+                        updateCarUIElements(data.data);
+                        showNotification({title: "{% trans "Shared Access Updated" %}", message: "{% trans "Please refresh the page" %}", type: "info"});
+                    }
+                    break
                 case 'location':
                 case 'tcu_configuration':
                 case 'car':
@@ -1840,7 +1872,9 @@
                 deleteBtn.innerText = '{% translate "Delete" %}';
 
                 actionsFrame.appendChild(editBtn);
-                actionsFrame.appendChild(deleteBtn);
+                if (basicAllowed) {
+                    actionsFrame.appendChild(deleteBtn);
+                }
 
                 frame.appendChild(planName);
                 frame.appendChild(actionsFrame);
@@ -2156,9 +2190,9 @@
                     })
                     .then(response => response.json())
                     .then(data => {
-                        if (data.error) {
+                        if (data.error || data.detail) {
                             updateRoutePlannerState(false, false);
-                            showNotification({title: '{% translate "Error saving the route plan" %}', message: data.error ?? data, type: 'error'})
+                            showNotification({title: '{% translate "Error saving the route plan" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                         } else {
                             showNotification({message: "{% translate "Route plan saved!" %}", type: "success"});
                             exitRoutePlanEditor();
@@ -2278,8 +2312,8 @@
                     })
                     .then(response => response.json())
                     .then(data => {
-                        if (data.error) {
-                            showNotification({title: '{% translate "Error deleting the route plan" %}', message: data.error ?? data, type: 'error'})
+                        if (data.error || data.detail) {
+                            showNotification({title: '{% translate "Error deleting the route plan" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                         } else {
                             showNotification({message: "{% translate "Route plan removed!" %}", type: "success"});
                             updateCarUIElements(data);
@@ -2383,7 +2417,6 @@
                     channelElem.classList.remove('dark:text-gray-400')
                     const channel = customChnData[i];
                     nameElem.textContent = channel.name;
-                    console.log(channel.draft);
                     if (channel.draft)
                         iconElem.src = `${staticRes}chanicons/${channel.icon}`;
                     else
@@ -2445,8 +2478,8 @@
             .then(response => response.json())
             .then(data => {
                 updateCarwingsState(true, false);
-                if (data.error) {
-                    showNotification({title: '{% translate "Error saving CARWINGS settings" %}', message: data.error ?? data, type: 'error'})
+                if (data.error || data.detail) {
+                    showNotification({title: '{% translate "Error saving CARWINGS settings" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                 } else {
                     showNotification({message: "{% translate "CARWINGS settings saved!" %}", type: "success"});
                     updateCarUIElements(data, true);
@@ -2503,7 +2536,6 @@
         }
 
         function timeToUTCOffset(timeStr) {
-          console.log(timeStr);
           const now = new Date();
           const [hours, minutes, seconds] = timeStr.split(':').map(Number);
           const date = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0);
@@ -2694,11 +2726,12 @@
                     .then(resp => {
                         if (resp.status === 204) {
                             showNotification({message: "{% translate "Timer removed!" %}", type: "success"});
-                        } else if (resp.json()) {
-                            let data = resp.json();
-                            showNotification({title: '{% translate "Error deleting the timer" %}', message: data.error ?? data.detail ?? data, type: 'error'})
                         } else {
-                            showNotification({title: '{% translate "Error deleting the timer" %}', message: resp.statusText, type: 'error'});
+                            resp.json().then(data => {
+                                showNotification({title: '{% translate "Error deleting the timer" %}', message: data ? (data.error ?? data.detail ?? data) : resp.statusText, type: 'error'});
+                            }).catch((_) => {
+                                showNotification({title: '{% translate "Error deleting the timer" %}', message: resp.statusText, type: 'error'});
+                            })
                         }
                     })
                     .catch(error => {
@@ -2710,6 +2743,7 @@
         }
 
         function updateCommandTimers() {
+            if (!basicAllowed) return
             const timersList = document.getElementById('timers-list');
             // Clear existing content
             timersList.innerHTML = '';

@@ -24,7 +24,14 @@ function showNotification({ message, title = '', type = 'success', persist_id=un
         case 'info':
             typeStyles = 'bg-blue-100 text-blue-800';
             iconPath = '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-13a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm1 4a1 1 0 00-1 1v5a1 1 0 001 1h.01a1 1 0 001-1v-5a1 1 0 00-1-1H10z" clip-rule="evenodd" />';
-            content = `<span>${message}</span>`;
+            if (title && title.length > 0) {
+                content = `<div class="flex flex-col"><span class="font-bold">${title}</span>`;
+                if (message)
+                    content += `<span>${message}</span>`;
+                content += '</div>';
+            } else {
+                content = `<span>${message}</span>`;
+            }
             break;
         case 'warning':
             typeStyles = 'bg-yellow-100 text-yellow-800';

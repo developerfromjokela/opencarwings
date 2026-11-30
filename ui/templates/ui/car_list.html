@@ -39,6 +39,7 @@
                     {% endwith %}
                     <div>
                         <h5 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1 align-center content-center flex flex-row items-center">
+                            {% if car.shared %}<i class="mic material-symbols-outlined mr-2" title="{% trans 'Shared Access' %}">share</i>{% endif %}
                             {{ car.nickname }}
                             {% now "U" as current_time %}
                             {% if car.last_connection %}

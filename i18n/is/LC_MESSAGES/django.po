@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-25 11:54+0000\n"
+"POT-Creation-Date: 2026-11-30 18:29+0000\n"
 "PO-Revision-Date: 2026-10-02 04:45+0000\n"
 "Last-Translator: Albert Magnusson <albertbm@gmail.com>\n"
 "Language-Team: Icelandic <https://i18n.viaaq.eu/projects/opencarwings-server/"
@@ -19,299 +19,328 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n % 10 != 1 || n % 100 == 11;\n"
 "X-Generator: Weblate 2026.9.1\n"
 
-#: api/serializers.py:41 ui/forms.py:57
+#: api/serializers.py:41 ui/forms.py:64
 msgid "PIN codes do not match."
 msgstr "PIN-númerin passa ekki saman."
 
-#: api/views.py:102
+#: api/views.py:184
+msgid "Car not found or insufficient permissions"
+msgstr ""
+
+#: api/views.py:186
 msgid "Too many timer commands, please delete one and try again"
 msgstr "Of margar tímastilltar skipanir. Eyddu einni og reyndu aftur"
 
-#: api/views.py:374 api/views.py:422
+#: api/views.py:258
+#, fuzzy
+#| msgid "You have too many route plans, please delete one and try again."
+msgid ""
+"Vehicle has been shared too many times, please delete at least one share and "
+"try again."
+msgstr "Þú ert með of margar leiðaráætlanir. Eyddu einni og reyndu aftur."
+
+#: api/views.py:592 api/views.py:647
 msgid "Invalid PIN, please try again"
 msgstr "Rangt PIN-númer, reyndu aftur"
 
-#: api/views.py:377
+#: api/views.py:595 ui/serializers.py:236
 msgid "Invalid OTP, please try again"
 msgstr "Rangur auðkenningarkóði, reyndu aftur"
 
-#: api/views.py:420
+#: api/views.py:643
 msgid "Command PIN is not set up, please set up and try again"
 msgstr "Skipana-PIN hefur ekki verið stillt. Stilltu það og reyndu aftur"
 
-#: api/views.py:435 tculink/coordinators/continental2012.py:25
-#: tculink/coordinators/ficosa2016.py:134
+#: api/views.py:659 tculink/coordinators/continental2012.py:57
+#: tculink/coordinators/ficosa2016.py:184
+#: tculink/coordinators/ficosarenault.py:135
 msgid "Failed to send SMS message to TCU. Please try again in a moment."
 msgstr "Ekki tókst að senda SMS til TCU. Reyndu aftur eftir smástund."
 
-#: db/models.py:21
+#: db/admin.py:93 ui/templates/ui/car_transfer_create.html:47
+#, fuzzy
+#| msgid "Transfer"
+msgid "Transfer link"
+msgstr "Flytja"
+
+#: db/models.py:38
 msgid "Charge stop"
 msgstr "Hætta hleðslu"
 
-#: db/models.py:22 db/models.py:31 db/models.py:56 db/models.py:57
+#: db/models.py:39 db/models.py:48 db/models.py:73 db/models.py:74
 msgid "Charge start"
 msgstr "Hefja hleðslu"
 
-#: db/models.py:23
+#: db/models.py:40
 msgid "Charge cable reminder"
 msgstr "Áminning um hleðslusnúru"
 
-#: db/models.py:24 db/models.py:58
+#: db/models.py:41 db/models.py:75
 msgid "A/C on"
 msgstr "Miðstöð á"
 
-#: db/models.py:25 db/models.py:59
+#: db/models.py:42 db/models.py:76
 msgid "A/C off"
 msgstr "Miðstöð af"
 
-#: db/models.py:26
+#: db/models.py:43
 msgid "Configuration read"
 msgstr "Stillingar lesnar"
 
-#: db/models.py:27
+#: db/models.py:44
 msgid "A/C auto off"
 msgstr "Miðstöð slökkti sjálfkrafa"
 
-#: db/models.py:28
+#: db/models.py:45
 msgid "Quick charge stop"
 msgstr "Hraðhleðslu hætt"
 
-#: db/models.py:29
+#: db/models.py:46
 msgid "Battery heater start"
 msgstr "Rafhlöðuhitari ræstur"
 
-#: db/models.py:30
+#: db/models.py:47
 msgid "Battery heater stop"
 msgstr "Rafhlöðuhitari stöðvaður"
 
-#: db/models.py:32 db/models.py:61
+#: db/models.py:49 db/models.py:78
 msgid "Door unlock"
 msgstr "Aflæsa hurðum"
 
-#: db/models.py:33 db/models.py:62
+#: db/models.py:50 db/models.py:79
 msgid "Door lock"
 msgstr "Læsa hurðum"
 
-#: db/models.py:34 tculink/httpgateway/ficosa/destinations/hornlight.py:102
+#: db/models.py:51 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
 msgid "Horn & Light"
 msgstr "Flauta og ljós"
 
-#: db/models.py:35
+#: db/models.py:52
 msgid "Stop Horn & Light"
 msgstr "Stöðva flautu og ljós"
 
-#: db/models.py:36 db/models.py:67
+#: db/models.py:53 db/models.py:84
 msgid "Remote Start"
 msgstr "Fjarstart"
 
-#: db/models.py:37 db/models.py:68
+#: db/models.py:54 db/models.py:85
 msgid "Remote Stop"
 msgstr "Stöðva fjarstart"
 
-#: db/models.py:38
+#: db/models.py:55
 msgid "Configuration Updated"
 msgstr "Stillingar uppfærðar"
 
-#: db/models.py:39
+#: db/models.py:56
 msgid "Received new data"
 msgstr "Ný gögn bárust"
 
-#: db/models.py:40
+#: db/models.py:57
 msgid "Burglar alert"
 msgstr "Þjófavörn"
 
-#: db/models.py:41 tculink/gdc_proto/ficosa/utils.py:93
+#: db/models.py:58 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
 msgstr "Tilkynning um drátt"
 
-#: db/models.py:42 db/models.py:70
+#: db/models.py:59 db/models.py:87
 msgid "End Battery Lease Contract"
 msgstr "Lok rafhlöðuleigusamnings"
 
-#: db/models.py:43
+#: db/models.py:60
 msgid "TCU Configuration error"
 msgstr "Villa í TCU stillingum"
 
-#: db/models.py:44
+#: db/models.py:61
 msgid "Remote Start/Stop error"
 msgstr "Villa í fjarstart"
 
-#: db/models.py:45
+#: db/models.py:62
 msgid "Horn & Light error"
 msgstr "Villa í flautu og ljósum"
 
-#: db/models.py:46
+#: db/models.py:63
 msgid "Door Lock/Unlock error"
 msgstr "Villa í læsingu/aflæsingu hurða"
 
-#: db/models.py:47
+#: db/models.py:64
 msgid "Charge error"
 msgstr "Villa í hleðslu"
 
-#: db/models.py:48
+#: db/models.py:65
 msgid "A/C error"
 msgstr "Villa í miðstöð"
 
-#: db/models.py:49
+#: db/models.py:66
 msgid "Command timeout"
 msgstr "Tímamörk skipunar runnu út"
 
-#: db/models.py:50 db/models.py:78 ui/templates/ui/account.html:15
-#: ui/templates/ui/car_detail.html:72 ui/templates/ui/car_list.html:18
+#: db/models.py:67 db/models.py:104 ui/templates/ui/account.html:15
+#: ui/templates/ui/car_detail.html:75 ui/templates/ui/car_list.html:18
 #: ui/templates/ui/car_transfer.html:15
+#: ui/templates/ui/car_transfer_create.html:16
 #: ui/templates/ui/change_carwings_password.html:17
 #: ui/templates/ui/change_command_pin.html:17
 #: ui/templates/ui/change_password.html:17
-#: ui/templates/ui/probeviewer/main.html:77
+#: ui/templates/ui/probeviewer/main.html:79
 #: ui/templates/ui/probeviewer/trip.html:107
 #: ui/templates/ui/reset_password_confirm.html:34
 #: ui/templates/ui/setup/step2.html:13 ui/templates/ui/setup/step3.html:13
 #: ui/templates/ui/setup/step4.html:13
+#: ui/templates/ui/shared_access_grant.html:15
+#: ui/templates/ui/shared_access_list.html:32
 msgid "Error"
 msgstr "Villa"
 
-#: db/models.py:54 db/models.py:134
+#: db/models.py:71 db/models.py:160
 msgid "No command"
 msgstr "Engin skipun"
 
-#: db/models.py:55
+#: db/models.py:72
 msgid "Refresh data"
 msgstr "Uppfæra gögn"
 
-#: db/models.py:60
+#: db/models.py:77
 msgid "Read configuration"
 msgstr "Lesa stillingar"
 
-#: db/models.py:63
+#: db/models.py:80
 msgid "Horn"
 msgstr "Flauta"
 
-#: db/models.py:64
+#: db/models.py:81
 msgid "Lights"
 msgstr "Ljós"
 
-#: db/models.py:65 tculink/gdc_proto/ficosa/utils.py:94
+#: db/models.py:82 tculink/gdc_proto/ficosa/utils.py:94
 msgid "Horn & Lights"
 msgstr "Flauta og ljós"
 
-#: db/models.py:66
+#: db/models.py:83
 msgid "Stop Horn & light"
 msgstr "Stöðva flautu og ljós"
 
-#: db/models.py:69
+#: db/models.py:86
 msgid "Configuration Request"
 msgstr "Beiðni um stillingar"
 
-#: db/models.py:76
+#: db/models.py:102
 msgid "Waiting"
 msgstr "Í bið"
 
-#: db/models.py:77 db/models.py:136 ui/templates/ui/account.html:14
-#: ui/templates/ui/car_detail.html:71 ui/templates/ui/car_list.html:17
+#: db/models.py:103 db/models.py:162 ui/templates/ui/account.html:14
+#: ui/templates/ui/car_detail.html:74 ui/templates/ui/car_list.html:17
 #: ui/templates/ui/car_transfer.html:14
+#: ui/templates/ui/car_transfer_create.html:15
 #: ui/templates/ui/change_carwings_password.html:16
 #: ui/templates/ui/change_command_pin.html:16
 #: ui/templates/ui/change_password.html:16
-#: ui/templates/ui/probeviewer/main.html:76
+#: ui/templates/ui/probeviewer/main.html:78
 #: ui/templates/ui/probeviewer/trip.html:106
 #: ui/templates/ui/reset_password_complete.html:10
 #: ui/templates/ui/reset_password_confirm.html:33
 #: ui/templates/ui/setup/step2.html:12 ui/templates/ui/setup/step3.html:12
 #: ui/templates/ui/setup/step4.html:12
+#: ui/templates/ui/shared_access_grant.html:14
+#: ui/templates/ui/shared_access_list.html:31
 msgid "Success"
 msgstr "Tókst"
 
-#: db/models.py:79
+#: db/models.py:105
 msgid "Timeout"
 msgstr "Tímamörk runnu út"
 
-#: db/models.py:80
+#: db/models.py:106
 msgid "Await response"
 msgstr "Bíður svars"
 
-#: db/models.py:84
+#: db/models.py:110
 msgid "Park"
 msgstr "Park"
 
-#: db/models.py:85 ui/templates/ui/car_detail.html:1352
+#: db/models.py:111 ui/templates/ui/car_detail.html:1479
 msgid "Drive"
 msgstr "Drive"
 
-#: db/models.py:86 ui/templates/ui/car_detail.html:1352
+#: db/models.py:112 ui/templates/ui/car_detail.html:1479
 msgid "Reverse"
 msgstr "Bakkgír"
 
-#: db/models.py:90 db/models.py:100
+#: db/models.py:116 db/models.py:126
 msgid "Never"
 msgstr "Aldrei"
 
-#: db/models.py:91 db/models.py:104
+#: db/models.py:117 db/models.py:130
 msgid "Every 30 minutes"
 msgstr "Á 30 mínútna fresti"
 
-#: db/models.py:92 db/models.py:105
+#: db/models.py:118 db/models.py:131
 msgid "Every 45 minutes"
 msgstr "Á 45 mínútna fresti"
 
-#: db/models.py:93 db/models.py:106
+#: db/models.py:119 db/models.py:132
 msgid "Every hour"
 msgstr "Á klukkustundar fresti"
 
-#: db/models.py:94 db/models.py:107
+#: db/models.py:120 db/models.py:133
 msgid "Every three hours"
 msgstr "Á þriggja klukkustunda fresti"
 
-#: db/models.py:95 db/models.py:108
+#: db/models.py:121 db/models.py:134
 msgid "Every 12 hours"
 msgstr "Á 12 klukkustunda fresti"
 
-#: db/models.py:96 db/models.py:109
+#: db/models.py:122 db/models.py:135
 msgid "Every day"
 msgstr "Daglega"
 
-#: db/models.py:101
+#: db/models.py:127
 msgid "Every 5 minutes"
 msgstr "Á 5 mínútna fresti"
 
-#: db/models.py:102
+#: db/models.py:128
 msgid "Every 10 minutes"
 msgstr "Á 10 mínútna fresti"
 
-#: db/models.py:103
+#: db/models.py:129
 msgid "Every 15 minutes"
 msgstr "Á 15 mínútna fresti"
 
-#: db/models.py:129
+#: db/models.py:155
 msgid "Slow charge"
 msgstr "Hæg hleðsla"
 
-#: db/models.py:130
+#: db/models.py:156
 msgid "Quick charge"
 msgstr "Hraðhleðsla"
 
-#: db/models.py:135
+#: db/models.py:161
 msgid "Pending"
 msgstr "Í vinnslu"
 
-#: db/models.py:137
+#: db/models.py:163
 msgid "Failure"
 msgstr "Mistókst"
 
-#: db/models.py:138
+#: db/models.py:164
 msgid "Rejected"
 msgstr "Hafnað"
 
-#: db/models.py:148
+#: db/models.py:174
 msgid "Continental 2012-2015"
 msgstr "Continental 2012-2015"
 
-#: db/models.py:149
+#: db/models.py:175
 msgid "Ficosa 2016-2019"
 msgstr "Ficosa 2016-2019"
 
-#: db/models.py:160
+#: db/models.py:176
+msgid "Ficosa Renault"
+msgstr ""
+
+#: db/models.py:187
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
@@ -319,7 +348,7 @@ msgstr ""
 "Sláðu inn gilt notandanafn. Það má aðeins innihalda óbrotna lágstafi a-z og "
 "hástafi A-Z, tölustafi og stafina /./-/_."
 
-#: db/models.py:168
+#: db/models.py:195
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
@@ -327,18 +356,97 @@ msgstr ""
 "Sláðu inn gilt TCU-lykilorð. Það má aðeins innihalda óbrotna lágstafi a-z og "
 "hástafi A-Z, tölustafi og stafina /=/-/_/+/@/#/?/!."
 
-#: db/models.py:192
+#: db/models.py:219
 msgid "username"
 msgstr "notandanafn"
 
-#: db/models.py:196
+#: db/models.py:223
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
 msgstr ""
 "Nauðsynlegt. Að hámarki 16 stafir. Aðeins bókstafir, tölustafir og /./-/_."
 
-#: db/models.py:200
+#: db/models.py:227
 msgid "A user with that username already exists."
 msgstr "Notandi með þetta notandanafn er þegar til."
+
+#: db/models.py:271
+#, python-brace-format
+msgid "Too many invalid PIN attempts, please try again later in {min} minutes"
+msgstr ""
+
+#: db/models.py:455
+msgid "created"
+msgstr ""
+
+#: db/models.py:456
+msgid "expires"
+msgstr ""
+
+#: db/models.py:457
+#, fuzzy
+#| msgid "clear"
+msgid "car"
+msgstr "heiðskíru"
+
+#: db/models.py:458 db/models.py:816
+#, fuzzy
+#| msgid "Transfer"
+msgid "transfer code"
+msgstr "Flytja"
+
+#: db/models.py:459
+#, fuzzy
+#| msgid "Enter email"
+msgid "recipient email"
+msgstr "Sláðu inn netfang"
+
+#: db/models.py:459
+msgid ""
+"The transfer link is sent to this address. Only an account with this email "
+"can claim the car."
+msgstr ""
+
+#: db/models.py:460
+#, fuzzy
+#| msgid "ABS history"
+msgid "keep history"
+msgstr "ABS-saga"
+
+#: db/models.py:460
+msgid ""
+"Keep the previous owner's alerts, trips, charges, vehicle data, saved "
+"locations, routes and timers on the car."
+msgstr ""
+
+#: db/models.py:461
+msgid "previous owner"
+msgstr ""
+
+#: db/models.py:464
+#, python-format
+msgid "%(car)s to %(email)s"
+msgstr ""
+
+#: db/models.py:487
+#, python-format
+msgid "%(user)s is transferring a car to you"
+msgstr ""
+
+#: db/models.py:814
+#, fuzzy
+#| msgid "Success"
+msgid "Admin access"
+msgstr "Tókst"
+
+#: db/models.py:815 ui/forms.py:131
+#, fuzzy
+#| msgid "Version"
+msgid "Permissions"
+msgstr "Útgáfa"
+
+#: db/models.py:823
+msgid "New shared access invitation has been created for your vehicle"
+msgstr ""
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Not authenticated"
@@ -356,20 +464,93 @@ msgstr "Uppáhaldsrás bætt við"
 msgid "The channel has been added to favorites"
 msgstr "Rásinni hefur verið bætt við uppáhaldsrásir"
 
-#: tculink/carwings_proto/autodj/handler.py:26
-#: tculink/carwings_proto/autodj/handler.py:27
+#: tculink/carwings_proto/autodj/abrp.py:27
+#: tculink/carwings_proto/autodj/abrp.py:59
+#: tculink/carwings_proto/autodj/abrp.py:60
+#, fuzzy
+#| msgid "Destination point"
+msgid "No Destination"
+msgstr "Áfangastaður"
+
+#: tculink/carwings_proto/autodj/abrp.py:37
+#, fuzzy
+#| msgid "Destination point"
+msgid "No Destination Set"
+msgstr "Áfangastaður"
+
+#: tculink/carwings_proto/autodj/abrp.py:39
+msgid ""
+"To calculate charging stops along your route, please set a destination in "
+"your navigation or send one from your phone."
+msgstr ""
+
+#: tculink/carwings_proto/autodj/abrp.py:75
+msgid "Updating battery info"
+msgstr ""
+
+#: tculink/carwings_proto/autodj/abrp.py:85
+#: tculink/carwings_proto/autodj/abrp.py:107
+#: tculink/carwings_proto/autodj/abrp.py:108
+msgid "Updating current battery information"
+msgstr ""
+
+#: tculink/carwings_proto/autodj/abrp.py:87
+msgid ""
+"Before planning the route, current battery information needs to be updated. "
+"Please wait while it is updated, and try again within 1 to 2 minutes."
+msgstr ""
+
+#: tculink/carwings_proto/autodj/abrp.py:154
+#: tculink/carwings_proto/autodj/abrp.py:155
+#, fuzzy
+#| msgid "Error"
+msgid "ABRP Error"
+msgstr "Villa"
+
+#: tculink/carwings_proto/autodj/abrp.py:284
+#, fuzzy
+#| msgid "Could not execute {name}, please try again later"
+msgid "Cannot update battery information. Please try again later."
+msgstr "Ekki tókst að framkvæma {name}. Reyndu aftur síðar"
+
+#: tculink/carwings_proto/autodj/abrp.py:290
+#, fuzzy
+#| msgid "Location"
+msgid "My Location"
+msgstr "Staðsetning"
+
+#: tculink/carwings_proto/autodj/abrp.py:295
+#, fuzzy
+#| msgid "Could not execute {name}, please try again later"
+msgid "ABRP could not plan a route. Please try again later."
+msgstr "Ekki tókst að framkvæma {name}. Reyndu aftur síðar"
+
+#: tculink/carwings_proto/autodj/abrp.py:299
+msgid ""
+"Impossible plan to destination. There are not enough chargers along the "
+"route or your battery capacity is not enough. Proceed at your own risk."
+msgstr ""
+
+#: tculink/carwings_proto/autodj/abrp.py:407
+#, fuzzy, python-brace-format
+#| msgid "Could not execute {name}, please try again later"
+msgid "Failed to communicate with {brand}. Please try again later."
+msgstr "Ekki tókst að framkvæma {name}. Reyndu aftur síðar"
+
+#: tculink/carwings_proto/autodj/handler.py:56
+#: tculink/carwings_proto/autodj/handler.py:57
 #: tculink/carwings_proto/autodj/opencarwings.py:173
 #: tculink/carwings_proto/autodj/opencarwings.py:174
 msgid "Info from OpenCARWINGS"
 msgstr "Upplýsingar frá OpenCARWINGS"
 
-#: tculink/carwings_proto/autodj/handler.py:75
-#: tculink/carwings_proto/autodj/handler.py:76
+#: tculink/carwings_proto/autodj/handler.py:105
+#: tculink/carwings_proto/autodj/handler.py:106
 msgid "Data Channel not available"
 msgstr "Gagnarás ekki tiltæk"
 
-#: tculink/carwings_proto/autodj/handler.py:94
-#: tculink/carwings_proto/autodj/handler.py:95
+#: tculink/carwings_proto/autodj/handler.py:124
+#: tculink/carwings_proto/autodj/handler.py:125
 msgid "Not authorized"
 msgstr "Ekki heimilt"
 
@@ -904,10 +1085,26 @@ msgstr "þrítugasta"
 msgid "thirty-first"
 msgstr "þrítugasta og fyrsta"
 
+#: tculink/coordinators/__init__.py:93
+#, fuzzy
+#| msgid "Vehicle journal"
+msgid "View Vehicle Journal"
+msgstr "Atvikaskrá bíls"
+
+#: tculink/coordinators/__init__.py:94
+#, fuzzy
+#| msgid "Vehicle Code"
+msgid "Basic Vehicle Commands"
+msgstr "Bílkóði"
+
+#: tculink/coordinators/__init__.py:95
+msgid "Sensitive Vehicle Commands"
+msgstr ""
+
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:32
-#: ui/templates/ui/car_detail.html:102
+#: ui/templates/ui/car_detail.html:105
 msgid "Vehicle Health Report"
 msgstr "Ástandsskýrsla bíls"
 
@@ -961,8 +1158,8 @@ msgstr "Læsing og aflæsing hurða"
 #: tculink/gdc_proto/ficosa/utils.py:99 tculink/gdc_proto/ficosa/utils.py:100
 #: tculink/gdc_proto/ficosa/utils.py:101 tculink/gdc_proto/ficosa/utils.py:102
 #: tculink/gdc_proto/ficosa/utils.py:103 tculink/gdc_proto/ficosa/utils.py:104
-#: tculink/gdc_proto/ficosa/utils.py:198 tculink/gdc_proto/ficosa/utils.py:214
-#: tculink/gdc_proto/ficosa/utils.py:231 tculink/gdc_proto/ficosa/utils.py:248
+#: tculink/gdc_proto/ficosa/utils.py:246 tculink/gdc_proto/ficosa/utils.py:262
+#: tculink/gdc_proto/ficosa/utils.py:279 tculink/gdc_proto/ficosa/utils.py:296
 #, python-brace-format
 msgid "Probe Service {num}"
 msgstr "Probe-þjónusta {num}"
@@ -1001,38 +1198,44 @@ msgstr "SIM-stillingar 2"
 msgid "Server Settings"
 msgstr "Netþjónsstillingar"
 
-#: tculink/gdc_proto/ficosa/utils.py:175
+#: tculink/gdc_proto/ficosa/utils.py:175 tculink/gdc_proto/ficosa/utils.py:203
 msgid "User ID"
 msgstr "Notandaauðkenni"
 
-#: tculink/gdc_proto/ficosa/utils.py:176
+#: tculink/gdc_proto/ficosa/utils.py:176 tculink/gdc_proto/ficosa/utils.py:205
 msgid "User Password"
 msgstr "Lykilorð notanda"
 
-#: tculink/gdc_proto/ficosa/utils.py:204 tculink/gdc_proto/ficosa/utils.py:220
-#: tculink/gdc_proto/ficosa/utils.py:237 tculink/gdc_proto/ficosa/utils.py:254
+#: tculink/gdc_proto/ficosa/utils.py:198
+#, fuzzy
+#| msgid "Server Settings"
+msgid "TSP Server Settings"
+msgstr "Netþjónsstillingar"
+
+#: tculink/gdc_proto/ficosa/utils.py:252 tculink/gdc_proto/ficosa/utils.py:268
+#: tculink/gdc_proto/ficosa/utils.py:285 tculink/gdc_proto/ficosa/utils.py:302
 msgid "Data Configuration"
 msgstr "Gagnastillingar"
 
-#: tculink/gdc_proto/ficosa/utils.py:206 tculink/gdc_proto/ficosa/utils.py:240
+#: tculink/gdc_proto/ficosa/utils.py:254 tculink/gdc_proto/ficosa/utils.py:288
 msgid "EU Configuration (all data)"
 msgstr "EU stillingar (öll gögn)"
 
-#: tculink/gdc_proto/ficosa/utils.py:207 tculink/gdc_proto/ficosa/utils.py:225
-#: tculink/gdc_proto/ficosa/utils.py:241 tculink/gdc_proto/ficosa/utils.py:258
+#: tculink/gdc_proto/ficosa/utils.py:255 tculink/gdc_proto/ficosa/utils.py:273
+#: tculink/gdc_proto/ficosa/utils.py:289 tculink/gdc_proto/ficosa/utils.py:306
 msgid "Japan Configuration (all data)"
 msgstr "JP stillingar (öll gögn)"
 
-#: tculink/gdc_proto/ficosa/utils.py:208 tculink/gdc_proto/ficosa/utils.py:242
-#: tculink/gdc_proto/ficosa/utils.py:259
+#: tculink/gdc_proto/ficosa/utils.py:256 tculink/gdc_proto/ficosa/utils.py:290
+#: tculink/gdc_proto/ficosa/utils.py:307
 msgid "USA Configuration (all data)"
 msgstr "USA stillingar (öll gögn)"
 
-#: tculink/gdc_proto/ficosa/utils.py:223 tculink/gdc_proto/ficosa/utils.py:257
+#: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
 msgstr "EU stillingar (minni gögn)"
 
-#: tculink/gdc_proto/ficosa/utils.py:224
+#: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
 msgstr "USA stillingar (meiri gögn)"
 
@@ -1118,18 +1321,18 @@ msgstr "Hurðum læst!"
 msgid "Door Lock/Unlock"
 msgstr "Læsing/aflæsing hurða"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:90
-#: tculink/management/commands/tcuserver.py:297
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:93
+#: tculink/management/commands/tcuserver.py:284
 msgid "Vehicle is unplugged. Please check the situation if necessary."
 msgstr "Bíllinn er ekki lengur í sambandi. Athugaðu málið ef þörf er á."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:91
-#: tculink/management/commands/tcuserver.py:298
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:94
+#: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
 msgstr "Tilkynning: hleðslutæki tekið úr sambandi"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:99
-#: tculink/management/commands/tcuserver.py:305
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:102
+#: tculink/management/commands/tcuserver.py:292
 msgid ""
 "The A/C preconditioning command could not be executed. One of the reasons "
 "behind such error could be: a) low state of charge b) command already "
@@ -1138,132 +1341,132 @@ msgstr ""
 "Ekki tókst að framkvæma skipun um forhitun. Mögulegar ástæður: a) lág "
 "hleðslustaða b) skipunin hefur þegar verið framkvæmd c) villa í TCU."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:101
-#: tculink/management/commands/tcuserver.py:307
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:104
+#: tculink/management/commands/tcuserver.py:294
 msgid "A/C preconditioning error"
 msgstr "Villa í forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:107
-#: tculink/management/commands/tcuserver.py:313
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:110
+#: tculink/management/commands/tcuserver.py:300
 msgid "A/C preconditioning started"
 msgstr "Forhitun hafin"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:108
-#: tculink/management/commands/tcuserver.py:314
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:111
+#: tculink/management/commands/tcuserver.py:301
 msgid "A/C preconditioning has been successfully switched on"
 msgstr "Kveikt á forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:112
-#: tculink/management/commands/tcuserver.py:318
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:115
+#: tculink/management/commands/tcuserver.py:305
 msgid "The A/C preconditioning has finished unexpectedly"
 msgstr "Forhitun hætti óvænt"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:113
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:125
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:116
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:128
+#: tculink/management/commands/tcuserver.py:306
 #: tculink/management/commands/tcuserver.py:319
-#: tculink/management/commands/tcuserver.py:332
 msgid "A/C precondition stopped"
 msgstr "Forhitun stöðvuð"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:118
-#: tculink/management/commands/tcuserver.py:324
-#: tculink/management/commands/tcuserver.py:411
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:121
+#: tculink/management/commands/tcuserver.py:311
+#: tculink/management/commands/tcuserver.py:398
 msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
 msgstr "Forhitun lauk og slökkti á sér eftir tiltekinn tíma."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:120
-#: tculink/management/commands/tcuserver.py:326
-#: tculink/management/commands/tcuserver.py:413
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:123
+#: tculink/management/commands/tcuserver.py:313
+#: tculink/management/commands/tcuserver.py:400
 msgid "A/C precondition finished"
 msgstr "Forhitun lokið"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:126
-#: tculink/management/commands/tcuserver.py:333
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:129
+#: tculink/management/commands/tcuserver.py:320
 msgid "A/C preconditioning has been successfully switched off"
 msgstr "Slökkt á forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:130
-#: tculink/management/commands/tcuserver.py:337
-#: tculink/management/commands/tcuserver.py:406
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:133
+#: tculink/management/commands/tcuserver.py:324
+#: tculink/management/commands/tcuserver.py:393
 msgid "A/C precondition notification"
 msgstr "Tilkynning um forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:131
-#: tculink/management/commands/tcuserver.py:338
-#: tculink/management/commands/tcuserver.py:360
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:134
+#: tculink/management/commands/tcuserver.py:325
+#: tculink/management/commands/tcuserver.py:347
 msgid "A/C preconditioning already switched off"
 msgstr "Þegar slökkt á forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:136
-#: tculink/management/commands/tcuserver.py:344
-#: tculink/management/commands/tcuserver.py:417
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:139
+#: tculink/management/commands/tcuserver.py:331
+#: tculink/management/commands/tcuserver.py:404
 msgid "A/C preconditioning fault"
 msgstr "Bilun í forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:139
-#: tculink/management/commands/tcuserver.py:347
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:142
+#: tculink/management/commands/tcuserver.py:334
 msgid "The vehicle failed to start A/C preconditioning"
 msgstr "Bíllinn gat ekki ræst forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:142
-#: tculink/management/commands/tcuserver.py:350
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:145
+#: tculink/management/commands/tcuserver.py:337
 msgid "The A/C preconditioning has finished with error"
 msgstr "Forhitun lauk með villu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:145
-#: tculink/management/commands/tcuserver.py:357
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:148
+#: tculink/management/commands/tcuserver.py:344
 msgid "A/C preconditioning could not be switched off"
 msgstr "Ekki tókst að slökkva á forhitun"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:170
-#: tculink/management/commands/tcuserver.py:381
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:173
+#: tculink/management/commands/tcuserver.py:368
 msgid "Charging notification"
 msgstr "Tilkynning um hleðslu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:176
-#: tculink/management/commands/tcuserver.py:387
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:179
+#: tculink/management/commands/tcuserver.py:374
 msgid "Vehicle has finished charging."
 msgstr "Bíllinn hefur lokið hleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:177
-#: tculink/management/commands/tcuserver.py:388
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:180
+#: tculink/management/commands/tcuserver.py:375
 msgid "Charge finish notification"
 msgstr "Tilkynning: hleðslu lokið"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:180
-#: tculink/management/commands/tcuserver.py:391
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:183
+#: tculink/management/commands/tcuserver.py:378
 msgid "Vehicle has finished quick-charging."
 msgstr "Bíllinn hefur lokið hraðhleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:181
-#: tculink/management/commands/tcuserver.py:392
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:184
+#: tculink/management/commands/tcuserver.py:379
 msgid "Quick-charge finish notification"
 msgstr "Tilkynning: hraðhleðslu lokið"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:184
-#: tculink/management/commands/tcuserver.py:395
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:187
+#: tculink/management/commands/tcuserver.py:382
 msgid "Charge interruption notification"
 msgstr "Tilkynning: hleðsla rofnaði"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:187
-#: tculink/management/commands/tcuserver.py:398
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:190
+#: tculink/management/commands/tcuserver.py:385
 msgid "Charging has been stopped due to an interruption"
 msgstr "Hleðsla stöðvaðist vegna truflunar"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:189
-#: tculink/management/commands/tcuserver.py:400
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:192
+#: tculink/management/commands/tcuserver.py:387
 msgid "Quick-charging has been stopped due to an interruption"
 msgstr "Hraðhleðsla stöðvaðist vegna truflunar"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:207
-#: tculink/management/commands/tcuserver.py:440
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:210
+#: tculink/management/commands/tcuserver.py:427
 msgid "Charge start command executed"
 msgstr "Skipun um hleðslu framkvæmd"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:208
-#: tculink/management/commands/tcuserver.py:441
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:211
+#: tculink/management/commands/tcuserver.py:428
 msgid ""
 "Charging command has been sent successfully. If vehicle did not start "
 "charging, please check that the charging cable is connected and power is "
@@ -1272,55 +1475,55 @@ msgstr ""
 "Skipun um hleðslu var send. Ef bíllinn byrjaði ekki að hlaða skaltu athuga "
 "hvort hleðslusnúran sé tengd og rafmagn á henni."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:213
-#: tculink/management/commands/tcuserver.py:444
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:216
+#: tculink/management/commands/tcuserver.py:431
 msgid "Charge start command executed with failure"
 msgstr "Skipun um hleðslu framkvæmd en mistókst"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:214
-#: tculink/management/commands/tcuserver.py:445
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:217
+#: tculink/management/commands/tcuserver.py:432
 msgid ""
 "Charging command has been sent successfully, but the vehicle did not start "
 "charging."
 msgstr "Skipun um hleðslu var send en bíllinn byrjaði ekki að hlaða."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:219
-#: tculink/management/commands/tcuserver.py:450
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:222
+#: tculink/management/commands/tcuserver.py:437
 msgid "Charge start failure"
 msgstr "Hleðsla fór ekki af stað"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:220
-#: tculink/management/commands/tcuserver.py:451
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:223
+#: tculink/management/commands/tcuserver.py:438
 msgid "Charge start command failed to execute."
 msgstr "Ekki tókst að framkvæma skipun um hleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:244
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:269
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:247
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblock charge failure"
 msgstr "Ekki tókst að opna fyrir hleðslu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:245
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:248
 msgid "Unblocking charge features could not be completed."
 msgstr "Ekki tókst að ljúka við að opna fyrir hleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:249
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:274
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:252
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
 msgstr "Opna fyrir hleðslu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:250
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
 msgstr "Beiðni um að opna fyrir hleðslu send."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:270
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:273
 msgid "Unblocking charge features failed."
 msgstr "Ekki tókst að opna fyrir hleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:275
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Charging has been unblocked successfully."
 msgstr "Opnað var fyrir hleðslu."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:275
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Failed to unblock charging, CAN Error!"
 msgstr "Ekki tókst að opna fyrir hleðslu, CAN-villa!"
 
@@ -1347,19 +1550,19 @@ msgstr "Verið er að draga bílinn þinn. Athugaðu málið ef þörf er á."
 msgid "Received new health report!"
 msgstr "Ný ástandsskýrsla barst!"
 
-#: tculink/management/commands/tcuserver.py:165
+#: tculink/management/commands/tcuserver.py:152
 msgid "TCU ID does not match with specified ID, please double check!"
 msgstr "TCU-auðkenni passar ekki við uppgefið auðkenni. Athugaðu það aftur!"
 
-#: tculink/management/commands/tcuserver.py:174
+#: tculink/management/commands/tcuserver.py:161
 msgid "Navi ID does not match with specified ID, please double check!"
 msgstr "Navi-auðkenni passar ekki við uppgefið auðkenni. Athugaðu það aftur!"
 
-#: tculink/management/commands/tcuserver.py:183
+#: tculink/management/commands/tcuserver.py:170
 msgid "Sim ID does not match with specified ID, please double check!"
 msgstr "SIM-auðkenni passar ekki við uppgefið auðkenni. Athugaðu það aftur!"
 
-#: tculink/management/commands/tcuserver.py:201
+#: tculink/management/commands/tcuserver.py:188
 msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
@@ -1367,7 +1570,7 @@ msgstr ""
 "Auðkenning mistókst, notandanafn eða lykilorð vantar! Skráðu þig inn í "
 "leiðsögukerfinu."
 
-#: tculink/management/commands/tcuserver.py:219
+#: tculink/management/commands/tcuserver.py:206
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
@@ -1375,21 +1578,21 @@ msgstr ""
 "Auðkenning mistókst, notandanafn eða lykilorð er rangt! Skráðu þig inn í "
 "leiðsögukerfinu."
 
-#: tculink/management/commands/tcuserver.py:353
-#: tculink/management/commands/tcuserver.py:420
+#: tculink/management/commands/tcuserver.py:340
+#: tculink/management/commands/tcuserver.py:407
 msgid ""
 "The A/C preconditioning is finished and switched off because of an error"
 msgstr "Forhitun lauk og slökkti á sér vegna villu"
 
-#: tculink/management/commands/tcuserver.py:473
+#: tculink/management/commands/tcuserver.py:460
 msgid "Battery heater notification"
 msgstr "Tilkynning um rafhlöðuhitara"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned on"
 msgstr "Kveikt á rafhlöðuhitara"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned off"
 msgstr "Slökkt á rafhlöðuhitara"
 
@@ -1403,7 +1606,7 @@ msgstr "API-lykilorð"
 
 #: tculink/sms/46elks.py:13 tculink/sms/gatewayapi.py:14
 #: tculink/sms/ondevice.py:9 tculink/sms/seven.py:13
-#: tculink/sms/smsgateway.py:11 tculink/sms/webhook.py:12
+#: tculink/sms/smsgateway.py:11 tculink/sms/webhook.py:14
 msgid "TCU Phone Number (international format)"
 msgstr "Símanúmer TCU (á alþjóðlegu sniði)"
 
@@ -1439,13 +1642,13 @@ msgstr ""
 "þetta virki. Engar sjálfvirkar sendingar verða settar upp. SMS-skeyti til að "
 "senda eftir að þú hefur gefið skipun á vefnum: {sms}"
 
-#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:317
+#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:322
 #: ui/templates/ui/landing.html:28 ui/templates/ui/signin.html:9
 msgid "Username"
 msgstr "Notandanafn"
 
-#: tculink/sms/monogoto.py:12 ui/forms.py:80 ui/forms.py:82
-#: ui/templates/ui/car_detail.html:318 ui/templates/ui/landing.html:37
+#: tculink/sms/monogoto.py:12 ui/forms.py:87 ui/forms.py:89
+#: ui/templates/ui/car_detail.html:323 ui/templates/ui/landing.html:37
 #: ui/templates/ui/signin.html:13
 msgid "Password"
 msgstr "Lykilorð"
@@ -1508,7 +1711,8 @@ msgstr ""
 #: tculink/sms/viaaqmobile.py:32
 msgid ""
 "Could not find mobile subscription in viaaq mobile. Are you sure it's active?"
-msgstr "Fann ekki farsímaáskrift hjá viaaq mobile. Ertu viss um að hún sé virk?"
+msgstr ""
+"Fann ekki farsímaáskrift hjá viaaq mobile. Ertu viss um að hún sé virk?"
 
 #: tculink/sms/viaaqmobile.py:34
 msgid "You do not have permission to send SMS messages to this subscription"
@@ -1518,102 +1722,209 @@ msgstr "Þú hefur ekki heimild til að senda SMS á þessa áskrift"
 msgid "Invalid API Key"
 msgstr "Ógildur API-lykill"
 
-#: tculink/sms/webhook.py:11
+#: tculink/sms/webhook.py:13
 msgid "Webhook URL"
 msgstr "Webhook-slóð"
 
-#: tculink/sms/webhook.py:14
+#: tculink/sms/webhook.py:16
 msgid "POST-request will be sent to specified webhook URL when necessary."
 msgstr "POST-beiðni verður send á uppgefna webhook-slóð þegar þörf er á."
 
-#: ui/decorators.py:52 ui/views.py:705 ui/views.py:732 ui/views.py:768
+#: ui/decorators.py:60 ui/views.py:564 ui/views.py:591 ui/views.py:627
 msgid "Code is not valid!"
 msgstr "Kóðinn er ekki gildur!"
 
-#: ui/forms.py:19 ui/forms.py:35 ui/templates/ui/car_detail.html:535
+#: ui/forms.py:26 ui/forms.py:42 ui/templates/ui/car_detail.html:553
 msgid "Nickname"
 msgstr "Gælunafn"
 
-#: ui/forms.py:20
+#: ui/forms.py:27
 msgid "Disable TCU authentication"
 msgstr "Slökkva á TCU-auðkenningu"
 
-#: ui/forms.py:21 ui/templates/ui/car_detail.html:574
+#: ui/forms.py:28 ui/templates/ui/car_detail.html:608
 msgid "Show calculated battery percentage"
 msgstr "Sýna reiknaða hleðsluprósentu"
 
-#: ui/forms.py:22
+#: ui/forms.py:29
 msgid "HMAC Key"
 msgstr "HMAC-lykill"
 
-#: ui/forms.py:60 ui/templates/ui/reset_password.html:26
+#: ui/forms.py:30
+msgid "ABRP Token"
+msgstr ""
+
+#: ui/forms.py:67 ui/templates/ui/reset_password.html:26
 msgid "Email"
 msgstr "Netfang"
 
-#: ui/forms.py:61
+#: ui/forms.py:68
 msgid "Notifications"
 msgstr "Tilkynningar"
 
-#: ui/forms.py:62
+#: ui/forms.py:69
 msgid "Imperial Units"
 msgstr "Engilsaxneskar mælieiningar"
 
-#: ui/forms.py:63
+#: ui/forms.py:70
 msgid "Timezone"
 msgstr "Tímabelti"
 
-#: ui/forms.py:81
+#: ui/forms.py:88
 msgid "Password Confirmation"
 msgstr "Staðfesting lykilorðs"
 
-#: ui/forms.py:109
+#: ui/forms.py:116
 msgid "Can include only letters, numbers, dashes, dots and underscores"
 msgstr ""
 "Má aðeins innihalda bókstafi, tölustafi, bandstrik, punkta og undirstrik"
 
-#: ui/forms.py:110
+#: ui/forms.py:117
 msgid "This password is used for signing in to your account inside the car"
 msgstr "Þetta lykilorð er notað til að skrá sig inn á aðganginn í bílnum"
 
-#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:73
+#: ui/forms.py:122
+#, fuzzy
+#| msgid "Enter email"
+msgid "Recipient email"
+msgstr "Sláðu inn netfang"
+
+#: ui/forms.py:123
+msgid ""
+"The new owner must sign in with an account that uses this email address."
+msgstr ""
+
+#: ui/forms.py:124
+#, fuzzy
+#| msgid "ABS history"
+msgid "Keep history"
+msgstr "ABS-saga"
+
+#: ui/forms.py:125
+msgid ""
+"Let the new owner see your alerts, trips, charges, probe data, saved "
+"locations, routes and timers for this car. If unchecked, they are deleted "
+"when the car is transferred."
+msgstr ""
+
+#: ui/forms.py:155
+msgid "Must be after the start date."
+msgstr ""
+
+#: ui/serializers.py:199
+msgid "Vehicle not found or insufficient permissions"
+msgstr ""
+
+#: ui/templates/404.html:5 ui/templates/404.html:10
+msgid "404 Not Found"
+msgstr ""
+
+#: ui/templates/404.html:11
+msgid "Requested resource was not found."
+msgstr ""
+
+#: ui/templates/404.html:12 ui/templates/ui/probeviewer/main.html:59
+#: ui/templates/ui/probeviewer/trip.html:16
+#: ui/templates/ui/shared_access_list.html:9
+#: ui/templates/ui/signin_otp_re.html:18
+msgid "Back"
+msgstr "Til baka"
+
+#: ui/templates/emails/car_transfer.txt:1
+#: ui/templates/emails/new_shared_access.txt:1
+msgid "Hi!"
+msgstr ""
+
+#: ui/templates/emails/car_transfer.txt:3
+#, python-format
+msgid ""
+"%(from)s is transferring the car \"%(car)s\" (VIN %(vin)s) to you on "
+"OpenCARWINGS."
+msgstr ""
+
+#: ui/templates/emails/car_transfer.txt:5
+#, python-format
+msgid ""
+"To accept, sign in or create an account with this email address (%(email)s) "
+"and open this link:"
+msgstr ""
+
+#: ui/templates/emails/car_transfer.txt:9
+#, python-format
+msgid "The link expires on %(expires)s."
+msgstr ""
+
+#: ui/templates/emails/car_transfer.txt:11
+msgid "If you weren't expecting this, you can ignore this email."
+msgstr ""
+
+#: ui/templates/emails/car_transfer.txt:13
+#: ui/templates/emails/new_shared_access.txt:7
+msgid "Sincerely,"
+msgstr ""
+
+#: ui/templates/emails/new_shared_access.txt:3
+#, python-format
+msgid ""
+"We're letting you know, that a new shared access invitation was created for "
+"vehicle \"%(car)s\" (VIN %(vin)s)."
+msgstr ""
+
+#: ui/templates/emails/new_shared_access.txt:5
+msgid ""
+"If you didn't create this invitation, please take immediate action to secure "
+"your account, such as changing your password and enabling two-factor "
+"authentication."
+msgstr ""
+
+#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:76
 #: ui/templates/ui/car_list.html:19 ui/templates/ui/car_transfer.html:16
+#: ui/templates/ui/car_transfer_create.html:17
 #: ui/templates/ui/change_carwings_password.html:18
 #: ui/templates/ui/change_command_pin.html:18
 #: ui/templates/ui/change_password.html:18
-#: ui/templates/ui/probeviewer/main.html:78
+#: ui/templates/ui/probeviewer/main.html:80
 #: ui/templates/ui/probeviewer/trip.html:108
 #: ui/templates/ui/reset_password_confirm.html:35
 #: ui/templates/ui/setup/step2.html:14 ui/templates/ui/setup/step3.html:14
 #: ui/templates/ui/setup/step4.html:14
+#: ui/templates/ui/shared_access_grant.html:16
+#: ui/templates/ui/shared_access_list.html:33
 msgid "Notice"
 msgstr "Athugið"
 
-#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:74
+#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:77
 #: ui/templates/ui/car_list.html:20 ui/templates/ui/car_transfer.html:17
+#: ui/templates/ui/car_transfer_create.html:18
 #: ui/templates/ui/change_carwings_password.html:19
 #: ui/templates/ui/change_command_pin.html:19
 #: ui/templates/ui/change_password.html:19
-#: ui/templates/ui/probeviewer/main.html:79
+#: ui/templates/ui/probeviewer/main.html:81
 #: ui/templates/ui/probeviewer/trip.html:109
 #: ui/templates/ui/reset_password_confirm.html:36
 #: ui/templates/ui/setup/step2.html:15 ui/templates/ui/setup/step3.html:15
 #: ui/templates/ui/setup/step4.html:15
+#: ui/templates/ui/shared_access_grant.html:17
+#: ui/templates/ui/shared_access_list.html:34
 msgid "Warning"
 msgstr "Viðvörun"
 
-#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:79
-#: ui/templates/ui/car_detail.html:648 ui/templates/ui/car_detail.html:667
-#: ui/templates/ui/car_detail.html:701 ui/templates/ui/car_detail.html:745
+#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:82
+#: ui/templates/ui/car_detail.html:727 ui/templates/ui/car_detail.html:746
+#: ui/templates/ui/car_detail.html:780 ui/templates/ui/car_detail.html:824
 #: ui/templates/ui/car_list.html:25 ui/templates/ui/car_transfer.html:22
+#: ui/templates/ui/car_transfer_create.html:23
 #: ui/templates/ui/change_carwings_password.html:24
 #: ui/templates/ui/change_command_pin.html:24
 #: ui/templates/ui/change_password.html:24
-#: ui/templates/ui/probeviewer/main.html:84
+#: ui/templates/ui/probeviewer/main.html:86
 #: ui/templates/ui/probeviewer/trip.html:114
 #: ui/templates/ui/reset_password_confirm.html:20
 #: ui/templates/ui/reset_password_confirm.html:41
 #: ui/templates/ui/setup/step2.html:20 ui/templates/ui/setup/step3.html:20
 #: ui/templates/ui/setup/step4.html:20
+#: ui/templates/ui/shared_access_grant.html:22
+#: ui/templates/ui/shared_access_list.html:39
 #: ui/templates/ui/snippets/security.html:12
 #: ui/templates/ui/snippets/security.html:49
 msgid "Close"
@@ -1663,11 +1974,12 @@ msgstr "Slökkva á 2FA"
 msgid "Enable 2FA"
 msgstr "Virkja 2FA"
 
-#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:432
-#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:631
-#: ui/templates/ui/car_detail.html:730 ui/templates/ui/car_detail.html:829
+#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:442
+#: ui/templates/ui/car_detail.html:512 ui/templates/ui/car_detail.html:710
+#: ui/templates/ui/car_detail.html:809 ui/templates/ui/car_detail.html:908
 #: ui/templates/ui/setup/step2.html:50 ui/templates/ui/setup/step3.html:36
 #: ui/templates/ui/setup/step4.html:63
+#: ui/templates/ui/shared_access_form.html:34
 #: ui/templates/ui/snippets/security.html:33
 msgid "Save"
 msgstr "Vista"
@@ -1700,8 +2012,10 @@ msgid "Project"
 msgstr "Verkefnið"
 
 #: ui/templates/ui/base.html:70
-msgid "Tools"
-msgstr "Verkfæri"
+#, fuzzy
+#| msgid "API documentation"
+msgid "Guides & Documentation"
+msgstr "API-skjölun"
 
 #: ui/templates/ui/base.html:71 ui/templates/ui/vflash_editor.html:5
 msgid "VFlash Editor"
@@ -1711,455 +2025,488 @@ msgstr "VFlash-ritill"
 msgid "Back to cars"
 msgstr "Aftur í bíla"
 
-#: ui/templates/ui/car_detail.html:41 ui/templates/ui/car_detail.html:1379
-#: ui/templates/ui/car_detail.html:1389 ui/templates/ui/car_list.html:64
+#: ui/templates/ui/car_detail.html:28 ui/templates/ui/car_detail.html:112
+#: ui/templates/ui/car_list.html:42 ui/templates/ui/shared_access_grant.html:4
+#: ui/templates/ui/shared_access_grant.html:8
+#: ui/templates/ui/shared_access_list.html:4
+#: ui/templates/ui/shared_access_list.html:15
+#, fuzzy
+#| msgid "Success"
+msgid "Shared Access"
+msgstr "Tókst"
+
+#: ui/templates/ui/car_detail.html:42 ui/templates/ui/car_detail.html:1504
+#: ui/templates/ui/car_detail.html:1514 ui/templates/ui/car_list.html:65
 msgid "Last connected"
 msgstr "Síðast tengdur"
 
-#: ui/templates/ui/car_detail.html:61
+#: ui/templates/ui/car_detail.html:64
 msgid "Send command"
 msgstr "Senda skipun"
 
-#: ui/templates/ui/car_detail.html:96 ui/templates/ui/car_detail.html:123
+#: ui/templates/ui/car_detail.html:99 ui/templates/ui/car_detail.html:127
 msgid "Overview"
 msgstr "Yfirlit"
 
-#: ui/templates/ui/car_detail.html:97
+#: ui/templates/ui/car_detail.html:100
 msgid "EV Status"
 msgstr "Staða rafbíls"
 
-#: ui/templates/ui/car_detail.html:98 ui/templates/ui/car_detail.html:252
+#: ui/templates/ui/car_detail.html:101 ui/templates/ui/car_detail.html:256
 msgid "Timers"
 msgstr "Tímastillar"
 
-#: ui/templates/ui/car_detail.html:99
+#: ui/templates/ui/car_detail.html:102
 msgid "Vehicle journal"
 msgstr "Atvikaskrá bíls"
 
-#: ui/templates/ui/car_detail.html:100
+#: ui/templates/ui/car_detail.html:103 ui/templates/ui/car_detail.html:918
 msgid "Location"
 msgstr "Staðsetning"
 
-#: ui/templates/ui/car_detail.html:102
-msgid "New!"
-msgstr "Nýtt!"
-
-#: ui/templates/ui/car_detail.html:104
+#: ui/templates/ui/car_detail.html:107
 msgid "Recent Alerts"
 msgstr "Nýlegar tilkynningar"
 
-#: ui/templates/ui/car_detail.html:105
+#: ui/templates/ui/car_detail.html:108
 msgid "Route Planner"
 msgstr "Leiðaskipuleggjari"
 
-#: ui/templates/ui/car_detail.html:107
+#: ui/templates/ui/car_detail.html:110
 msgid "Basic Info"
 msgstr "Grunnupplýsingar"
 
-#: ui/templates/ui/car_detail.html:108
+#: ui/templates/ui/car_detail.html:111
 #: ui/templates/ui/ficosa/configuration.html:5
 msgid "TCU Configuration"
 msgstr "TCU-stillingar"
 
-#: ui/templates/ui/car_detail.html:109 ui/templates/ui/car_detail.html:530
+#: ui/templates/ui/car_detail.html:112
+msgid "New!"
+msgstr "Nýtt!"
+
+#: ui/templates/ui/car_detail.html:113 ui/templates/ui/car_detail.html:541
 msgid "Settings"
 msgstr "Stillingar"
 
-#: ui/templates/ui/car_detail.html:130 ui/templates/ui/car_detail.html:344
+#: ui/templates/ui/car_detail.html:134 ui/templates/ui/car_detail.html:349
 msgid "Range (AC On)"
 msgstr "Drægni (miðstöð á)"
 
-#: ui/templates/ui/car_detail.html:135 ui/templates/ui/car_detail.html:345
+#: ui/templates/ui/car_detail.html:139 ui/templates/ui/car_detail.html:350
 msgid "Range (AC Off)"
 msgstr "Drægni (miðstöð af)"
 
-#: ui/templates/ui/car_detail.html:141 ui/templates/ui/car_detail.html:144
-#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:145 ui/templates/ui/car_detail.html:148
+#: ui/templates/ui/car_detail.html:345 ui/templates/ui/car_detail.html:346
 msgid "State of Charge"
 msgstr "Hleðslustaða"
 
-#: ui/templates/ui/car_detail.html:144 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:148 ui/templates/ui/car_detail.html:346
 msgid "Nominal"
 msgstr "Nafngildi"
 
-#: ui/templates/ui/car_detail.html:161
+#: ui/templates/ui/car_detail.html:165
 msgid "EMPTY"
 msgstr "TÓM"
 
-#: ui/templates/ui/car_detail.html:162
+#: ui/templates/ui/car_detail.html:166
 msgid "FULL"
 msgstr "FULL"
 
-#: ui/templates/ui/car_detail.html:167 ui/templates/ui/car_detail.html:334
-#: ui/templates/ui/car_detail.html:335 ui/templates/ui/car_detail.html:337
+#: ui/templates/ui/car_detail.html:171 ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:342
 msgid "Charge time"
 msgstr "Hleðslutími"
 
-#: ui/templates/ui/car_detail.html:175
+#: ui/templates/ui/car_detail.html:179
 msgid "Charge Cable"
 msgstr "Hleðslusnúra"
 
-#: ui/templates/ui/car_detail.html:180
+#: ui/templates/ui/car_detail.html:184
 msgid "Plugged In,Unplugged"
 msgstr "Í sambandi,Ekki í sambandi"
 
-#: ui/templates/ui/car_detail.html:182 ui/templates/ui/car_detail.html:1278
+#: ui/templates/ui/car_detail.html:186 ui/templates/ui/car_detail.html:1404
 msgid "No Power"
 msgstr "Ekkert rafmagn"
 
-#: ui/templates/ui/car_detail.html:189
+#: ui/templates/ui/car_detail.html:193
 msgid "Car status"
 msgstr "Staða bíls"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:195
-#: ui/templates/ui/car_detail.html:1284 ui/templates/ui/car_detail.html:1286
-#: ui/templates/ui/car_detail.html:1304
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:199
+#: ui/templates/ui/car_detail.html:1410 ui/templates/ui/car_detail.html:1412
+#: ui/templates/ui/car_detail.html:1430
 msgid "On"
 msgstr "Kveikt"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:1284
-#: ui/templates/ui/car_detail.html:1352
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:1410
+#: ui/templates/ui/car_detail.html:1479
 msgid "Parked"
 msgstr "Lagt"
 
-#: ui/templates/ui/car_detail.html:195 ui/templates/ui/car_detail.html:1286
+#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1412
 msgid "Driving"
 msgstr "Í akstri"
 
-#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1290
-#: ui/templates/ui/probeviewer/main.html:504
-#: ui/templates/ui/probeviewer/main.html:578
+#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:1416
+#: ui/templates/ui/probeviewer/main.html:506
+#: ui/templates/ui/probeviewer/main.html:580
 msgid "Charging finished"
 msgstr "Hleðslu lokið"
 
-#: ui/templates/ui/car_detail.html:201 ui/templates/ui/car_detail.html:1292
+#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:1418
 msgid "Charging interrupted"
 msgstr "Hleðsla rofnaði"
 
-#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:348
-#: ui/templates/ui/car_detail.html:1294
+#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:353
+#: ui/templates/ui/car_detail.html:1420
 msgid "Charging"
 msgstr "Í hleðslu"
 
-#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:353
-#: ui/templates/ui/car_detail.html:1296
+#: ui/templates/ui/car_detail.html:209 ui/templates/ui/car_detail.html:358
+#: ui/templates/ui/car_detail.html:1422
 msgid "Battery heater active"
 msgstr "Rafhlöðuhitari virkur"
 
-#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:1298
-#: ui/templates/ui/car_detail.html:1304
+#: ui/templates/ui/car_detail.html:211 ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1430
 msgid "Off"
 msgstr "Slökkt"
 
-#: ui/templates/ui/car_detail.html:214
+#: ui/templates/ui/car_detail.html:218
 msgid "AC Status"
 msgstr "Staða miðstöðvar"
 
-#: ui/templates/ui/car_detail.html:216
+#: ui/templates/ui/car_detail.html:220
 msgid "On,Off"
 msgstr "Kveikt,Slökkt"
 
-#: ui/templates/ui/car_detail.html:225 ui/templates/ui/car_detail.html:324
-#: ui/templates/ui/car_detail.html:357 ui/templates/ui/car_detail.html:379
+#: ui/templates/ui/car_detail.html:229 ui/templates/ui/car_detail.html:329
+#: ui/templates/ui/car_detail.html:362 ui/templates/ui/car_detail.html:387
 #: ui/templates/ui/ficosa/veh_health.html:29
-#: ui/templates/ui/probeviewer/main.html:173
-#: ui/templates/ui/probeviewer/main.html:201
+#: ui/templates/ui/probeviewer/main.html:175
+#: ui/templates/ui/probeviewer/main.html:203
 msgid "Last Updated"
 msgstr "Síðast uppfært"
 
-#: ui/templates/ui/car_detail.html:234
-#: ui/templates/ui/probeviewer/main.html:129
+#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/probeviewer/main.html:131
 msgid "Odometer"
 msgstr "Kílómetrastaða"
 
-#: ui/templates/ui/car_detail.html:235
+#: ui/templates/ui/car_detail.html:239
 msgid "Navi version"
 msgstr "Navi-útgáfa"
 
-#: ui/templates/ui/car_detail.html:236
+#: ui/templates/ui/car_detail.html:240
 msgid "Map version"
 msgstr "Kortaútgáfa"
 
-#: ui/templates/ui/car_detail.html:237
+#: ui/templates/ui/car_detail.html:241
 msgid "TCU version (from navi)"
 msgstr "TCU-útgáfa (úr navi)"
 
-#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/car_detail.html:242
 msgid "TCU version (from TCU)"
 msgstr "TCU-útgáfa (úr TCU)"
 
-#: ui/templates/ui/car_detail.html:239 ui/templates/ui/car_detail.html:240
-#: ui/templates/ui/car_detail.html:241 ui/templates/ui/car_detail.html:242
+#: ui/templates/ui/car_detail.html:243 ui/templates/ui/car_detail.html:244
+#: ui/templates/ui/car_detail.html:245 ui/templates/ui/car_detail.html:246
 msgid "Vehicle Code"
 msgstr "Bílkóði"
 
-#: ui/templates/ui/car_detail.html:246
+#: ui/templates/ui/car_detail.html:250
 msgid "Last Connection"
 msgstr "Síðasta tenging"
 
-#: ui/templates/ui/car_detail.html:252 ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:256 ui/templates/ui/car_detail.html:397
 #: ui/templates/ui/car_list.html:33
 msgid "Add"
 msgstr "Bæta við"
 
-#: ui/templates/ui/car_detail.html:261
+#: ui/templates/ui/car_detail.html:265
 msgid "Mon"
 msgstr "Mán"
 
-#: ui/templates/ui/car_detail.html:264
+#: ui/templates/ui/car_detail.html:268
 msgid "Tue"
 msgstr "Þri"
 
-#: ui/templates/ui/car_detail.html:267
+#: ui/templates/ui/car_detail.html:271
 msgid "Wed"
 msgstr "Mið"
 
-#: ui/templates/ui/car_detail.html:270
+#: ui/templates/ui/car_detail.html:274
 msgid "Thu"
 msgstr "Fim"
 
-#: ui/templates/ui/car_detail.html:273
+#: ui/templates/ui/car_detail.html:277
 msgid "Fri"
 msgstr "Fös"
 
-#: ui/templates/ui/car_detail.html:276
+#: ui/templates/ui/car_detail.html:280
 msgid "Sat"
 msgstr "Lau"
 
-#: ui/templates/ui/car_detail.html:279
+#: ui/templates/ui/car_detail.html:283
 msgid "Sun"
 msgstr "Sun"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2681
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "Last run"
 msgstr "Keyrt síðast"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2681
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "result"
 msgstr "niðurstaða"
 
-#: ui/templates/ui/car_detail.html:288 ui/templates/ui/car_detail.html:397
-#: ui/templates/ui/car_detail.html:1728 ui/templates/ui/car_detail.html:2688
+#: ui/templates/ui/car_detail.html:292 ui/templates/ui/car_detail.html:407
+#: ui/templates/ui/car_detail.html:1867 ui/templates/ui/car_detail.html:2813
+#: ui/templates/ui/shared_access_list.html:71
 msgid "Edit"
 msgstr "Breyta"
 
-#: ui/templates/ui/car_detail.html:294 ui/templates/ui/car_detail.html:403
-#: ui/templates/ui/car_detail.html:1733 ui/templates/ui/car_detail.html:2693
+#: ui/templates/ui/car_detail.html:298 ui/templates/ui/car_detail.html:413
+#: ui/templates/ui/car_detail.html:1872 ui/templates/ui/car_detail.html:2818
+#: ui/templates/ui/shared_access_confirm_delete.html:18
+#: ui/templates/ui/shared_access_list.html:69
 msgid "Delete"
 msgstr "Eyða"
 
-#: ui/templates/ui/car_detail.html:300 ui/templates/ui/car_detail.html:2635
+#: ui/templates/ui/car_detail.html:304 ui/templates/ui/car_detail.html:2760
 msgid "No timers added"
 msgstr "Engum tímastillum bætt við"
 
-#: ui/templates/ui/car_detail.html:304
+#: ui/templates/ui/car_detail.html:308
 msgid "Note: Times are shown in local local timezone"
 msgstr "Athugið: Tímar eru sýndir í staðartíma"
 
-#: ui/templates/ui/car_detail.html:315
+#: ui/templates/ui/car_detail.html:320
 msgid "PPP Dial Code"
 msgstr "PPP-hringikóði"
 
-#: ui/templates/ui/car_detail.html:321
+#: ui/templates/ui/car_detail.html:326
 msgid "Server"
 msgstr "Netþjónn"
 
-#: ui/templates/ui/car_detail.html:322
+#: ui/templates/ui/car_detail.html:327
 msgid "Proxy"
 msgstr "Proxy"
 
-#: ui/templates/ui/car_detail.html:323
+#: ui/templates/ui/car_detail.html:328
 msgid "Connection Type"
 msgstr "Tengigerð"
 
-#: ui/templates/ui/car_detail.html:332
+#: ui/templates/ui/car_detail.html:337
 msgid "Car on"
 msgstr "Kveikt á bíl"
 
-#: ui/templates/ui/car_detail.html:332 ui/templates/ui/car_detail.html:336
-#: ui/templates/ui/car_detail.html:346 ui/templates/ui/car_detail.html:347
-#: ui/templates/ui/car_detail.html:348 ui/templates/ui/car_detail.html:349
-#: ui/templates/ui/car_detail.html:350 ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:337 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:351 ui/templates/ui/car_detail.html:352
 #: ui/templates/ui/car_detail.html:353 ui/templates/ui/car_detail.html:354
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:355 ui/templates/ui/car_detail.html:357
+#: ui/templates/ui/car_detail.html:358 ui/templates/ui/car_detail.html:359
+#: ui/templates/ui/car_detail.html:385
 msgid "Yes,No"
 msgstr "Já,Nei"
 
-#: ui/templates/ui/car_detail.html:333
+#: ui/templates/ui/car_detail.html:338
 msgid "Gear"
 msgstr "Gír"
 
-#: ui/templates/ui/car_detail.html:336
+#: ui/templates/ui/car_detail.html:341
 msgid "6kW OBC exists"
 msgstr "6 kW hleðslutæki til staðar"
 
-#: ui/templates/ui/car_detail.html:338
+#: ui/templates/ui/car_detail.html:343
 msgid "Charge bars"
 msgstr "Hleðslustrik"
 
-#: ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:344
 #: ui/templates/ui/probeviewer/trip.html:237
 msgid "Capacity bars"
 msgstr "Rýmdarstrik"
 
-#: ui/templates/ui/car_detail.html:340
+#: ui/templates/ui/car_detail.html:345
 msgid "Display"
 msgstr "Skjár"
 
-#: ui/templates/ui/car_detail.html:342
+#: ui/templates/ui/car_detail.html:347
 msgid "State of Health"
 msgstr "Ástand rafhlöðu (SoH)"
 
-#: ui/templates/ui/car_detail.html:343
+#: ui/templates/ui/car_detail.html:348
 msgid "Remaining kWh"
 msgstr "Eftirstandandi kWh"
 
-#: ui/templates/ui/car_detail.html:346
+#: ui/templates/ui/car_detail.html:351
 msgid "Plugged in"
 msgstr "Í sambandi"
 
-#: ui/templates/ui/car_detail.html:347
+#: ui/templates/ui/car_detail.html:352
 msgid "Power Available"
 msgstr "Rafmagn til staðar"
 
-#: ui/templates/ui/car_detail.html:349
+#: ui/templates/ui/car_detail.html:354
 msgid "Quick-charging"
 msgstr "Í hraðhleðslu"
 
-#: ui/templates/ui/car_detail.html:350
+#: ui/templates/ui/car_detail.html:355
 msgid "Preconditioning (A/C)"
 msgstr "Forhitun (miðstöð)"
 
-#: ui/templates/ui/car_detail.html:351
+#: ui/templates/ui/car_detail.html:356
 msgid "GIDs remaining"
 msgstr "GIDs eftir"
 
-#: ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:357
 msgid "Battery heater exists"
 msgstr "Rafhlöðuhitari til staðar"
 
-#: ui/templates/ui/car_detail.html:354
+#: ui/templates/ui/car_detail.html:359
 msgid "Battery Lease Contract's Charging Block Active"
 msgstr "Hleðslulokun rafhlöðuleigusamnings virk"
 
-#: ui/templates/ui/car_detail.html:355
+#: ui/templates/ui/car_detail.html:360
 msgid "Cabin Temperature"
 msgstr "Hiti í farþegarými"
 
-#: ui/templates/ui/car_detail.html:356
+#: ui/templates/ui/car_detail.html:361
 msgid "Counter"
 msgstr "Teljari"
 
-#: ui/templates/ui/car_detail.html:364
+#: ui/templates/ui/car_detail.html:370
 msgid "Send location to car"
 msgstr "Senda staðsetningu í bílinn"
 
-#: ui/templates/ui/car_detail.html:366 ui/templates/ui/car_detail.html:420
-#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:2006
+#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:430
+#: ui/templates/ui/car_detail.html:439 ui/templates/ui/car_detail.html:2112
 msgid "Search for locations or enter google/apple maps link"
 msgstr "Leitaðu að stað eða settu inn Google/Apple Maps-tengil"
 
-#: ui/templates/ui/car_detail.html:370 ui/templates/ui/car_detail.html:1394
+#: ui/templates/ui/car_detail.html:376 ui/templates/ui/car_detail.html:1520
 msgid "Last shared location"
 msgstr "Síðast deilda staðsetning"
 
-#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:1396
+#: ui/templates/ui/car_detail.html:378 ui/templates/ui/car_detail.html:1522
 msgid "No past shared location"
 msgstr "Engri staðsetningu hefur verið deilt"
 
-#: ui/templates/ui/car_detail.html:375
+#: ui/templates/ui/car_detail.html:381
 #: ui/templates/ui/ficosa/configuration.html:27
 msgid "Send"
 msgstr "Senda"
 
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:385
 msgid "At Home"
 msgstr "Heima"
 
-#: ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:386
+msgid "Coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:389
+msgid "Copy coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:390
+msgid "Walk to car in Google Maps"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:397
 msgid "Route plans"
 msgstr "Leiðaráætlanir"
 
-#: ui/templates/ui/car_detail.html:409 ui/templates/ui/car_detail.html:1711
+#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:1850
 msgid "No route plans added"
 msgstr "Engum leiðaráætlunum bætt við"
 
-#: ui/templates/ui/car_detail.html:414
+#: ui/templates/ui/car_detail.html:424
 msgid "Add/Edit a route plan"
 msgstr "Bæta við/breyta leiðaráætlun"
 
-#: ui/templates/ui/car_detail.html:416
+#: ui/templates/ui/car_detail.html:426
 msgid "Name of the plan"
 msgstr "Heiti áætlunar"
 
-#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:652
+#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:731
 msgid "Starting point"
 msgstr "Upphafsstaður"
 
-#: ui/templates/ui/car_detail.html:426
+#: ui/templates/ui/car_detail.html:436
 msgid "Add waypoint"
 msgstr "Bæta við viðkomustað"
 
-#: ui/templates/ui/car_detail.html:428 ui/templates/ui/car_detail.html:653
+#: ui/templates/ui/car_detail.html:438 ui/templates/ui/car_detail.html:732
 msgid "Destination point"
 msgstr "Áfangastaður"
 
-#: ui/templates/ui/car_detail.html:433
+#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/shared_access_confirm_delete.html:21
+#: ui/templates/ui/shared_access_form.html:37
 msgid "Cancel"
 msgstr "Hætta við"
 
-#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/car_detail.html:453
 msgid "Favorite channels"
 msgstr "Uppáhaldsrásir"
 
-#: ui/templates/ui/car_detail.html:452 ui/templates/ui/car_detail.html:453
-#: ui/templates/ui/car_detail.html:454 ui/templates/ui/car_detail.html:455
-#: ui/templates/ui/car_detail.html:456 ui/templates/ui/car_detail.html:457
-#: ui/templates/ui/car_detail.html:458 ui/templates/ui/car_detail.html:461
 #: ui/templates/ui/car_detail.html:462 ui/templates/ui/car_detail.html:463
 #: ui/templates/ui/car_detail.html:464 ui/templates/ui/car_detail.html:465
 #: ui/templates/ui/car_detail.html:466 ui/templates/ui/car_detail.html:467
-#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:2218
+#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:471
+#: ui/templates/ui/car_detail.html:472 ui/templates/ui/car_detail.html:473
+#: ui/templates/ui/car_detail.html:474 ui/templates/ui/car_detail.html:475
+#: ui/templates/ui/car_detail.html:476 ui/templates/ui/car_detail.html:477
+#: ui/templates/ui/car_detail.html:478 ui/templates/ui/car_detail.html:2338
 msgid "No selected channel"
 msgstr "Engin rás valin"
 
-#: ui/templates/ui/car_detail.html:474
+#: ui/templates/ui/car_detail.html:484
 msgid "Custom channels"
 msgstr "Sérsniðnar rásir"
 
-#: ui/templates/ui/car_detail.html:482 ui/templates/ui/car_detail.html:483
-#: ui/templates/ui/car_detail.html:484 ui/templates/ui/car_detail.html:485
-#: ui/templates/ui/car_detail.html:486 ui/templates/ui/car_detail.html:487
-#: ui/templates/ui/car_detail.html:488 ui/templates/ui/car_detail.html:489
 #: ui/templates/ui/car_detail.html:492 ui/templates/ui/car_detail.html:493
 #: ui/templates/ui/car_detail.html:494 ui/templates/ui/car_detail.html:495
 #: ui/templates/ui/car_detail.html:496 ui/templates/ui/car_detail.html:497
 #: ui/templates/ui/car_detail.html:498 ui/templates/ui/car_detail.html:499
-#: ui/templates/ui/car_detail.html:2294
+#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:503
+#: ui/templates/ui/car_detail.html:504 ui/templates/ui/car_detail.html:505
+#: ui/templates/ui/car_detail.html:506 ui/templates/ui/car_detail.html:507
+#: ui/templates/ui/car_detail.html:508 ui/templates/ui/car_detail.html:509
+#: ui/templates/ui/car_detail.html:2414
 msgid "No content"
 msgstr "Ekkert efni"
 
-#: ui/templates/ui/car_detail.html:511
+#: ui/templates/ui/car_detail.html:522
 msgid "Type"
 msgstr "Gerð"
 
-#: ui/templates/ui/car_detail.html:512
+#: ui/templates/ui/car_detail.html:523
 msgid "Timestamp"
 msgstr "Tímastimpill"
 
-#: ui/templates/ui/car_detail.html:513
+#: ui/templates/ui/car_detail.html:524
 msgid "Additional Data"
 msgstr "Viðbótargögn"
 
-#: ui/templates/ui/car_detail.html:545
+#: ui/templates/ui/car_detail.html:548
+#, fuzzy
+#| msgid "Charging notification"
+msgid "Car Identification"
+msgstr "Tilkynning um hleðslu"
+
+#: ui/templates/ui/car_detail.html:571
 msgid "Leave empty to use default key"
 msgstr "Skildu eftir autt til að nota sjálfgefinn lykil"
 
-#: ui/templates/ui/car_detail.html:551
+#: ui/templates/ui/car_detail.html:579
 msgid "Skip authentication from TCU"
 msgstr "Sleppa auðkenningu frá TCU"
 
-#: ui/templates/ui/car_detail.html:552
+#: ui/templates/ui/car_detail.html:580
 msgid ""
 "On AZE0 (2013) and newer LEAFs, username and password inserted to navi are "
 "not saved due to an error. In this case, check this box to skip the "
@@ -2169,15 +2516,19 @@ msgstr ""
 "inn í navi ekki vegna villu. Hakaðu þá í þennan reit til að sleppa "
 "auðkenningunni"
 
-#: ui/templates/ui/car_detail.html:558
+#: ui/templates/ui/car_detail.html:588
+msgid "Battery & vehicle"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:593
 msgid "Car color"
 msgstr "Litur bíls"
 
-#: ui/templates/ui/car_detail.html:567
+#: ui/templates/ui/car_detail.html:601
 msgid "Maximum GIDs value"
 msgstr "Hámarksgildi GIDs"
 
-#: ui/templates/ui/car_detail.html:569
+#: ui/templates/ui/car_detail.html:603
 #, python-format
 msgid ""
 "OpenCARWINGS will try to auto-detect your battery size and fill this field. "
@@ -2188,7 +2539,7 @@ msgstr ""
 "þennan reit. Ef skipt hefur verið um rafhlöðu skaltu slá inn hámarksfjölda "
 "GIDS þegar rafhlaðan er ný (SoH 100%%)."
 
-#: ui/templates/ui/car_detail.html:575
+#: ui/templates/ui/car_detail.html:609
 msgid ""
 "On AZE0 (>2013) generation cars, it is possible to see available battery "
 "capacity in percentage. For ZE0, such feature was never implemented. By "
@@ -2199,281 +2550,348 @@ msgstr ""
 "prósentum. Á ZE0 var sá eiginleiki aldrei til staðar. Ef þú virkjar þennan "
 "valkost er prósentan á 'skjánum' reiknuð og hún getur verið ónákvæm."
 
-#: ui/templates/ui/car_detail.html:581
+#: ui/templates/ui/car_detail.html:617
+#, fuzzy
+#| msgid "Refresh data"
+msgid "Refresh intervals"
+msgstr "Uppfæra gögn"
+
+#: ui/templates/ui/car_detail.html:622
 msgid "Periodic data refresh interval"
 msgstr "Tíðni reglulegrar gagnauppfærslu"
 
-#: ui/templates/ui/car_detail.html:590
+#: ui/templates/ui/car_detail.html:630
 msgid "Periodic data refresh interval (while driving or charging)"
 msgstr "Tíðni reglulegrar gagnauppfærslu (í akstri eða hleðslu)"
 
-#: ui/templates/ui/car_detail.html:599 ui/templates/ui/setup/step4.html:29
+#: ui/templates/ui/car_detail.html:642 ui/templates/ui/setup/step4.html:29
 msgid "SMS provider"
 msgstr "SMS-þjónusta"
 
-#: ui/templates/ui/car_detail.html:632
+#: ui/templates/ui/car_detail.html:680
+msgid "3rd-party services"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:686
+msgid "Leave this value empty to disable ABRP integration."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:687
+msgid ""
+"Data from OpenCARWINGS will be sent to ABRP. ABRP User Token can be found in "
+"ABRP APP, Live Data > Edit connections > Custom connection."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:695
+#, fuzzy
+#| msgid "Transfer Ownership"
+msgid "Transfer ownership"
+msgstr "Flytja eignarhald"
+
+#: ui/templates/ui/car_detail.html:700
+#, python-format
+msgid "A transfer link for %(email)s is waiting to be used."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:702
+msgid "Send the new owner a link that moves the car to their account."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:704
+#, fuzzy
+#| msgid "Transfer"
+msgid "Manage transfer"
+msgstr "Flytja"
+
+#: ui/templates/ui/car_detail.html:704
+#, fuzzy
+#| msgid "Transfer"
+msgid "Transfer this car"
+msgstr "Flytja"
+
+#: ui/templates/ui/car_detail.html:711
 msgid "Remove car"
 msgstr "Fjarlægja bíl"
 
-#: ui/templates/ui/car_detail.html:651
+#: ui/templates/ui/car_detail.html:730
 msgid "Set car location as"
 msgstr "Skrá staðsetningu bíls sem"
 
-#: ui/templates/ui/car_detail.html:670
+#: ui/templates/ui/car_detail.html:749
 msgid "Select data channel"
 msgstr "Velja gagnarás"
 
-#: ui/templates/ui/car_detail.html:705
+#: ui/templates/ui/car_detail.html:784
 msgid "Edit data channel"
 msgstr "Breyta gagnarás"
 
-#: ui/templates/ui/car_detail.html:706
+#: ui/templates/ui/car_detail.html:785
 msgid "Channel name"
 msgstr "Heiti rásar"
 
-#: ui/templates/ui/car_detail.html:710
+#: ui/templates/ui/car_detail.html:789
 msgid "Channel icon"
 msgstr "Tákn rásar"
 
-#: ui/templates/ui/car_detail.html:721
+#: ui/templates/ui/car_detail.html:800
 msgid "Data URL"
 msgstr "Gagnaslóð"
 
-#: ui/templates/ui/car_detail.html:723
+#: ui/templates/ui/car_detail.html:802
 msgid "Data URL format and documentation"
 msgstr "Snið gagnaslóðar og skjölun"
 
-#: ui/templates/ui/car_detail.html:727
+#: ui/templates/ui/car_detail.html:806
 msgid "Allow sending current vehicle location"
 msgstr "Leyfa sendingu núverandi staðsetningar bílsins"
 
-#: ui/templates/ui/car_detail.html:749 ui/templates/ui/car_detail.html:2393
+#: ui/templates/ui/car_detail.html:828 ui/templates/ui/car_detail.html:2517
 msgid "Edit timer"
 msgstr "Breyta tímastilli"
 
-#: ui/templates/ui/car_detail.html:750
+#: ui/templates/ui/car_detail.html:829
 msgid "Timer name"
 msgstr "Heiti tímastillis"
 
-#: ui/templates/ui/car_detail.html:755
+#: ui/templates/ui/car_detail.html:834
 msgid "Enabled"
 msgstr "Virkt"
 
-#: ui/templates/ui/car_detail.html:758
+#: ui/templates/ui/car_detail.html:837
 msgid "Select time"
 msgstr "Veldu tíma"
 
-#: ui/templates/ui/car_detail.html:768
+#: ui/templates/ui/car_detail.html:847
 msgid "Command"
 msgstr "Skipun"
 
-#: ui/templates/ui/car_detail.html:778
+#: ui/templates/ui/car_detail.html:857
 msgid "One-time"
 msgstr "Einu sinni"
 
-#: ui/templates/ui/car_detail.html:781
+#: ui/templates/ui/car_detail.html:860
 msgid "Repeating"
 msgstr "Endurtekið"
 
-#: ui/templates/ui/car_detail.html:793
+#: ui/templates/ui/car_detail.html:872
 msgid "Select date"
 msgstr "Veldu dagsetningu"
 
-#: ui/templates/ui/car_detail.html:799
+#: ui/templates/ui/car_detail.html:878
 msgid "Monday"
 msgstr "Mánudagur"
 
-#: ui/templates/ui/car_detail.html:803
+#: ui/templates/ui/car_detail.html:882
 msgid "Tuesday"
 msgstr "Þriðjudagur"
 
-#: ui/templates/ui/car_detail.html:807
+#: ui/templates/ui/car_detail.html:886
 msgid "Wednesday"
 msgstr "Miðvikudagur"
 
-#: ui/templates/ui/car_detail.html:811
+#: ui/templates/ui/car_detail.html:890
 msgid "Thursday"
 msgstr "Fimmtudagur"
 
-#: ui/templates/ui/car_detail.html:815
+#: ui/templates/ui/car_detail.html:894
 msgid "Friday"
 msgstr "Föstudagur"
 
-#: ui/templates/ui/car_detail.html:819
+#: ui/templates/ui/car_detail.html:898
 msgid "Saturday"
 msgstr "Laugardagur"
 
-#: ui/templates/ui/car_detail.html:823
+#: ui/templates/ui/car_detail.html:902
 msgid "Sunday"
 msgstr "Sunnudagur"
 
-#: ui/templates/ui/car_detail.html:855
+#: ui/templates/ui/car_detail.html:919
+msgid "Select a location for this point before saving."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:922
+msgid "Coordinates copied."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:923
+msgid "Could not copy coordinates. Select and copy them manually."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:941
 msgid "SMS from your device"
 msgstr "SMS úr tækinu þínu"
 
-#: ui/templates/ui/car_detail.html:1208 ui/templates/ui/car_detail.html:1210
-#: ui/templates/ui/car_detail.html:1214 ui/templates/ui/car_detail.html:1215
-#: ui/templates/ui/car_detail.html:1456 ui/templates/ui/car_detail.html:1464
-#: ui/templates/ui/car_detail.html:1465
+#: ui/templates/ui/car_detail.html:1331 ui/templates/ui/car_detail.html:1333
+#: ui/templates/ui/car_detail.html:1338 ui/templates/ui/car_detail.html:1339
+#: ui/templates/ui/car_detail.html:1585 ui/templates/ui/car_detail.html:1594
+#: ui/templates/ui/car_detail.html:1595
 #: ui/templates/ui/ficosa/configuration.html:331
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "Error sending command"
 msgstr "Villa við að senda skipun"
 
-#: ui/templates/ui/car_detail.html:1279
+#: ui/templates/ui/car_detail.html:1405
 msgid "Plugged In"
 msgstr "Í sambandi"
 
-#: ui/templates/ui/car_detail.html:1279
+#: ui/templates/ui/car_detail.html:1405
 msgid "Unplugged"
 msgstr "Ekki í sambandi"
 
-#: ui/templates/ui/car_detail.html:1334 ui/templates/ui/car_detail.html:1335
-#: ui/templates/ui/car_detail.html:1336 ui/templates/ui/car_detail.html:1337
-#: ui/templates/ui/car_detail.html:1340 ui/templates/ui/car_detail.html:1347
-#: ui/templates/ui/car_detail.html:1353 ui/templates/ui/car_detail.html:1354
-#: ui/templates/ui/car_detail.html:1355 ui/templates/ui/car_detail.html:1356
-#: ui/templates/ui/car_detail.html:1361
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "Yes"
 msgstr "Já"
 
-#: ui/templates/ui/car_detail.html:1334 ui/templates/ui/car_detail.html:1335
-#: ui/templates/ui/car_detail.html:1336 ui/templates/ui/car_detail.html:1337
-#: ui/templates/ui/car_detail.html:1340 ui/templates/ui/car_detail.html:1347
-#: ui/templates/ui/car_detail.html:1353 ui/templates/ui/car_detail.html:1354
-#: ui/templates/ui/car_detail.html:1355 ui/templates/ui/car_detail.html:1356
-#: ui/templates/ui/car_detail.html:1361
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "No"
 msgstr "Nei"
 
-#: ui/templates/ui/car_detail.html:1494 ui/templates/ui/car_detail.html:1502
-#: ui/templates/ui/car_detail.html:1503
+#: ui/templates/ui/car_detail.html:1626 ui/templates/ui/car_detail.html:1634
+#: ui/templates/ui/car_detail.html:1635
 msgid "Error sending location to car"
 msgstr "Villa við að senda staðsetningu í bílinn"
 
-#: ui/templates/ui/car_detail.html:1496
+#: ui/templates/ui/car_detail.html:1628
 msgid "Location sent!"
 msgstr "Staðsetning send!"
 
-#: ui/templates/ui/car_detail.html:1552 ui/templates/ui/car_detail.html:1615
-#: ui/templates/ui/car_detail.html:1886 ui/templates/ui/car_detail.html:1891
-#: ui/templates/ui/car_detail.html:1948 ui/templates/ui/car_detail.html:1961
-#: ui/templates/ui/car_detail.html:1966 ui/templates/ui/car_detail.html:2045
+#: ui/templates/ui/car_detail.html:1684 ui/templates/ui/car_detail.html:1747
+#: ui/templates/ui/car_detail.html:2151
 msgid "No address"
 msgstr "Ekkert heimilisfang"
 
-#: ui/templates/ui/car_detail.html:1562 ui/templates/ui/car_detail.html:1895
+#: ui/templates/ui/car_detail.html:1694 ui/templates/ui/car_detail.html:2030
 msgid "Could not get location from map link"
 msgstr "Ekki tókst að lesa staðsetningu úr kortatenglinum"
 
-#: ui/templates/ui/car_detail.html:1568 ui/templates/ui/car_detail.html:1640
-#: ui/templates/ui/car_detail.html:1901 ui/templates/ui/car_detail.html:1982
+#: ui/templates/ui/car_detail.html:1700 ui/templates/ui/car_detail.html:1772
+#: ui/templates/ui/car_detail.html:2036 ui/templates/ui/car_detail.html:2088
 msgid "Error searching locations"
 msgstr "Villa við leit að stöðum"
 
-#: ui/templates/ui/car_detail.html:1634 ui/templates/ui/car_detail.html:1976
+#: ui/templates/ui/car_detail.html:1766 ui/templates/ui/car_detail.html:2082
 msgid "Search did not find any locations"
 msgstr "Leitin fann enga staði"
 
-#: ui/templates/ui/car_detail.html:1659
+#: ui/templates/ui/car_detail.html:1792
 msgid "Connection established!"
 msgstr "Tenging komin á!"
 
-#: ui/templates/ui/car_detail.html:1664
+#: ui/templates/ui/car_detail.html:1797
 msgid "Reconnecting..."
 msgstr "Tengist aftur..."
 
-#: ui/templates/ui/car_detail.html:1990
+#: ui/templates/ui/car_detail.html:1806
+#, fuzzy
+#| msgid "Last Updated"
+msgid "Shared Access Updated"
+msgstr "Síðast uppfært"
+
+#: ui/templates/ui/car_detail.html:1806
+msgid "Please refresh the page"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:2096
 msgid "Cannot add a new waypoint"
 msgstr "Ekki hægt að bæta við viðkomustað"
 
-#: ui/templates/ui/car_detail.html:1990
+#: ui/templates/ui/car_detail.html:2096
 msgid "Maximum number of waypoints reached"
 msgstr "Hámarksfjölda viðkomustaða náð"
 
-#: ui/templates/ui/car_detail.html:2023
+#: ui/templates/ui/car_detail.html:2129
 msgid "Waypoint"
 msgstr "Viðkomustaður"
 
-#: ui/templates/ui/car_detail.html:2075 ui/templates/ui/car_detail.html:2084
-#: ui/templates/ui/car_detail.html:2085
+#: ui/templates/ui/car_detail.html:2195 ui/templates/ui/car_detail.html:2204
+#: ui/templates/ui/car_detail.html:2205
 msgid "Error saving the route plan"
 msgstr "Villa við að vista leiðaráætlunina"
 
-#: ui/templates/ui/car_detail.html:2077
+#: ui/templates/ui/car_detail.html:2197
 msgid "Route plan saved!"
 msgstr "Leiðaráætlun vistuð!"
 
-#: ui/templates/ui/car_detail.html:2113
+#: ui/templates/ui/car_detail.html:2233
 msgid "Cannot add new route plan"
 msgstr "Ekki hægt að bæta við nýrri leiðaráætlun"
 
-#: ui/templates/ui/car_detail.html:2113
+#: ui/templates/ui/car_detail.html:2233
 msgid "You have too many route plans, please delete one and try again."
 msgstr "Þú ert með of margar leiðaráætlanir. Eyddu einni og reyndu aftur."
 
-#: ui/templates/ui/car_detail.html:2183
+#: ui/templates/ui/car_detail.html:2303
 msgid "Are you sure you want to delete this route plan?"
 msgstr "Ertu viss um að þú viljir eyða þessari leiðaráætlun?"
 
-#: ui/templates/ui/car_detail.html:2196 ui/templates/ui/car_detail.html:2203
-#: ui/templates/ui/car_detail.html:2204
+#: ui/templates/ui/car_detail.html:2316 ui/templates/ui/car_detail.html:2323
+#: ui/templates/ui/car_detail.html:2324
 msgid "Error deleting the route plan"
 msgstr "Villa við að eyða leiðaráætluninni"
 
-#: ui/templates/ui/car_detail.html:2198
+#: ui/templates/ui/car_detail.html:2318
 msgid "Route plan removed!"
 msgstr "Leiðaráætlun fjarlægð!"
 
-#: ui/templates/ui/car_detail.html:2358 ui/templates/ui/car_detail.html:2366
-#: ui/templates/ui/car_detail.html:2367
+#: ui/templates/ui/car_detail.html:2482 ui/templates/ui/car_detail.html:2490
+#: ui/templates/ui/car_detail.html:2491
 msgid "Error saving CARWINGS settings"
 msgstr "Villa við að vista CARWINGS-stillingar"
 
-#: ui/templates/ui/car_detail.html:2360
+#: ui/templates/ui/car_detail.html:2484
 msgid "CARWINGS settings saved!"
 msgstr "CARWINGS-stillingar vistaðar!"
 
-#: ui/templates/ui/car_detail.html:2373
+#: ui/templates/ui/car_detail.html:2497
 msgid "Add timer"
 msgstr "Bæta við tímastilli"
 
-#: ui/templates/ui/car_detail.html:2524 ui/templates/ui/car_detail.html:2527
+#: ui/templates/ui/car_detail.html:2647 ui/templates/ui/car_detail.html:2650
 msgid "Missing field"
 msgstr "Reit vantar"
 
-#: ui/templates/ui/car_detail.html:2524
+#: ui/templates/ui/car_detail.html:2647
 msgid "Please enter valid date for the timer"
 msgstr "Sláðu inn gilda dagsetningu fyrir tímastillinn"
 
-#: ui/templates/ui/car_detail.html:2527
+#: ui/templates/ui/car_detail.html:2650
 msgid "Please select at least one weekday"
 msgstr "Veldu minnst einn vikudag"
 
-#: ui/templates/ui/car_detail.html:2548 ui/templates/ui/car_detail.html:2556
-#: ui/templates/ui/car_detail.html:2557 ui/templates/ui/car_detail.html:2579
-#: ui/templates/ui/car_detail.html:2588 ui/templates/ui/car_detail.html:2589
+#: ui/templates/ui/car_detail.html:2671 ui/templates/ui/car_detail.html:2679
+#: ui/templates/ui/car_detail.html:2680 ui/templates/ui/car_detail.html:2702
+#: ui/templates/ui/car_detail.html:2711 ui/templates/ui/car_detail.html:2712
 msgid "Error saving the timer"
 msgstr "Villa við að vista tímastillinn"
 
-#: ui/templates/ui/car_detail.html:2550 ui/templates/ui/car_detail.html:2581
+#: ui/templates/ui/car_detail.html:2673 ui/templates/ui/car_detail.html:2704
 msgid "Timer saved!"
 msgstr "Tímastillir vistaður!"
 
-#: ui/templates/ui/car_detail.html:2596
+#: ui/templates/ui/car_detail.html:2719
 msgid "Are you sure you want to delete this timer?"
 msgstr "Ertu viss um að þú viljir eyða þessum tímastilli?"
 
-#: ui/templates/ui/car_detail.html:2605
+#: ui/templates/ui/car_detail.html:2728
 msgid "Timer removed!"
 msgstr "Tímastillir fjarlægður!"
 
-#: ui/templates/ui/car_detail.html:2608 ui/templates/ui/car_detail.html:2610
-#: ui/templates/ui/car_detail.html:2614 ui/templates/ui/car_detail.html:2615
+#: ui/templates/ui/car_detail.html:2731 ui/templates/ui/car_detail.html:2733
+#: ui/templates/ui/car_detail.html:2738 ui/templates/ui/car_detail.html:2739
 msgid "Error deleting the timer"
 msgstr "Villa við að eyða tímastillinum"
 
@@ -2481,25 +2899,109 @@ msgstr "Villa við að eyða tímastillinum"
 msgid "My cars"
 msgstr "Bílarnir mínir"
 
-#: ui/templates/ui/car_list.html:70
+#: ui/templates/ui/car_list.html:71
 msgid "No cars added."
 msgstr "Engum bílum bætt við."
 
 #: ui/templates/ui/car_transfer.html:4 ui/templates/ui/car_transfer.html:8
+#: ui/templates/ui/car_transfer_create.html:5
+#: ui/templates/ui/car_transfer_create.html:9
 msgid "Transfer Ownership"
 msgstr "Flytja eignarhald"
 
 #: ui/templates/ui/car_transfer.html:31
+#, python-format
 msgid ""
-"You've been shared with car transfer link. The car in question is shown "
-"below. By hitting 'Transfer', you will become its new owner."
+"<strong>%(from)s</strong> is transferring this car to you. Press Transfer to "
+"become its owner."
 msgstr ""
-"Þér hefur verið sendur tengill til að flytja bíl. Bíllinn sést hér fyrir "
-"neðan. Ef þú ýtir á 'Flytja' verður þú nýr eigandi hans."
 
-#: ui/templates/ui/car_transfer.html:46
+#: ui/templates/ui/car_transfer.html:40
+#: ui/templates/ui/car_transfer_create.html:38
+#: ui/templates/ui/shared_access_grant.html:40
+msgid "VIN"
+msgstr ""
+
+#: ui/templates/ui/car_transfer.html:45
+msgid ""
+"The previous owner's alerts, trips, charges, vehicle data, saved locations, "
+"routes and timers stay on the car."
+msgstr ""
+
+#: ui/templates/ui/car_transfer.html:47
+msgid ""
+"The previous owner's alerts, trips, charges, vehicle data, saved locations, "
+"routes and timers will be deleted."
+msgstr ""
+
+#: ui/templates/ui/car_transfer.html:49
+#: ui/templates/ui/car_transfer_create.html:56
+#, python-format
+msgid "This link expires on %(expires)s."
+msgstr ""
+
+#: ui/templates/ui/car_transfer.html:54
 msgid "Transfer"
 msgstr "Flytja"
+
+#: ui/templates/ui/car_transfer_create.html:44
+#, python-format
+msgid ""
+"This car has a transfer link for <strong>%(email)s</strong>. The car becomes "
+"theirs when they open the link and press Transfer."
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:45
+msgid "Copied"
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:48
+#: ui/templates/ui/shared_access_list.html:90
+msgid "Copy"
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:52
+msgid ""
+"Your alerts, trips, charges, vehicle data, saved locations, routes and "
+"timers stay on the car."
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:54
+msgid ""
+"Your alerts, trips, charges, vehicle data, saved locations, routes and "
+"timers will be deleted when the car is transferred."
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:60
+#, fuzzy
+#| msgid "Cancel update"
+msgid "Cancel transfer"
+msgstr "Hætta við uppfærslu"
+
+#: ui/templates/ui/car_transfer_create.html:63
+msgid "Send a new link"
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:64
+msgid "A new link replaces the one above."
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:66
+msgid ""
+"Enter the new owner's email address. They get a link, and the car moves to "
+"their account when they open it and press Transfer. Until then, the car "
+"stays yours."
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:72
+msgid "Create transfer link"
+msgstr ""
+
+#: ui/templates/ui/car_transfer_create.html:73
+#, fuzzy
+#| msgid "Back to cars"
+msgid "Back to car"
+msgstr "Aftur í bíla"
 
 #: ui/templates/ui/change_carwings_password.html:5
 #: ui/templates/ui/change_carwings_password.html:9
@@ -2605,10 +3107,11 @@ msgstr ""
 "auðkenningarappinu er þetta eina leiðin til að komast aftur inn á aðganginn. "
 "Hann verður ekki sýndur aftur."
 
-#: ui/templates/ui/enroll_2fa_re.html:23 ui/templates/ui/setup/step0.html:71
-#: ui/templates/ui/snippets/security.html:59
-msgid "Continue"
-msgstr "Áfram"
+#: ui/templates/ui/enroll_2fa_re.html:21
+#, fuzzy
+#| msgid "Enter recovery code"
+msgid "I have saved my recovery code"
+msgstr "Sláðu inn endurheimtarkóða"
 
 #: ui/templates/ui/ficosa/configuration.html:11
 msgid "Select a menu to get started"
@@ -2727,10 +3230,12 @@ msgid "Read at"
 msgstr "Lesið"
 
 #: ui/templates/ui/ficosa/veh_health.html:80
+#: ui/templates/ui/probeviewer/main.html:944
 msgid "ECU"
 msgstr "ECU"
 
 #: ui/templates/ui/ficosa/veh_health.html:81
+#: ui/templates/ui/probeviewer/main.html:945
 msgid "Code"
 msgstr "Kóði"
 
@@ -2739,6 +3244,7 @@ msgid "Warning Light"
 msgstr "Viðvörunarljós"
 
 #: ui/templates/ui/ficosa/veh_health.html:96
+#: ui/templates/ui/probeviewer/main.html:955
 msgid "No long trouble codes reported"
 msgstr "Engir langir bilanakóðar skráðir"
 
@@ -2791,97 +3297,91 @@ msgid "Get Started"
 msgstr "Hefjast handa"
 
 #: ui/templates/ui/probeviewer/main.html:10
-#: ui/templates/ui/probeviewer/main.html:63
+#: ui/templates/ui/probeviewer/main.html:65
 #: ui/templates/ui/probeviewer/trip.html:10
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Vehicle data viewer"
 msgstr "Gagnaskoðari bíls"
 
-#: ui/templates/ui/probeviewer/main.html:57
-#: ui/templates/ui/probeviewer/trip.html:16
-#: ui/templates/ui/signin_otp_re.html:18
-msgid "Back"
-msgstr "Til baka"
-
-#: ui/templates/ui/probeviewer/main.html:102
+#: ui/templates/ui/probeviewer/main.html:104
 msgid "Latest"
 msgstr "Nýjast"
 
-#: ui/templates/ui/probeviewer/main.html:103
+#: ui/templates/ui/probeviewer/main.html:105
 msgid "Lifetime statistics"
 msgstr "Heildartölfræði"
 
-#: ui/templates/ui/probeviewer/main.html:104
+#: ui/templates/ui/probeviewer/main.html:106
 msgid "DOT-files"
 msgstr "DOT-skrár"
 
-#: ui/templates/ui/probeviewer/main.html:105
-#: ui/templates/ui/probeviewer/main.html:367
+#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:369
 msgid "Trips"
 msgstr "Ferðir"
 
-#: ui/templates/ui/probeviewer/main.html:106
+#: ui/templates/ui/probeviewer/main.html:108
 msgid "Monthly statistics"
 msgstr "Mánaðartölfræði"
 
-#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:109
 msgid "Location history"
 msgstr "Staðsetningarsaga"
 
-#: ui/templates/ui/probeviewer/main.html:108
+#: ui/templates/ui/probeviewer/main.html:110
 msgid "Charging history"
 msgstr "Hleðslusaga"
 
-#: ui/templates/ui/probeviewer/main.html:109
+#: ui/templates/ui/probeviewer/main.html:111
 msgid "Charges"
 msgstr "Hleðslur"
 
-#: ui/templates/ui/probeviewer/main.html:110
+#: ui/templates/ui/probeviewer/main.html:112
 msgid "Excessive idling history"
 msgstr "Saga um óhóflegan lausagang"
 
-#: ui/templates/ui/probeviewer/main.html:111
+#: ui/templates/ui/probeviewer/main.html:113
 msgid "Excessive A/C history"
 msgstr "Saga um óhóflega miðstöðvarnotkun"
 
-#: ui/templates/ui/probeviewer/main.html:112
+#: ui/templates/ui/probeviewer/main.html:114
 msgid "ABS history"
 msgstr "ABS-saga"
 
-#: ui/templates/ui/probeviewer/main.html:113
+#: ui/templates/ui/probeviewer/main.html:115
 msgid "DTC history"
 msgstr "DTC-saga"
 
-#: ui/templates/ui/probeviewer/main.html:114
+#: ui/templates/ui/probeviewer/main.html:116
 msgid "MSN history"
 msgstr "MSN-saga"
 
-#: ui/templates/ui/probeviewer/main.html:130
+#: ui/templates/ui/probeviewer/main.html:132
 msgid "Phone contacts in memory"
 msgstr "Símatengiliðir í minni"
 
-#: ui/templates/ui/probeviewer/main.html:131
+#: ui/templates/ui/probeviewer/main.html:133
 msgid "Locations saved in address book"
 msgstr "Staðir vistaðir í heimilisfangabók"
 
-#: ui/templates/ui/probeviewer/main.html:135
-#: ui/templates/ui/probeviewer/main.html:169
+#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:171
 msgid "Telemetry configuration"
 msgstr "Gagnasöfnunarstillingar"
 
-#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:139
 msgid "Telemetry Configuration ID"
 msgstr "Auðkenni gagnasöfnunarstillinga"
 
-#: ui/templates/ui/probeviewer/main.html:139
+#: ui/templates/ui/probeviewer/main.html:141
 msgid "New Telemetry Configuration ID"
 msgstr "Nýtt auðkenni gagnasöfnunarstillinga"
 
-#: ui/templates/ui/probeviewer/main.html:142
+#: ui/templates/ui/probeviewer/main.html:144
 msgid "Configuration update status"
 msgstr "Staða uppfærslu stillinga"
 
-#: ui/templates/ui/probeviewer/main.html:145
+#: ui/templates/ui/probeviewer/main.html:147
 msgid ""
 "Please turn on the car for vehicle data auto-update or access a CARWINGS "
 "data channel to perform configuration update."
@@ -2889,132 +3389,132 @@ msgstr ""
 "Kveiktu á bílnum til að gögn uppfærist sjálfkrafa, eða opnaðu CARWINGS-"
 "gagnarás til að uppfæra stillingarnar."
 
-#: ui/templates/ui/probeviewer/main.html:149
+#: ui/templates/ui/probeviewer/main.html:151
 msgid "Cancel update"
 msgstr "Hætta við uppfærslu"
 
-#: ui/templates/ui/probeviewer/main.html:155
+#: ui/templates/ui/probeviewer/main.html:157
 msgid "New Telemetry Configuration"
 msgstr "Nýjar gagnasöfnunarstillingar"
 
-#: ui/templates/ui/probeviewer/main.html:163
+#: ui/templates/ui/probeviewer/main.html:165
 msgid "Update"
 msgstr "Uppfæra"
 
-#: ui/templates/ui/probeviewer/main.html:170
+#: ui/templates/ui/probeviewer/main.html:172
 msgid "Telemetry configuration has moved to 'TCU Configuration' tab!"
 msgstr "Gagnasöfnunarstillingar eru komnar í flipann 'TCU-stillingar'!"
 
-#: ui/templates/ui/probeviewer/main.html:177
-#: ui/templates/ui/probeviewer/main.html:205
+#: ui/templates/ui/probeviewer/main.html:179
+#: ui/templates/ui/probeviewer/main.html:207
 msgid "No vehicle data available"
 msgstr "Engin gögn um bílinn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:190
+#: ui/templates/ui/probeviewer/main.html:192
 #: ui/templates/ui/probeviewer/trip.html:147
 msgid "A/C usage"
 msgstr "Notkun miðstöðvar"
 
-#: ui/templates/ui/probeviewer/main.html:191
+#: ui/templates/ui/probeviewer/main.html:193
 msgid "Headlights usage"
 msgstr "Notkun aðalljósa"
 
-#: ui/templates/ui/probeviewer/main.html:192
-#: ui/templates/ui/probeviewer/main.html:366
+#: ui/templates/ui/probeviewer/main.html:194
+#: ui/templates/ui/probeviewer/main.html:368
 #: ui/templates/ui/probeviewer/trip.html:32
 msgid "Average speed"
 msgstr "Meðalhraði"
 
-#: ui/templates/ui/probeviewer/main.html:193
+#: ui/templates/ui/probeviewer/main.html:195
 msgid "Energy regeneration"
 msgstr "Endurheimt orka"
 
-#: ui/templates/ui/probeviewer/main.html:194
-#: ui/templates/ui/probeviewer/main.html:198
+#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:200
 msgid "Energy consumption"
 msgstr "Orkunotkun"
 
-#: ui/templates/ui/probeviewer/main.html:195
+#: ui/templates/ui/probeviewer/main.html:197
 msgid "Runtime"
 msgstr "Keyrslutími"
 
-#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:198
 msgid "Lifetime data mileage"
 msgstr "Heildarakstur í gögnum"
 
-#: ui/templates/ui/probeviewer/main.html:234
+#: ui/templates/ui/probeviewer/main.html:236
 msgid "Download CSV"
 msgstr "Sækja CSV"
 
-#: ui/templates/ui/probeviewer/main.html:279
+#: ui/templates/ui/probeviewer/main.html:281
 msgid "No DOT data available"
 msgstr "Engin DOT-gögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:280
+#: ui/templates/ui/probeviewer/main.html:282
 msgid "DOT data comes available on next startup after a trip."
 msgstr "DOT-gögn verða tiltæk við næstu ræsingu eftir ferð."
 
-#: ui/templates/ui/probeviewer/main.html:341
+#: ui/templates/ui/probeviewer/main.html:343
 msgid "No trip data available"
 msgstr "Engin ferðagögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:364
+#: ui/templates/ui/probeviewer/main.html:366
 msgid "Driving distance"
 msgstr "Akstursvegalengd"
 
-#: ui/templates/ui/probeviewer/main.html:365
+#: ui/templates/ui/probeviewer/main.html:367
 msgid "Driving time"
 msgstr "Aksturstími"
 
-#: ui/templates/ui/probeviewer/main.html:368
+#: ui/templates/ui/probeviewer/main.html:370
 #: ui/templates/ui/probeviewer/trip.html:195
 msgid "Regenerated energy"
 msgstr "Endurheimt orka"
 
-#: ui/templates/ui/probeviewer/main.html:369
+#: ui/templates/ui/probeviewer/main.html:371
 msgid "Consumed energy"
 msgstr "Notuð orka"
 
-#: ui/templates/ui/probeviewer/main.html:372
+#: ui/templates/ui/probeviewer/main.html:374
 #: ui/templates/ui/probeviewer/trip.html:83
 #: ui/templates/ui/probeviewer/trip.html:89
 msgid "Average consumption"
 msgstr "Meðalnotkun"
 
-#: ui/templates/ui/probeviewer/main.html:379
+#: ui/templates/ui/probeviewer/main.html:381
 #: ui/templates/ui/probeviewer/trip.html:153
 msgid "Average acceleration"
 msgstr "Meðalhröðun"
 
-#: ui/templates/ui/probeviewer/main.html:418
+#: ui/templates/ui/probeviewer/main.html:420
 msgid "No monthly analytics available"
 msgstr "Engin mánaðargreining tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:419
+#: ui/templates/ui/probeviewer/main.html:421
 msgid "Monthly analytics information comes available at the end of the month."
 msgstr "Mánaðargreining verður tiltæk í lok mánaðarins."
 
-#: ui/templates/ui/probeviewer/main.html:437
+#: ui/templates/ui/probeviewer/main.html:439
 msgid "Single Day"
 msgstr "Einn dagur"
 
-#: ui/templates/ui/probeviewer/main.html:441
+#: ui/templates/ui/probeviewer/main.html:443
 msgid "Single Week"
 msgstr "Ein vika"
 
-#: ui/templates/ui/probeviewer/main.html:445
+#: ui/templates/ui/probeviewer/main.html:447
 msgid "Single Month"
 msgstr "Einn mánuður"
 
-#: ui/templates/ui/probeviewer/main.html:473
+#: ui/templates/ui/probeviewer/main.html:475
 msgid "Export to GPX"
 msgstr "Flytja út sem GPX"
 
-#: ui/templates/ui/probeviewer/main.html:480
+#: ui/templates/ui/probeviewer/main.html:482
 msgid "No location available"
 msgstr "Engin staðsetning tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:481
+#: ui/templates/ui/probeviewer/main.html:483
 msgid ""
 "Location information comes available on next startup, if your current "
 "configuration allows it."
@@ -3022,116 +3522,116 @@ msgstr ""
 "Staðsetningarupplýsingar verða tiltækar við næstu ræsingu ef núverandi "
 "stillingar leyfa það."
 
-#: ui/templates/ui/probeviewer/main.html:507
+#: ui/templates/ui/probeviewer/main.html:509
 msgid "State at start"
 msgstr "Staða í upphafi"
 
-#: ui/templates/ui/probeviewer/main.html:508
+#: ui/templates/ui/probeviewer/main.html:510
 msgid "State at end"
 msgstr "Staða í lok"
 
-#: ui/templates/ui/probeviewer/main.html:509
-#: ui/templates/ui/probeviewer/main.html:582
+#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:584
 msgid "Charging type"
 msgstr "Tegund hleðslu"
 
-#: ui/templates/ui/probeviewer/main.html:510
+#: ui/templates/ui/probeviewer/main.html:512
 msgid "Charged energy"
 msgstr "Hlaðin orka"
 
-#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:513
 msgid "Cell temp. (start)"
 msgstr "Hiti sellu (upphaf)"
 
-#: ui/templates/ui/probeviewer/main.html:511
-#: ui/templates/ui/probeviewer/main.html:512
 #: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "avg/max/min"
 msgstr "meðal/hám/lágm"
 
-#: ui/templates/ui/probeviewer/main.html:512
+#: ui/templates/ui/probeviewer/main.html:514
 msgid "Cell temp. (end)"
 msgstr "Hiti sellu (lok)"
 
-#: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "Cell volt. (start)"
 msgstr "Spenna sellu (upphaf)"
 
-#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:516
 msgid "Charges while ign. off"
 msgstr "Hleðslur með slökkt á bílnum"
 
-#: ui/templates/ui/probeviewer/main.html:554
+#: ui/templates/ui/probeviewer/main.html:556
 msgid "No charging history available"
 msgstr "Engin hleðslusaga tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:555
+#: ui/templates/ui/probeviewer/main.html:557
 msgid ""
 "Charging history may become available on next startup after the charging."
 msgstr "Hleðslusaga gæti orðið tiltæk við næstu ræsingu eftir hleðslu."
 
-#: ui/templates/ui/probeviewer/main.html:581
+#: ui/templates/ui/probeviewer/main.html:583
 msgid "Charge count"
 msgstr "Fjöldi hleðslna"
 
-#: ui/templates/ui/probeviewer/main.html:622
+#: ui/templates/ui/probeviewer/main.html:624
 msgid "No charge data available"
 msgstr "Engin hleðslugögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:623
+#: ui/templates/ui/probeviewer/main.html:625
 msgid "Charging data may become available on next startup after the charging."
 msgstr "Hleðslugögn gætu orðið tiltæk við næstu ræsingu eftir hleðslu."
 
-#: ui/templates/ui/probeviewer/main.html:646
+#: ui/templates/ui/probeviewer/main.html:648
 msgid "Operation time"
 msgstr "Notkunartími"
 
-#: ui/templates/ui/probeviewer/main.html:647
+#: ui/templates/ui/probeviewer/main.html:649
 msgid "Vehicle speed at start"
 msgstr "Hraði bíls í upphafi"
 
-#: ui/templates/ui/probeviewer/main.html:648
+#: ui/templates/ui/probeviewer/main.html:650
 msgid "Vehicle speed at end"
 msgstr "Hraði bíls í lok"
 
-#: ui/templates/ui/probeviewer/main.html:649
+#: ui/templates/ui/probeviewer/main.html:651
 msgid "Road type"
 msgstr "Vegtegund"
 
-#: ui/templates/ui/probeviewer/main.html:689
+#: ui/templates/ui/probeviewer/main.html:691
 msgid "No ABS data available"
 msgstr "Engin ABS-gögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:690
+#: ui/templates/ui/probeviewer/main.html:692
 msgid ""
 "ABS data may become available on next startup if your vehicle configuration "
 "allows it."
 msgstr ""
 "ABS-gögn gætu orðið tiltæk við næstu ræsingu ef stillingar bílsins leyfa það."
 
-#: ui/templates/ui/probeviewer/main.html:707
-#: ui/templates/ui/probeviewer/main.html:779
-#: ui/templates/ui/probeviewer/main.html:851
-#: ui/templates/ui/probeviewer/main.html:923
-#: ui/templates/ui/probeviewer/main.html:995
+#: ui/templates/ui/probeviewer/main.html:709
+#: ui/templates/ui/probeviewer/main.html:781
+#: ui/templates/ui/probeviewer/main.html:853
+#: ui/templates/ui/probeviewer/main.html:925
+#: ui/templates/ui/probeviewer/main.html:1018
 msgid "Date and time"
 msgstr "Dagsetning og tími"
 
-#: ui/templates/ui/probeviewer/main.html:710
-#: ui/templates/ui/probeviewer/main.html:854
+#: ui/templates/ui/probeviewer/main.html:712
+#: ui/templates/ui/probeviewer/main.html:856
 #: ui/templates/ui/probeviewer/trip.html:45
 msgid "Duration"
 msgstr "Tímalengd"
 
-#: ui/templates/ui/probeviewer/main.html:762
-#: ui/templates/ui/probeviewer/main.html:834
-#: ui/templates/ui/probeviewer/main.html:906
+#: ui/templates/ui/probeviewer/main.html:764
+#: ui/templates/ui/probeviewer/main.html:836
+#: ui/templates/ui/probeviewer/main.html:908
 msgid "No idling data available"
 msgstr "Engin gögn um lausagang tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:763
-#: ui/templates/ui/probeviewer/main.html:835
-#: ui/templates/ui/probeviewer/main.html:907
+#: ui/templates/ui/probeviewer/main.html:765
+#: ui/templates/ui/probeviewer/main.html:837
+#: ui/templates/ui/probeviewer/main.html:909
 msgid ""
 "Idling data may become available on next startup if your vehicle "
 "configuration allows it."
@@ -3139,20 +3639,20 @@ msgstr ""
 "Gögn um lausagang gætu orðið tiltæk við næstu ræsingu ef stillingar bílsins "
 "leyfa það."
 
-#: ui/templates/ui/probeviewer/main.html:782
+#: ui/templates/ui/probeviewer/main.html:784
 msgid "Consumption"
 msgstr "Notkun"
 
-#: ui/templates/ui/probeviewer/main.html:926
-#: ui/templates/ui/probeviewer/main.html:998
+#: ui/templates/ui/probeviewer/main.html:928
+#: ui/templates/ui/probeviewer/main.html:1021
 msgid "Data"
 msgstr "Gögn"
 
-#: ui/templates/ui/probeviewer/main.html:978
+#: ui/templates/ui/probeviewer/main.html:1001
 msgid "No DTC data available"
 msgstr "Engin DTC-gögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:979
+#: ui/templates/ui/probeviewer/main.html:1002
 msgid ""
 "DTC data may become available on next startup if your vehicle has active DTC "
 "trouble code."
@@ -3160,27 +3660,27 @@ msgstr ""
 "DTC-gögn gætu orðið tiltæk við næstu ræsingu ef virkur bilanakóði (DTC) er í "
 "bílnum."
 
-#: ui/templates/ui/probeviewer/main.html:1050
+#: ui/templates/ui/probeviewer/main.html:1073
 msgid "No MSN data available"
 msgstr "Engin MSN-gögn tiltæk"
 
-#: ui/templates/ui/probeviewer/main.html:1051
+#: ui/templates/ui/probeviewer/main.html:1074
 msgid "MSN data may become available on next startup."
 msgstr "MSN-gögn gætu orðið tiltæk við næstu ræsingu."
 
-#: ui/templates/ui/probeviewer/main.html:1259
-#: ui/templates/ui/probeviewer/main.html:1260
-#: ui/templates/ui/probeviewer/main.html:1332
+#: ui/templates/ui/probeviewer/main.html:1282
+#: ui/templates/ui/probeviewer/main.html:1283
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "Error loading DOT file"
 msgstr "Villa við að hlaða DOT-skrá"
 
-#: ui/templates/ui/probeviewer/main.html:1332
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "No usable GPS points found in this file."
 msgstr "Engir nothæfir GPS-punktar fundust í þessari skrá."
 
-#: ui/templates/ui/probeviewer/main.html:1462
-#: ui/templates/ui/probeviewer/main.html:1466
-#: ui/templates/ui/probeviewer/main.html:1467
+#: ui/templates/ui/probeviewer/main.html:1485
+#: ui/templates/ui/probeviewer/main.html:1489
+#: ui/templates/ui/probeviewer/main.html:1490
 msgid "Error loading location history"
 msgstr "Villa við að hlaða staðsetningarsögu"
 
@@ -3505,13 +4005,18 @@ msgstr ""
 "Veldu gerðina sem passar við bílinn þinn. Hún ræður hvaða TCU-stillingar eru "
 "notaðar."
 
-#: ui/templates/ui/setup/step0.html:48
+#: ui/templates/ui/setup/step0.html:49
 msgid "TCU device"
 msgstr "TCU-tæki"
 
-#: ui/templates/ui/setup/step0.html:64
+#: ui/templates/ui/setup/step0.html:65
 msgid "No car models available."
 msgstr "Engar bílgerðir tiltækar."
+
+#: ui/templates/ui/setup/step0.html:72
+#: ui/templates/ui/snippets/security.html:59
+msgid "Continue"
+msgstr "Áfram"
 
 #: ui/templates/ui/setup/step1.html:4 ui/templates/ui/setup/step2.html:4
 #: ui/templates/ui/setup/step3.html:4 ui/templates/ui/setup/step4.html:4
@@ -3606,8 +4111,8 @@ msgid "We recommend using"
 msgstr "Við mælum með"
 
 #: ui/templates/ui/setup/step4.html:30
-msgid "Hologram IoT SIM Card"
-msgstr "Hologram IoT SIM-korti"
+msgid "viaaq mobile"
+msgstr ""
 
 #: ui/templates/ui/setup/step4.html:30
 msgid ""
@@ -3643,6 +4148,100 @@ msgstr ""
 #: ui/templates/ui/setup/step5.html:14
 msgid "Finish"
 msgstr "Ljúka"
+
+#: ui/templates/ui/shared_access_confirm_delete.html:3
+#: ui/templates/ui/shared_access_confirm_delete.html:7
+msgid "Delete shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:10
+#, python-format
+msgid "<strong>%(name)s</strong> will lose access to %(car)s."
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:12
+#, python-format
+msgid "This pending invitation for %(car)s will stop working."
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+msgid "Edit shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+#: ui/templates/ui/shared_access_list.html:22
+#, fuzzy
+#| msgid "Tow Notification"
+msgid "New invitation"
+msgstr "Tilkynning um drátt"
+
+#: ui/templates/ui/shared_access_form.html:30
+msgid "NOTE: basic read-only vehicle information is granted automatically"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:34
+#, fuzzy
+#| msgid "Charge finish notification"
+msgid "Create invitation"
+msgstr "Tilkynning: hleðslu lokið"
+
+#: ui/templates/ui/shared_access_grant.html:31
+#, python-format
+msgid ""
+"<strong>%(owner)s</strong> has invited you to share access to their car."
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:45
+msgid "You get access to:"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:49
+#, fuzzy
+#| msgid "Success"
+msgid "Full access"
+msgstr "Tókst"
+
+#: ui/templates/ui/shared_access_grant.html:51
+#: ui/templates/ui/shared_access_list.html:79
+msgid "Vehicle status and information"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:59
+#, python-format
+msgid "Shared access ends on %(expires)s."
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:64
+msgid "Accept"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:52
+msgid "Pending invitation"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:54
+msgid "Expired"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:56
+msgid "Scheduled"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:58
+#, fuzzy
+#| msgid "Activate"
+msgid "Active"
+msgstr "Virkja"
+
+#: ui/templates/ui/shared_access_list.html:77
+msgid "Full access (administrator)"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:96
+msgid "This car is not shared with anyone yet."
+msgstr ""
 
 #: ui/templates/ui/signin.html:10
 msgid "Enter username"
@@ -3761,27 +4360,27 @@ msgstr "Flytja út"
 msgid "Unknown"
 msgstr "Óþekkt"
 
-#: ui/views.py:54
+#: ui/views.py:62
 msgid "TCU setup"
 msgstr "Uppsetning TCU"
 
-#: ui/views.py:55
+#: ui/views.py:63
 msgid "TCU identifiers"
 msgstr "TCU-auðkenni"
 
-#: ui/views.py:56
+#: ui/views.py:64
 msgid "Basic information"
 msgstr "Grunnupplýsingar"
 
-#: ui/views.py:57
+#: ui/views.py:65
 msgid "SMS configuration"
 msgstr "SMS-stillingar"
 
-#: ui/views.py:58
+#: ui/views.py:66
 msgid "Car added"
 msgstr "Bíl bætt við"
 
-#: ui/views.py:113 ui/views.py:495
+#: ui/views.py:135 ui/views.py:262
 msgid ""
 "It is recommended to enable 2FA for enhanced security. Please do so by "
 "clicking your username, on top right corner."
@@ -3789,23 +4388,19 @@ msgstr ""
 "Mælt er með því að virkja 2FA til að auka öryggið. Smelltu á notandanafnið "
 "þitt efst í hægra horninu til að gera það."
 
-#: ui/views.py:129
+#: ui/views.py:151
 msgid "Account successfully updated!"
 msgstr "Aðgangur uppfærður!"
 
-#: ui/views.py:132 ui/views.py:1029
+#: ui/views.py:154 ui/views.py:893
 msgid "Please fill the form correctly and try again."
 msgstr "Fylltu út eyðublaðið rétt og reyndu aftur."
 
-#: ui/views.py:463
+#: ui/views.py:230
 msgid "Command Pin successfully changed"
 msgstr "Skipana PIN breytt"
 
-#: ui/views.py:516
-msgid "Transfer was successful!"
-msgstr "Flutningurinn tókst!"
-
-#: ui/views.py:523
+#: ui/views.py:288
 msgid ""
 "Transfer link not found! It may have expired, or the transfer is already "
 "completed."
@@ -3813,80 +4408,151 @@ msgstr ""
 "Flutningstengill fannst ekki! Hann gæti verið útrunninn eða flutningnum "
 "þegar lokið."
 
-#: ui/views.py:576
+#: ui/views.py:292
+msgid ""
+"This link was sent to a different email address. Sign in with the account "
+"that uses that address."
+msgstr ""
+
+#: ui/views.py:299
+#, python-format
+msgid ""
+"You now own %(car)s. To let the car connect, sign in on its navigation unit "
+"with your CARWINGS username and password."
+msgstr ""
+
+#: ui/views.py:301
+#, python-format
+msgid "You now own %(car)s."
+msgstr ""
+
+#: ui/views.py:320
+#, python-format
+msgid "You now have access to %(car)s."
+msgstr ""
+
+#: ui/views.py:322
+msgid "Access cannot be granted."
+msgstr ""
+
+#: ui/views.py:351
+#, fuzzy
+#| msgid "Transfer was successful!"
+msgid "The transfer link was cancelled."
+msgstr "Flutningurinn tókst!"
+
+#: ui/views.py:357
+msgid "This is your own email address. Enter the new owner's address."
+msgstr ""
+
+#: ui/views.py:363
+#, python-format
+msgid "Transfer link created for %(email)s."
+msgstr ""
+
+#: ui/views.py:424
 msgid "Successfully saved settings."
 msgstr "Stillingar vistaðar."
 
-#: ui/views.py:578 ui/views.py:903 ui/views.py:923
+#: ui/views.py:426 ui/views.py:767 ui/views.py:787
 msgid "Please fill the form correctly"
 msgstr "Fylltu út eyðublaðið rétt"
 
-#: ui/views.py:581 ui/views.py:959
+#: ui/views.py:429 ui/views.py:823
 msgid "Please fill all necessary fields and try again."
 msgstr "Fylltu út alla nauðsynlega reiti og reyndu aftur."
 
-#: ui/views.py:585
+#: ui/views.py:432
+msgid "Insufficient permissions."
+msgstr ""
+
+#: ui/views.py:435
 msgid "Waiting for first connection.."
 msgstr "Bíður eftir fyrstu tengingu.."
 
-#: ui/views.py:634
+#: ui/views.py:493
 msgid "Sign-up is not enabled on this instance"
 msgstr "Nýskráning er ekki virk á þessum netþjóni"
 
-#: ui/views.py:654
+#: ui/views.py:513
 msgid ""
 "Your current timezone is UTC. Please set your local timezone in account "
 "settings."
 msgstr ""
 "Tímabeltið þitt er UTC. Stilltu þitt eigið tímabelti í aðgangsstillingum."
 
-#: ui/views.py:680
+#: ui/views.py:539
 msgid "Invalid username or password."
 msgstr "Rangt notandanafn eða lykilorð."
 
-#: ui/views.py:698 ui/views.py:724
+#: ui/views.py:557 ui/views.py:583
 msgid "2FA Authentication is not enabled!"
 msgstr "Tveggja þátta auðkenning er ekki virk!"
 
-#: ui/views.py:730
+#: ui/views.py:589
 msgid "2FA was reset, please setup again in account settings."
 msgstr "2FA var endurstillt. Settu það upp aftur í aðgangsstillingum."
 
-#: ui/views.py:741
+#: ui/views.py:600
 msgid "2FA is already enabled."
 msgstr "2FA er þegar virkt."
 
-#: ui/views.py:795
+#: ui/views.py:654
 msgid "2FA was disabled successfully!"
 msgstr "Slökkt á 2FA!"
 
-#: ui/views.py:803
+#: ui/views.py:662
 msgid "Command PIN is strictly enforced on this server, it cannot be disabled."
 msgstr "Skipana-PIN er skylda á þessum netþjóni og ekki hægt að slökkva á því."
 
-#: ui/views.py:807
+#: ui/views.py:666
 msgid "Command PIN was disabled successfully!"
 msgstr "Slökkt á skipana-PIN!"
 
-#: ui/views.py:890
+#: ui/views.py:754
 msgid "Car is already added. Please remove and try again."
 msgstr "Bílnum hefur þegar verið bætt við. Fjarlægðu hann og reyndu aftur."
 
-#: ui/views.py:940
+#: ui/views.py:804
 msgid "Please select a provider for SMS."
 msgstr "Veldu SMS-þjónustu."
 
-#: ui/views.py:1012
+#: ui/views.py:876
 msgid "This function is not available for TCU Model"
 msgstr "Þessi aðgerð er ekki í boði fyrir þessa TCU-gerð"
 
-#: ui/views.py:1021
+#: ui/views.py:885
 msgid "Update requested! Update will occur on next boot."
 msgstr "Beðið um uppfærslu! Hún fer fram við næstu ræsingu."
 
-#: ui/views.py:1027
+#: ui/views.py:891
 msgid "Update request cancelled!"
 msgstr "Hætt við uppfærslu!"
+
+#: ui/views.py:1065
+msgid "Invitation created. Copy the link and send it to the user."
+msgstr ""
+
+#: ui/views.py:1078
+msgid "Shared access removed."
+msgstr ""
+
+#: ui/views.py:1096
+msgid "Shared access updated."
+msgstr ""
+
+msgid "Tools"
+msgstr "Verkfæri"
+
+msgid ""
+"You've been shared with car transfer link. The car in question is shown "
+"below. By hitting 'Transfer', you will become its new owner."
+msgstr ""
+"Þér hefur verið sendur tengill til að flytja bíl. Bíllinn sést hér fyrir "
+"neðan. Ef þú ýtir á 'Flytja' verður þú nýr eigandi hans."
+
+msgid "Hologram IoT SIM Card"
+msgstr "Hologram IoT SIM-korti"
 
 msgid ""
 "In order to receive vehicle data, CARWINGS navigation unit must have "
@@ -3916,9 +4582,9 @@ msgid ""
 "manufacturer's support fading, the community steps up. Sign up now to "
 "bring your LEAF back to life!"
 msgstr ""
-"Nissan LEAF á betra skilið en að vera yfirgefinn. Framleiðandinn er að hætta "
-"stuðningi og samfélagið tekur við. Skráðu þig núna og vektu LEAF-bílinn þinn "
-"aftur til lífsins!"
+"Nissan LEAF á betra skilið en að vera yfirgefinn. Framleiðandinn er að "
+"hætta stuðningi og samfélagið tekur við. Skráðu þig núna og vektu LEAF-"
+"bílinn þinn aftur til lífsins!"
 
 msgid "Charge position"
 msgstr "Hleðslustaður"
@@ -3928,9 +4594,6 @@ msgstr "Stefna"
 
 msgid "Result"
 msgstr "Niðurstaða"
-
-msgid "Version"
-msgstr "Útgáfa"
 
 msgid "OpenCARWINGS"
 msgstr "OpenCARWINGS"
@@ -3961,9 +4624,6 @@ msgstr "Veðurspá"
 
 msgid "Download Weather Forecast for your area"
 msgstr "Sækja veðurspá fyrir þitt svæði"
-
-msgid "clear"
-msgstr "heiðskíru"
 
 msgid "mainly clear"
 msgstr "að mestu heiðskíru"

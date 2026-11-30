@@ -1,19 +1,20 @@
 from random import randint
 
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from frozenlist import FrozenList
 from rest_framework.exceptions import ValidationError
 
-from db.models import Car, COMMAND_TYPES
-from tculink.coordinators import InvalidCommandError, SMSError, CommandArgumentError
-from tculink.coordinators.stub import TCULink
+from db.models import Car
+from tculink.coordinators import InvalidCommandError, SMSError, CommandArgumentError, Command, CommonPermissions
+from tculink.coordinators.stub import TCULink, TCUPermission
 from tculink.gdc_proto.acp245 import composer
 from tculink.gdc_proto.ficosa import smshmac
 from tculink.gdc_proto.ficosa.utils import command_to_destination_id, get_config_map_translated
 from tculink.sms import send_using_provider, SMSType
-from django.utils.translation import gettext_lazy as _
-
 from ui.serializers import FicosaConfigSerializer
 from ui.utils import convert_tpms_pressure_kpa
+
 
 def convert_abrp(car: Car):
     power = 0
@@ -118,11 +119,29 @@ def validate_config_cmd(payload):
 
 class Ficosa2016(TCULink):
     CODE = 'ficosa2016'
-    SUPPORTED_COMMANDS = [1,2,3,4,7,8,9,10,11,12,13,14,15,16] # 80% removed, not working
-    REQUIRED_SMS_TYPES = [SMSType.BINARY]
+    SUPPORTED_COMMANDS = FrozenList([
+        Command.REFRESH_DATA,Command.CHARGE_START,Command.AC_ON,Command.AC_OFF,Command.DOOR_UNLOCK,
+        Command.DOOR_LOCK,Command.HORN,Command.LIGHTS,Command.HORN_AND_LIGHTS,Command.STOP_HORN_LIGHTS,
+        Command.REMOTE_START,Command.REMOTE_STOP,Command.CONFIGURATION_REQUEST,Command.END_BATTERY_LEASE
+    ]) # 80% removed, not working
+    REQUIRED_SMS_TYPES = FrozenList([SMSType.BINARY])
+    PERMISSIONS = FrozenList([
+        TCUPermission(code = CommonPermissions.BASIC_COMMANDS, name=CommonPermissions.NAMES[CommonPermissions.BASIC_COMMANDS], commands=FrozenList([Command.REFRESH_DATA, Command.CHARGE_START, Command.AC_ON, Command.AC_OFF])),
+        TCUPermission(code = CommonPermissions.READ_PROBE, name=CommonPermissions.NAMES[CommonPermissions.READ_PROBE]),
+        TCUPermission(code = CommonPermissions.SENSITIVE_COMMANDS, name=CommonPermissions.NAMES[CommonPermissions.SENSITIVE_COMMANDS], commands=FrozenList([
+            Command.DOOR_UNLOCK,
+            Command.DOOR_LOCK,
+            Command.HORN,
+            Command.LIGHTS, Command.HORN_AND_LIGHTS,
+            Command.STOP_HORN_LIGHTS,
+            Command.REMOTE_START,
+            Command.REMOTE_STOP,
+            Command.END_BATTERY_LEASE
+        ]))
+    ])
 
     def send_command(self, command: int, payload, car: Car):
-        if command in dict(COMMAND_TYPES) and command in self.SUPPORTED_COMMANDS:
+        if command in Command and command in self.SUPPORTED_COMMANDS:
             # check if this is timer command
             timer_id = -1
             if payload is not None and set(payload) == {"timer"}:
@@ -130,9 +149,9 @@ class Ficosa2016(TCULink):
                 payload = None
 
             # check if command needs payload
-            if payload is not None and command not in [3,15]:
+            if payload is not None and command not in [Command.AC_ON, Command.CONFIGURATION_REQUEST]:
                 raise CommandArgumentError("Command does not support payload field")
-            if command == 15:
+            if command == Command.CONFIGURATION_REQUEST:
                 try:
                     payload, destination_id = validate_config_cmd(payload)
                 except ValidationError as e:

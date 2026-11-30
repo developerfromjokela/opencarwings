@@ -1,17 +1,22 @@
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 
 import pytz
 from django.conf import settings
+from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 from drf_yasg.utils import swagger_serializer_method
 from rest_framework import serializers
+from rest_framework.exceptions import APIException
 
 from db.models import Car, TCUConfiguration, LocationInfo, EVInfo, AlertHistory, SendToCarLocation, RoutePlan, \
-    CRMDistanceRecord, CommandTimerSetting, VehicleHealthInfo, SENSITIVE_COMMANDS
+    CRMDistanceRecord, CommandTimerSetting, VehicleHealthInfo, SENSITIVE_COMMANDS, SharedAccess, User
 from tculink.carwings_proto.autodj import ICONS
 from tculink.carwings_proto.autodj.channels import get_info_channel_data
-from tculink.coordinators import get_supported_commands
+from tculink.coordinators import get_supported_commands, CommonPermissions, get_permissions
 from ui.utils import convert_tpms_pressure_kpa
-
+from tculink.utils import permissions
+from django.utils import timezone as dj_timezone
 
 class TCUConfigurationSerializer(serializers.ModelSerializer):
     last_updated = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
@@ -131,6 +136,10 @@ class CommandTimerSettingSerializer(serializers.ModelSerializer):
         timer_type = attrs.get('timer_type', getattr(self.instance, 'timer_type', None))
         date_val = attrs.get('date', getattr(self.instance, 'date', None))
         time_val = attrs.get('time', getattr(self.instance, 'time', None))
+        command_type = attrs.get('command_type', getattr(self.instance, 'command_type', None))
+
+        if command_type in SENSITIVE_COMMANDS:
+            raise serializers.ValidationError({'error': 'Sensitive commands cannot be used with timers'})
 
         if enabled and timer_type == 0:
             if not date_val or not time_val:
@@ -148,6 +157,89 @@ class CommandTimerSettingSerializer(serializers.ModelSerializer):
 
         return attrs
 
+class SharedAccessSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SharedAccess
+        fields = ('access_start', 'access_end', 'admin_access', 'permissions')
+
+    def validate(self, attrs):
+        raise Exception('Serializer does not support validation!')
+
+class SimpleUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('id', 'username', 'email')
+
+class SharedAccessOwnerSerializer(serializers.ModelSerializer):
+    user = SimpleUserSerializer(read_only=True, required=False)
+    transfer_url = serializers.SerializerMethodField()
+    permissions = serializers.ListField(child=serializers.CharField(max_length=50), required=False, max_length=50)
+
+    class Meta:
+        model = SharedAccess
+        fields = ('id', 'access_start', 'access_end', 'admin_access', 'permissions', 'transfer_code', 'user', 'transfer_url')
+        read_only_fields = ('id', 'transfer_code', 'user', 'transfer_url')
+
+    def transfer_absolute_url(self, obj):
+        return reverse('shared_access_claim', args=[obj.transfer_code])
+
+    def get_transfer_url(self, obj):
+        if obj.user is not None:
+            return None
+        return urljoin(settings.SITE_URL, self.transfer_absolute_url(obj))
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        request = self.context['request']
+        car_vin = request.parser_context['kwargs']['vin']
+        try:
+            car = Car.objects.get(vin=car_vin, owner=request.user)
+            attrs['car_id'] = car.pk
+        except Car.DoesNotExist:
+            raise APIException(_("Vehicle not found or insufficient permissions"), 404)
+
+        permissions = attrs.get("permissions", getattr(self.instance, "permissions", []))
+        start = attrs.get("access_start", getattr(self.instance, "access_start", None))
+        end = attrs.get("access_end", getattr(self.instance, "access_end", None))
+        admin = attrs.get("admin_access", getattr(self.instance, "admin_access", False))
+
+        if start is None:
+            start = dj_timezone.now()
+
+        if admin:
+            permissions = []
+            attrs['permissions'] = []
+        supported = {p.code for p in get_permissions(car.tcu_type)}
+        invalid = set(permissions) - supported
+        if invalid:
+            raise serializers.ValidationError(
+                {"error": f"Unsupported permission(s): {sorted(invalid)}"}
+            )
+
+        if end and end <= start:
+            raise serializers.ValidationError(
+                {"error": "access_end must be after access_start."}
+            )
+
+        return attrs
+
+class SharedAccessModifySerializer(SharedAccessOwnerSerializer):
+    otp_code = serializers.RegexField(
+        required=False, allow_blank=True, max_length=6, regex=r'^[0-9]{6}$', write_only=True,
+    )
+
+    def validate(self, attrs):
+        otp_code = attrs.pop('otp_code', None)
+        attrs = super().validate(attrs)
+        user = self.context['request'].user
+        if user.is_2fa_enabled() and not user.verify_otp(otp_code):
+            raise serializers.ValidationError({'error': _("Invalid OTP, please try again")})
+        return attrs
+
+    class Meta(SharedAccessOwnerSerializer.Meta):
+        fields = SharedAccessOwnerSerializer.Meta.fields + ('otp_code',)
+
+
 class CarSerializer(serializers.ModelSerializer):
     tcu_configuration = TCUConfigurationSerializer()
     location = LocationInfoSerializer()
@@ -164,10 +256,27 @@ class CarSerializer(serializers.ModelSerializer):
     supported_commands = serializers.ListField(child=serializers.IntegerField(), required=False, read_only=True)
     sensitive_commands = serializers.ListField(child=serializers.IntegerField(), required=False, read_only=True)
     command_pin_enforced = serializers.BooleanField(required=False, read_only=True)
+    shared_access = SharedAccessSerializer(read_only=True, required=False)
+    abrp_token = serializers.CharField(read_only=True, required=False)
+    hmac_key = serializers.CharField(read_only=True, required=False)
+    owner_username = serializers.CharField(read_only=True, required=False)
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['supported_commands'] = get_supported_commands(instance.tcu_type)
+        if hasattr(instance, 'shared_access'):
+            data['owner_username'] = instance.owner.username
+            if not instance.shared_access.admin_access:
+                for admin_field in ["abrp_token", "hmac_key"]:
+                    del data[admin_field]
+            if not instance.shared_access.admin_access and CommonPermissions.BASIC_COMMANDS not in instance.shared_access.permissions:
+                del data["favorite_channels"]
+                del data["custom_channels"]
+            data['supported_commands'] = permissions.allowed_commands_shared_access(instance.shared_access)
+            if len(data['supported_commands']) == 0: # if no commands allowed, hide command related fields
+                data["sms_config"] = {}
+                data["timer_commands"] = []
+        else:
+            data['supported_commands'] = get_supported_commands(instance.tcu_type)
         data['sensitive_commands'] = SENSITIVE_COMMANDS
         data['command_pin_enforced'] = hasattr(settings, 'PIN_ENFORCE') and settings.PIN_ENFORCE
         return data
@@ -272,9 +381,10 @@ class CarSerializerList(serializers.ModelSerializer):
     ev_info = EVInfoSerializer()
     location = LocationInfoSerializer()
     last_connection = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
+    shared_access = SharedAccessSerializer(read_only=True, required=False)
     class Meta:
         model = Car
-        fields = ('vin', 'last_connection', 'nickname', 'ev_info', 'location', 'carrier', 'signal_level', 'tcu_type')
+        fields = ('vin', 'last_connection', 'nickname', 'ev_info', 'location', 'carrier', 'signal_level', 'tcu_type', 'shared_access')
 
 class CommandResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
@@ -289,7 +399,7 @@ class StatusSerializer(serializers.Serializer):
 
 class AlertHistoryFullSerializer(serializers.ModelSerializer):
     type_display = serializers.CharField(source='get_type_display')
-    car = CarSerializer(required=False)
+    car = CarSerializerList(required=False)
     timestamp = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
 
     class Meta:
@@ -324,3 +434,8 @@ class FicosaConfigSerializer(serializers.Serializer):
     type = serializers.CharField(max_length=8, required=True)
     config_type = serializers.CharField(max_length=16, required=True)
     data = serializers.JSONField(required=False, default={})
+
+class TCUPermissionSerializer(serializers.Serializer):
+    code = serializers.CharField(read_only=True)
+    name = serializers.CharField(read_only=True)
+    commands = serializers.ListSerializer(child=serializers.IntegerField(), default=list)

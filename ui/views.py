@@ -4,7 +4,7 @@ import json
 import os
 import re
 import time
-
+from urllib.parse import urljoin
 import django.conf
 import pyotp
 import qrcode
@@ -12,26 +12,30 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import PasswordChangeView, redirect_to_login
 from django.contrib.auth.views import PasswordResetView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import SuspiciousFileOperation
 from django.core.paginator import Paginator
-from django.http import Http404, FileResponse
+from django.db.models import OuterRef, Q, Exists
+from django.http import Http404, FileResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.shortcuts import render, redirect
 from django.templatetags.static import static
-from django.urls import NoReverseMatch
+from django.urls import NoReverseMatch, reverse
+from django.utils import timezone
 from django.utils._os import safe_join
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
+from django.views.generic import ListView, CreateView, DeleteView, UpdateView
 from django.views.static import serve
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-
+from tculink.utils import permissions
 import db.models
 from api.maplink import parse_map_link
 from api.utils import sanitize_external_url
@@ -39,20 +43,20 @@ from carwings.settings import STATIC_ROOT, BASE_DIR
 from db.models import Car, COMMAND_TYPES, AlertHistory, EVInfo, LocationInfo, TCUConfiguration, PERIODIC_REFRESH, \
     PERIODIC_REFRESH_ACTIVE, CAR_COLOR, CRMLatest, CRMLifetime, CRMTripRecord, CRMMonthlyRecord, CRMChargeHistoryRecord, \
     CRMChargeRecord, CRMABSHistoryRecord, CRMExcessiveIdlingRecord, CRMExcessiveAirconRecord, CRMTroubleRecord, \
-    CRMMSNRecord, DOTFile, ProbeConfig, CRMDistanceRecord, CarTransferRequest, User
+    CRMMSNRecord, DOTFile, ProbeConfig, CRMDistanceRecord, CarTransferRequest, User, SharedAccess
 from tculink.carwings_proto.autodj import ICONS, CUSTOM_ICONS
 from tculink.carwings_proto.autodj.channels import get_info_channel_data
 from tculink.carwings_proto.ext_favicon import get_user_icon
 from tculink.carwings_proto.probe_config import PROBE_CONFIGS, PROBE_CONFIG_INFO
-from tculink.coordinators import get_required_sms_types, get_supported_commands
+from tculink.coordinators import get_required_sms_types, get_supported_commands, CommonPermissions, get_permissions
 from tculink.coordinators.ficosa2016 import Ficosa2016
 from tculink.gdc_proto.ficosa.utils import get_config_map_translated
 from tculink.utils.password_hash import check_password_validity, password_hash
 from .decorators import require_recent_2fa, block_apikey, block_apikey_api
 from .forms import Step2Form, Step3Form, SettingsForm, ChangeCarwingsPasswordForm, AccountForm, SignUpForm, \
-    ProbeConfigForm, Step0Form, ChangeCommandPinForm, CarTransferForm
+    ProbeConfigForm, Step0Form, ChangeCommandPinForm, CarTransferForm, SharedAccessForm
 from .serializers import MapLinkResolverResponseSerializer, MapLinkResolverInputSerializer
-from .utils import order_ts_future_last
+from .utils import order_ts_future_last, get_permissible_car_or_404, get_permission_car_or_404
 
 SETUP_STEPS = [
     {"index": 1, "name": _("TCU setup")},
@@ -257,7 +261,20 @@ def car_list(request):
     if not request.user.is_2fa_enabled() and not (hasattr(django.conf.settings, 'HIDE_2FA_NOTICE') and django.conf.settings.HIDE_2FA_NOTICE):
         messages.warning(request, _("It is recommended to enable 2FA for enhanced security. Please do so by clicking your username, on top right corner."))
 
-    cars = Car.objects.filter(owner=request.user)
+    now = timezone.now()
+    active_shares = db.models.SharedAccess.objects.filter(
+        car=OuterRef("pk"),
+        user=request.user,
+        access_start__lte=now,
+    ).filter(
+        Q(access_end__isnull=True) | Q(access_end__gt=now)
+    )
+
+    cars = (
+        Car.objects
+        .annotate(shared=Exists(active_shares))
+        .filter(Q(owner=request.user) | Q(shared=True))
+    )
     return render(request, 'ui/car_list.html', {'cars': cars})
 
 def vflash_editor(request):
@@ -290,6 +307,35 @@ def car_transfer(request, code):
     }
 
     return render(request, 'ui/car_transfer.html', context)
+
+@login_required(login_url='signin')
+def shared_access_claim(request, code):
+    shared_access = get_object_or_404(db.models.SharedAccess, transfer_code=code, user=None)
+
+    if request.method == 'POST':
+        car = shared_access.car
+        if car.owner != request.user:
+            shared_access.user = request.user
+            shared_access.save(update_fields=['user'])
+            messages.success(request, _("You now have access to %(car)s.") % {'car': car.nickname})
+            return redirect('car_detail', vin=car.vin)
+        messages.error(request, _("Access cannot be granted."))
+    context = {
+        'car': shared_access.car,
+        'transfer': shared_access,
+    }
+
+    permission_names = []
+    if not shared_access.admin_access:
+        by_code = {p.code: p for p in get_permissions(shared_access.car.tcu_type)}
+        permission_names = [
+            getattr(by_code.get(code), "name", code)
+            for code in shared_access.permissions
+        ]
+
+    context["permission_names"] = permission_names
+
+    return render(request, 'ui/shared_access_grant.html', context)
 
 @login_required(login_url='signin')
 @require_recent_2fa
@@ -326,59 +372,64 @@ def car_transfer_create(request, vin):
 
 @login_required(login_url='signin')
 def car_detail(request, vin):
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
-    supported_commands = get_supported_commands(car.tcu_type)
-    FILTERED_COMMANDTYPES = [x for x in COMMAND_TYPES if x[0] in supported_commands]
+    car, shared_access = get_permissible_car_or_404(vin, request.user)
+    supported_commands = get_supported_commands(car.tcu_type) if shared_access is None else permissions.allowed_commands_shared_access(shared_access)
+    filtered_commandtypes = [x for x in COMMAND_TYPES if x[0] in supported_commands]
 
     show_settings = False
 
     sms_types = get_required_sms_types(car.tcu_type)
     filtered_providers = [x for x in UI_SMS_PROVIDERS if set(sms_types).issubset(x['supported_types'])]
 
+    is_admin = shared_access is None or shared_access.admin_access
+
     if request.method == 'POST':
-        show_settings = True
-        provider_id = request.POST.get('sms-provider', None)
-        sms_provider = next((i for i in filtered_providers if i['id'] == provider_id), None)
-        if sms_provider is None:
-            messages.error(request, 'Please select a provider for SMS.')
-        else:
-            fields_correct = True
-            fields = sms_provider.get('fields', [])
-            sms_config = {'provider': provider_id}
-            for field in fields:
-                field_val = request.POST.get(f"{provider_id}-{field[0]}", "")
-                if len(field_val) < 2 or len(field_val) > 512:
-                    fields_correct = False
-                    break
-                sms_config[field[0]] = field_val.strip()
-
-            if fields_correct:
-                car.sms_config = sms_config
-
-                form = SettingsForm(request.POST)
-                # check whether it's valid:
-                if form.is_valid():
-                    car.iccid = re.sub('[^0-9A-Z]', '', form.cleaned_data['sim_id'])
-                    car.tcu_model = re.sub('[^0-9A-Z]', '', form.cleaned_data['tcu_id'])
-                    car.tcu_serial = re.sub('[^0-9A-Z]', '', form.cleaned_data['unit_id'])
-                    car.abrp_token = form.cleaned_data['abrp_token']
-                    car.nickname = form.cleaned_data['nickname']
-                    car.color = form.cleaned_data['color']
-                    car.periodic_refresh = form.cleaned_data['periodic_refresh']
-                    car.periodic_refresh_running = form.cleaned_data['periodic_refresh_running']
-                    car.disable_auth = form.cleaned_data['disable_auth']
-                    car.hmac_key = form.cleaned_data['hmac_key']
-                    if form.cleaned_data['max_gids'] != car.ev_info.max_gids or form.cleaned_data['force_soc_display'] != car.ev_info.force_soc_display:
-                        car.ev_info.max_gids = form.cleaned_data['max_gids']
-                        car.ev_info.force_soc_display = form.cleaned_data['force_soc_display']
-                        car.ev_info.save()
-                    messages.success(request, _('Successfully saved settings.'))
-                else:
-                    messages.error(request, _('Please fill the form correctly'))
-
+        if is_admin:
+            show_settings = True
+            provider_id = request.POST.get('sms-provider', None)
+            sms_provider = next((i for i in filtered_providers if i['id'] == provider_id), None)
+            if sms_provider is None:
+                messages.error(request, 'Please select a provider for SMS.')
             else:
-                messages.error(request, _('Please fill all necessary fields and try again.'))
-        car.save()
+                fields_correct = True
+                fields = sms_provider.get('fields', [])
+                sms_config = {'provider': provider_id}
+                for field in fields:
+                    field_val = request.POST.get(f"{provider_id}-{field[0]}", "")
+                    if len(field_val) < 2 or len(field_val) > 512:
+                        fields_correct = False
+                        break
+                    sms_config[field[0]] = field_val.strip()
+
+                if fields_correct:
+                    car.sms_config = sms_config
+
+                    form = SettingsForm(request.POST)
+                    # check whether it's valid:
+                    if form.is_valid():
+                        car.iccid = re.sub('[^0-9A-Z]', '', form.cleaned_data['sim_id'])
+                        car.tcu_model = re.sub('[^0-9A-Z]', '', form.cleaned_data['tcu_id'])
+                        car.tcu_serial = re.sub('[^0-9A-Z]', '', form.cleaned_data['unit_id'])
+                        car.abrp_token = form.cleaned_data['abrp_token']
+                        car.nickname = form.cleaned_data['nickname']
+                        car.color = form.cleaned_data['color']
+                        car.periodic_refresh = form.cleaned_data['periodic_refresh']
+                        car.periodic_refresh_running = form.cleaned_data['periodic_refresh_running']
+                        car.disable_auth = form.cleaned_data['disable_auth']
+                        car.hmac_key = form.cleaned_data['hmac_key']
+                        if form.cleaned_data['max_gids'] != car.ev_info.max_gids or form.cleaned_data['force_soc_display'] != car.ev_info.force_soc_display:
+                            car.ev_info.max_gids = form.cleaned_data['max_gids']
+                            car.ev_info.force_soc_display = form.cleaned_data['force_soc_display']
+                            car.ev_info.save()
+                        messages.success(request, _('Successfully saved settings.'))
+                    else:
+                        messages.error(request, _('Please fill the form correctly'))
+
+                else:
+                    messages.error(request, _('Please fill all necessary fields and try again.'))
+            car.save()
+        else:
+            messages.error(request, _('Insufficient permissions.'))
 
     if car.last_connection is None:
         messages.info(request, _("Waiting for first connection.."))
@@ -399,10 +450,14 @@ def car_detail(request, vin):
     if car.tcu_type == Ficosa2016.CODE:
         tcu_config_template = get_config_map_translated()
 
+
+    basic_allowed = shared_access is None or permissions.check_permission_shared_access(shared_access, CommonPermissions.BASIC_COMMANDS)[2]
+    probe_allowed = shared_access is None or permissions.check_permission_shared_access(shared_access, CommonPermissions.READ_PROBE)[2]
+
     context = {
         'car': car,
         'alerts': alerts,
-        'command_choices': FILTERED_COMMANDTYPES,
+        'command_choices': filtered_commandtypes,
         "providers": filtered_providers,
         "show_settings": show_settings,
         "periodic_refresh_choices": PERIODIC_REFRESH,
@@ -417,7 +472,11 @@ def car_detail(request, vin):
         'has_2fa': 'true' if request.user.is_2fa_enabled() else 'false',
         'has_pin': 'true' if request.user.is_command_pin_set() else 'false',
         'sensitive_commands': db.models.SENSITIVE_COMMANDS,
-        'pin_enforce': 'true' if (hasattr(django.conf.settings, 'PIN_ENFORCE') and django.conf.settings.PIN_ENFORCE) else 'false'
+        'pin_enforce': 'true' if (hasattr(django.conf.settings, 'PIN_ENFORCE') and django.conf.settings.PIN_ENFORCE) else 'false',
+        'shared_access': shared_access,
+        'basic_allowed': basic_allowed,
+        'is_admin': is_admin,
+        'probe_allowed': probe_allowed,
     }
     return render(request, 'ui/car_detail.html', context)
 
@@ -803,7 +862,7 @@ def setup_step5(request):
 ## probe data viewer
 @login_required(login_url='signin')
 def probeviewer_home(request, vin):
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
 
     try:
         probe_config = ProbeConfig.objects.get(car=car)
@@ -922,7 +981,7 @@ def probeviewer_home(request, vin):
 
 @login_required(login_url='signin')
 def probeviewer_trip(request, vin, trip):
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.READ_PROBE)
 
     trip = get_object_or_404(CRMTripRecord, car=car, pk=trip)
 
@@ -930,7 +989,7 @@ def probeviewer_trip(request, vin, trip):
 
 @login_required(login_url='signin')
 def channel_favicon(request, vin, channel_id):
-    car = get_object_or_404(Car, vin=vin, owner=request.user)
+    car, _ = get_permission_car_or_404(vin, request.user, CommonPermissions.BASIC_COMMANDS)
     try:
         chan_info = car.custom_channels[str(channel_id)]
         favicon_dat = get_user_icon(chan_info['url'])
@@ -941,3 +1000,98 @@ def channel_favicon(request, vin, channel_id):
     except KeyError:
         ...
     return FileResponse(open(BASE_DIR / 'ui' / 'static' / 'chanicons' / 'unknown.png', "rb").read(), content_type="image/png")
+
+class SharedAccessCarOwnerMixin(LoginRequiredMixin):
+
+    def dispatch(self, request, *args, **kwargs):
+        # doing this hack, to add the decorators :)
+        @require_recent_2fa
+        @block_apikey
+        def custom__dispatch(request, *args, **kwargs):
+            if not request.user.is_authenticated:
+                return self.handle_no_permission()
+            self.car = get_object_or_404(Car, vin=kwargs["vin"], owner=request.user)
+            return super(SharedAccessCarOwnerMixin, self).dispatch(request, *args, **kwargs)
+        return custom__dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["car"] = self.car
+        return ctx
+
+    def get_success_url(self):
+        return reverse("shared_access_list", args=[self.car.vin])
+
+
+class SharedAccessListView(SharedAccessCarOwnerMixin, ListView):
+    template_name = "ui/shared_access_list.html"
+
+    def get_queryset(self):
+        return (
+            SharedAccess.objects
+            .filter(car=self.car)
+            .select_related("user")
+            .order_by("-access_start")
+        )
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        now = timezone.now()
+        shares = list(ctx["object_list"])
+        for s in shares:
+            s.is_pending = s.user_id is None
+            s.is_expired = s.access_end is not None and s.access_end < now
+            s.is_future = s.access_start > now
+            s.transfer_url = urljoin(
+                django.conf.settings.SITE_URL, reverse("shared_access_claim", args=[s.transfer_code])
+            )
+        ctx["shares"] = shares
+        return ctx
+
+
+class SharedAccessCreateView(SharedAccessCarOwnerMixin, CreateView):
+    model = SharedAccess
+    form_class = SharedAccessForm
+    template_name = "ui/shared_access_form.html"
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["car"] = self.car
+        return kwargs
+
+    def form_valid(self, form):
+        form.instance.car = self.car
+        response = super().form_valid(form)
+        messages.success(self.request, _("Invitation created. Copy the link and send it to the user."))
+        return response
+
+
+class SharedAccessDeleteView(SharedAccessCarOwnerMixin, DeleteView):
+    template_name = "ui/shared_access_confirm_delete.html"
+    context_object_name = "share"
+
+    def get_queryset(self):
+        return SharedAccess.objects.filter(car=self.car).select_related("user")
+
+    def form_valid(self, form):
+        self.object.delete()
+        messages.success(self.request, _("Shared access removed."))
+        return HttpResponseRedirect(self.get_success_url())
+
+class SharedAccessUpdateView(SharedAccessCarOwnerMixin, UpdateView):
+    form_class = SharedAccessForm
+    template_name = "ui/shared_access_form.html"
+    context_object_name = "share"
+
+    def get_queryset(self):
+        return SharedAccess.objects.filter(car=self.car).select_related("user")
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["car"] = self.car
+        return kwargs
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Shared access updated."))
+        return response

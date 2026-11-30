@@ -3,9 +3,9 @@ import pytz
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.utils.translation import gettext_lazy as _
-from db.models import User, CAR_COLOR
+from db.models import User, CAR_COLOR, SharedAccess
 from tculink.utils.password_hash import password_hash
-
+from tculink.utils.permissions import get_permissions
 
 # call all_timezones only once and cache it
 @lru_cache(maxsize=1)
@@ -123,3 +123,34 @@ class CarTransferForm(forms.Form):
                                        help_text=_("The new owner must sign in with an account that uses this email address."))
     keep_history = forms.BooleanField(label=_("Keep history"), required=False,
                                       help_text=_("Let the new owner see your alerts, trips, charges, probe data, saved locations, routes and timers for this car. If unchecked, they are deleted when the car is transferred."))
+
+class SharedAccessForm(forms.ModelForm):
+    permissions = forms.MultipleChoiceField(
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label=_("Permissions"),
+    )
+
+    class Meta:
+        model = SharedAccess
+        fields = ("access_start", "access_end", "admin_access", "permissions")
+        widgets = {
+            "access_start": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+            "access_end": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+        }
+
+    def __init__(self, *args, car, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.car = car
+        self.fields["permissions"].choices = [
+            (p.code, getattr(p, "name", p.code)) for p in get_permissions(car.tcu_type)
+        ]
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get("access_start"), cleaned.get("access_end")
+        if cleaned.get("admin_access"):
+            cleaned["permissions"] = []          # admins bypass the list
+        if start and end and end <= start:
+            self.add_error("access_end", _("Must be after the start date."))
+        return cleaned

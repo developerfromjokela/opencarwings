@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 22:38+0000\n"
+"POT-Creation-Date: 2026-11-30 18:29+0000\n"
 "PO-Revision-Date: 2026-09-26 11:58+0000\n"
 "Last-Translator: Weblate Admin <hello@ruben.fi>\n"
 "Language-Team: Estonian <https://i18n.viaaq.eu/projects/opencarwings-server/"
@@ -19,28 +19,42 @@ msgstr ""
 "X-Generator: Weblate 2026.9.1\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: api/serializers.py:41 ui/forms.py:56
+#: api/serializers.py:41 ui/forms.py:64
 msgid "PIN codes do not match."
 msgstr "PIN-koodid ei klapi."
 
-#: api/views.py:102
+#: api/views.py:184
+msgid "Car not found or insufficient permissions"
+msgstr ""
+
+#: api/views.py:186
 msgid "Too many timer commands, please delete one and try again"
 msgstr "Liiga palju taimereid, kustutage üks ja proovige uuesti"
 
-#: api/views.py:374 api/views.py:422
+#: api/views.py:258
+#, fuzzy
+#| msgid "You have too many route plans, please delete one and try again."
+msgid ""
+"Vehicle has been shared too many times, please delete at least one share and "
+"try again."
+msgstr ""
+"Teil on liiga palju marsruudiplaane, palun kustutage üks ja proovige uuesti."
+
+#: api/views.py:592 api/views.py:647
 msgid "Invalid PIN, please try again"
 msgstr "Vale PIN-kood, palun proovi uuesti"
 
-#: api/views.py:377
+#: api/views.py:595 ui/serializers.py:236
 msgid "Invalid OTP, please try again"
 msgstr "Kehtetu ühekordne parool (OTP), palun proovi uuesti"
 
-#: api/views.py:420
+#: api/views.py:643
 msgid "Command PIN is not set up, please set up and try again"
 msgstr "Käsukoodi pole seadistatud, palun seadistage see ja proovige uuesti"
 
-#: api/views.py:435 tculink/coordinators/continental2012.py:25
-#: tculink/coordinators/ficosa2016.py:134
+#: api/views.py:659 tculink/coordinators/continental2012.py:57
+#: tculink/coordinators/ficosa2016.py:184
+#: tculink/coordinators/ficosarenault.py:135
 msgid "Failed to send SMS message to TCU. Please try again in a moment."
 msgstr ""
 "SMS-sõnumi saatmine TCU-le ebaõnnestus. Palun proovi mõne aja pärast uuesti."
@@ -51,276 +65,284 @@ msgstr ""
 msgid "Transfer link"
 msgstr "Ülekanne"
 
-#: db/models.py:27
+#: db/models.py:38
 msgid "Charge stop"
 msgstr "Laadimise lõpetamine"
 
-#: db/models.py:28 db/models.py:37 db/models.py:62 db/models.py:63
+#: db/models.py:39 db/models.py:48 db/models.py:73 db/models.py:74
 msgid "Charge start"
 msgstr "Laadimise alustamine"
 
-#: db/models.py:29
+#: db/models.py:40
 msgid "Charge cable reminder"
 msgstr "Laadimiskaabli meeldetuletus"
 
-#: db/models.py:30 db/models.py:64
+#: db/models.py:41 db/models.py:75
 msgid "A/C on"
 msgstr "Kliimaseade sisse"
 
-#: db/models.py:31 db/models.py:65
+#: db/models.py:42 db/models.py:76
 msgid "A/C off"
 msgstr "Kliimaseade välja"
 
-#: db/models.py:32
+#: db/models.py:43
 msgid "Configuration read"
 msgstr "Konfiguratsiooni lugemine"
 
-#: db/models.py:33
+#: db/models.py:44
 msgid "A/C auto off"
 msgstr "Kliimaseadme automaatne väljalülitamine"
 
-#: db/models.py:34
+#: db/models.py:45
 msgid "Quick charge stop"
 msgstr "Kiirlaadimise lõpetamine"
 
-#: db/models.py:35
+#: db/models.py:46
 msgid "Battery heater start"
 msgstr "Aku soojendus käivitus"
 
-#: db/models.py:36
+#: db/models.py:47
 msgid "Battery heater stop"
 msgstr "Aku soojendus on seiskunud"
 
-#: db/models.py:38 db/models.py:67
+#: db/models.py:49 db/models.py:78
 msgid "Door unlock"
 msgstr "Ava uksed"
 
-#: db/models.py:39 db/models.py:68
+#: db/models.py:50 db/models.py:79
 msgid "Door lock"
 msgstr "Uste lukustamine"
 
-#: db/models.py:40 tculink/httpgateway/ficosa/destinations/hornlight.py:102
+#: db/models.py:51 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
 msgid "Horn & Light"
 msgstr "Signaal ja tuled"
 
-#: db/models.py:41
+#: db/models.py:52
 msgid "Stop Horn & Light"
 msgstr "Peata signaal ja tuled"
 
-#: db/models.py:42 db/models.py:73
+#: db/models.py:53 db/models.py:84
 msgid "Remote Start"
 msgstr "Kaugkäivitus"
 
-#: db/models.py:43 db/models.py:74
+#: db/models.py:54 db/models.py:85
 msgid "Remote Stop"
 msgstr "Kaugseiskamine"
 
-#: db/models.py:44
+#: db/models.py:55
 msgid "Configuration Updated"
 msgstr "Konfiguratsioon uuendatud"
 
-#: db/models.py:45
+#: db/models.py:56
 msgid "Received new data"
 msgstr "Uued andmed vastu võetud"
 
-#: db/models.py:46
+#: db/models.py:57
 msgid "Burglar alert"
 msgstr "Sissemurdmise hoiatus"
 
-#: db/models.py:47 tculink/gdc_proto/ficosa/utils.py:93
+#: db/models.py:58 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
 msgstr "Puksiirteade"
 
-#: db/models.py:48 db/models.py:76
+#: db/models.py:59 db/models.py:87
 msgid "End Battery Lease Contract"
 msgstr "Lõpeta akulepingu piirangud"
 
-#: db/models.py:49
+#: db/models.py:60
 msgid "TCU Configuration error"
 msgstr "TCU konfiguratsiooni viga"
 
-#: db/models.py:50
+#: db/models.py:61
 msgid "Remote Start/Stop error"
 msgstr "Kaugkäivituse/-seiskamise viga"
 
-#: db/models.py:51
+#: db/models.py:62
 msgid "Horn & Light error"
 msgstr "Signaali ja tulede viga"
 
-#: db/models.py:52
+#: db/models.py:63
 msgid "Door Lock/Unlock error"
 msgstr "Ukse lukustamise/avamise viga"
 
-#: db/models.py:53
+#: db/models.py:64
 msgid "Charge error"
 msgstr "Laadimisviga"
 
-#: db/models.py:54
+#: db/models.py:65
 msgid "A/C error"
 msgstr "Kliimaseadme viga"
 
-#: db/models.py:55
+#: db/models.py:66
 msgid "Command timeout"
 msgstr "Käsu aegumine"
 
-#: db/models.py:56 db/models.py:84 ui/templates/ui/account.html:15
-#: ui/templates/ui/car_detail.html:72 ui/templates/ui/car_list.html:18
+#: db/models.py:67 db/models.py:104 ui/templates/ui/account.html:15
+#: ui/templates/ui/car_detail.html:75 ui/templates/ui/car_list.html:18
 #: ui/templates/ui/car_transfer.html:15
 #: ui/templates/ui/car_transfer_create.html:16
 #: ui/templates/ui/change_carwings_password.html:17
 #: ui/templates/ui/change_command_pin.html:17
 #: ui/templates/ui/change_password.html:17
-#: ui/templates/ui/probeviewer/main.html:77
+#: ui/templates/ui/probeviewer/main.html:79
 #: ui/templates/ui/probeviewer/trip.html:107
 #: ui/templates/ui/reset_password_confirm.html:34
 #: ui/templates/ui/setup/step2.html:13 ui/templates/ui/setup/step3.html:13
 #: ui/templates/ui/setup/step4.html:13
+#: ui/templates/ui/shared_access_grant.html:15
+#: ui/templates/ui/shared_access_list.html:32
 msgid "Error"
 msgstr "Viga"
 
-#: db/models.py:60 db/models.py:140
+#: db/models.py:71 db/models.py:160
 msgid "No command"
 msgstr "Käsku pole"
 
-#: db/models.py:61
+#: db/models.py:72
 msgid "Refresh data"
 msgstr "Andmete värskendamine"
 
-#: db/models.py:66
+#: db/models.py:77
 msgid "Read configuration"
 msgstr "Konfiguratsiooni lugemine"
 
-#: db/models.py:69
+#: db/models.py:80
 msgid "Horn"
 msgstr "Sõiduki signaal"
 
-#: db/models.py:70
+#: db/models.py:81
 msgid "Lights"
 msgstr "Tuled"
 
-#: db/models.py:71 tculink/gdc_proto/ficosa/utils.py:94
+#: db/models.py:82 tculink/gdc_proto/ficosa/utils.py:94
 msgid "Horn & Lights"
 msgstr "Signaal ja tuled"
 
-#: db/models.py:72
+#: db/models.py:83
 msgid "Stop Horn & light"
 msgstr "Peata signaal ja tuled"
 
-#: db/models.py:75
+#: db/models.py:86
 msgid "Configuration Request"
 msgstr "Konfiguratsiooni päring"
 
-#: db/models.py:82
+#: db/models.py:102
 msgid "Waiting"
 msgstr "Ootel"
 
-#: db/models.py:83 db/models.py:142 ui/templates/ui/account.html:14
-#: ui/templates/ui/car_detail.html:71 ui/templates/ui/car_list.html:17
+#: db/models.py:103 db/models.py:162 ui/templates/ui/account.html:14
+#: ui/templates/ui/car_detail.html:74 ui/templates/ui/car_list.html:17
 #: ui/templates/ui/car_transfer.html:14
 #: ui/templates/ui/car_transfer_create.html:15
 #: ui/templates/ui/change_carwings_password.html:16
 #: ui/templates/ui/change_command_pin.html:16
 #: ui/templates/ui/change_password.html:16
-#: ui/templates/ui/probeviewer/main.html:76
+#: ui/templates/ui/probeviewer/main.html:78
 #: ui/templates/ui/probeviewer/trip.html:106
 #: ui/templates/ui/reset_password_complete.html:10
 #: ui/templates/ui/reset_password_confirm.html:33
 #: ui/templates/ui/setup/step2.html:12 ui/templates/ui/setup/step3.html:12
 #: ui/templates/ui/setup/step4.html:12
+#: ui/templates/ui/shared_access_grant.html:14
+#: ui/templates/ui/shared_access_list.html:31
 msgid "Success"
 msgstr "Õnnestus"
 
-#: db/models.py:85
+#: db/models.py:105
 msgid "Timeout"
 msgstr "Aegumine"
 
-#: db/models.py:86
+#: db/models.py:106
 msgid "Await response"
 msgstr "Oota vastust"
 
-#: db/models.py:90
+#: db/models.py:110
 msgid "Park"
 msgstr "Parkimine"
 
-#: db/models.py:91 ui/templates/ui/car_detail.html:1415
+#: db/models.py:111 ui/templates/ui/car_detail.html:1479
 msgid "Drive"
 msgstr "Sõitmine"
 
-#: db/models.py:92 ui/templates/ui/car_detail.html:1415
+#: db/models.py:112 ui/templates/ui/car_detail.html:1479
 msgid "Reverse"
 msgstr "Tagurdamine"
 
-#: db/models.py:96 db/models.py:106
+#: db/models.py:116 db/models.py:126
 msgid "Never"
 msgstr "Mitte kunagi"
 
-#: db/models.py:97 db/models.py:110
+#: db/models.py:117 db/models.py:130
 msgid "Every 30 minutes"
 msgstr "Iga 30 minuti järel"
 
-#: db/models.py:98 db/models.py:111
+#: db/models.py:118 db/models.py:131
 msgid "Every 45 minutes"
 msgstr "Iga 45 minuti järel"
 
-#: db/models.py:99 db/models.py:112
+#: db/models.py:119 db/models.py:132
 msgid "Every hour"
 msgstr "Iga tund"
 
-#: db/models.py:100 db/models.py:113
+#: db/models.py:120 db/models.py:133
 msgid "Every three hours"
 msgstr "Iga kolme tunni järel"
 
-#: db/models.py:101 db/models.py:114
+#: db/models.py:121 db/models.py:134
 msgid "Every 12 hours"
 msgstr "Iga 12 tunni järel"
 
-#: db/models.py:102 db/models.py:115
+#: db/models.py:122 db/models.py:135
 msgid "Every day"
 msgstr "Iga päev"
 
-#: db/models.py:107
+#: db/models.py:127
 msgid "Every 5 minutes"
 msgstr "Iga 5 minuti järel"
 
-#: db/models.py:108
+#: db/models.py:128
 msgid "Every 10 minutes"
 msgstr "Iga 10 minuti järel"
 
-#: db/models.py:109
+#: db/models.py:129
 msgid "Every 15 minutes"
 msgstr "Iga 15 minuti järel"
 
-#: db/models.py:135
+#: db/models.py:155
 msgid "Slow charge"
 msgstr "Aeglane laadimine"
 
-#: db/models.py:136
+#: db/models.py:156
 msgid "Quick charge"
 msgstr "Kiirlaadimine"
 
-#: db/models.py:141
+#: db/models.py:161
 msgid "Pending"
 msgstr "Ootel"
 
-#: db/models.py:143
+#: db/models.py:163
 msgid "Failure"
 msgstr "Ebaõnnestumine"
 
-#: db/models.py:144
+#: db/models.py:164
 msgid "Rejected"
 msgstr "Tagasilükatud"
 
-#: db/models.py:154
+#: db/models.py:174
 msgid "Continental 2012-2015"
 msgstr "Continental 2012-2015"
 
-#: db/models.py:155
+#: db/models.py:175
 msgid "Ficosa 2016-2019"
 msgstr "FICOSA/GMV Sistemas"
 
-#: db/models.py:166
+#: db/models.py:176
+msgid "Ficosa Renault"
+msgstr ""
+
+#: db/models.py:187
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
@@ -328,7 +350,7 @@ msgstr ""
 "Sisesta kehtiv kasutajanimi. See väärtus võib sisaldada ainult aktsendita "
 "väiketähti a-z, suurtähti A-Z, numbreid ning märke /./-/_."
 
-#: db/models.py:174
+#: db/models.py:195
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
@@ -336,74 +358,95 @@ msgstr ""
 "Sisesta kehtiv TCU parool. See väärtus võib sisaldada ainult aktsendita "
 "väiketähti a-z, suurtähti A-Z, numbreid ning märke /=/-/_/+/@/#/?/!."
 
-#: db/models.py:198
+#: db/models.py:219
 msgid "username"
 msgstr "kasutajanimi"
 
-#: db/models.py:202
+#: db/models.py:223
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
 msgstr "Nõutav. Maksimaalselt 16 tähemärki. Ainult tähed, numbrid ja /./-/_."
 
-#: db/models.py:206
+#: db/models.py:227
 msgid "A user with that username already exists."
 msgstr "Sellise kasutajanimega kasutaja on juba olemas."
 
-#: db/models.py:401
+#: db/models.py:271
+#, python-brace-format
+msgid "Too many invalid PIN attempts, please try again later in {min} minutes"
+msgstr ""
+
+#: db/models.py:455
 msgid "created"
 msgstr ""
 
-#: db/models.py:402
+#: db/models.py:456
 msgid "expires"
 msgstr ""
 
-#: db/models.py:403
+#: db/models.py:457
 #, fuzzy
 #| msgid "clear"
 msgid "car"
 msgstr "selge"
 
-#: db/models.py:404
+#: db/models.py:458 db/models.py:816
 #, fuzzy
 #| msgid "Transfer"
 msgid "transfer code"
 msgstr "Ülekanne"
 
-#: db/models.py:405
+#: db/models.py:459
 #, fuzzy
 #| msgid "Enter email"
 msgid "recipient email"
 msgstr "Sisesta e-post"
 
-#: db/models.py:405
+#: db/models.py:459
 msgid ""
 "The transfer link is sent to this address. Only an account with this email "
 "can claim the car."
 msgstr ""
 
-#: db/models.py:406
+#: db/models.py:460
 #, fuzzy
 #| msgid "ABS history"
 msgid "keep history"
 msgstr "ABS ajalugu"
 
-#: db/models.py:406
+#: db/models.py:460
 msgid ""
 "Keep the previous owner's alerts, trips, charges, vehicle data, saved "
 "locations, routes and timers on the car."
 msgstr ""
 
-#: db/models.py:407
+#: db/models.py:461
 msgid "previous owner"
 msgstr ""
 
-#: db/models.py:410
+#: db/models.py:464
 #, python-format
 msgid "%(car)s to %(email)s"
 msgstr ""
 
-#: db/models.py:433
+#: db/models.py:487
 #, python-format
 msgid "%(user)s is transferring a car to you"
+msgstr ""
+
+#: db/models.py:814
+#, fuzzy
+#| msgid "Success"
+msgid "Admin access"
+msgstr "Õnnestus"
+
+#: db/models.py:815 ui/forms.py:131
+#, fuzzy
+#| msgid "Version"
+msgid "Permissions"
+msgstr "Versioon"
+
+#: db/models.py:823
+msgid "New shared access invitation has been created for your vehicle"
 msgstr ""
 
 #: tculink/carwings_proto/applications/dj.py:78
@@ -1053,10 +1096,26 @@ msgstr "kolmekümnes"
 msgid "thirty-first"
 msgstr "kolmekümne esimene"
 
+#: tculink/coordinators/__init__.py:93
+#, fuzzy
+#| msgid "Vehicle journal"
+msgid "View Vehicle Journal"
+msgstr "Sõiduki logi"
+
+#: tculink/coordinators/__init__.py:94
+#, fuzzy
+#| msgid "Vehicle Code"
+msgid "Basic Vehicle Commands"
+msgstr "Sõiduki kood"
+
+#: tculink/coordinators/__init__.py:95
+msgid "Sensitive Vehicle Commands"
+msgstr ""
+
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:32
-#: ui/templates/ui/car_detail.html:102
+#: ui/templates/ui/car_detail.html:105
 msgid "Vehicle Health Report"
 msgstr "Sõiduki tervisearuanne"
 
@@ -1110,8 +1169,8 @@ msgstr "Ukse lukustamine ja avamine"
 #: tculink/gdc_proto/ficosa/utils.py:99 tculink/gdc_proto/ficosa/utils.py:100
 #: tculink/gdc_proto/ficosa/utils.py:101 tculink/gdc_proto/ficosa/utils.py:102
 #: tculink/gdc_proto/ficosa/utils.py:103 tculink/gdc_proto/ficosa/utils.py:104
-#: tculink/gdc_proto/ficosa/utils.py:198 tculink/gdc_proto/ficosa/utils.py:214
-#: tculink/gdc_proto/ficosa/utils.py:231 tculink/gdc_proto/ficosa/utils.py:248
+#: tculink/gdc_proto/ficosa/utils.py:246 tculink/gdc_proto/ficosa/utils.py:262
+#: tculink/gdc_proto/ficosa/utils.py:279 tculink/gdc_proto/ficosa/utils.py:296
 #, python-brace-format
 msgid "Probe Service {num}"
 msgstr "Probe teenus {num}"
@@ -1152,38 +1211,44 @@ msgstr "SIM-kaardi seaded 2"
 msgid "Server Settings"
 msgstr "Serveri seaded"
 
-#: tculink/gdc_proto/ficosa/utils.py:175
+#: tculink/gdc_proto/ficosa/utils.py:175 tculink/gdc_proto/ficosa/utils.py:203
 msgid "User ID"
 msgstr "Kasutaja ID"
 
-#: tculink/gdc_proto/ficosa/utils.py:176
+#: tculink/gdc_proto/ficosa/utils.py:176 tculink/gdc_proto/ficosa/utils.py:205
 msgid "User Password"
 msgstr "Kasutaja parool"
 
-#: tculink/gdc_proto/ficosa/utils.py:204 tculink/gdc_proto/ficosa/utils.py:220
-#: tculink/gdc_proto/ficosa/utils.py:237 tculink/gdc_proto/ficosa/utils.py:254
+#: tculink/gdc_proto/ficosa/utils.py:198
+#, fuzzy
+#| msgid "Server Settings"
+msgid "TSP Server Settings"
+msgstr "Serveri seaded"
+
+#: tculink/gdc_proto/ficosa/utils.py:252 tculink/gdc_proto/ficosa/utils.py:268
+#: tculink/gdc_proto/ficosa/utils.py:285 tculink/gdc_proto/ficosa/utils.py:302
 msgid "Data Configuration"
 msgstr "Telemeetria konfiguratsioon"
 
-#: tculink/gdc_proto/ficosa/utils.py:206 tculink/gdc_proto/ficosa/utils.py:240
+#: tculink/gdc_proto/ficosa/utils.py:254 tculink/gdc_proto/ficosa/utils.py:288
 msgid "EU Configuration (all data)"
 msgstr "EL-i konfiguratsioon (kõik andmed)"
 
-#: tculink/gdc_proto/ficosa/utils.py:207 tculink/gdc_proto/ficosa/utils.py:225
-#: tculink/gdc_proto/ficosa/utils.py:241 tculink/gdc_proto/ficosa/utils.py:258
+#: tculink/gdc_proto/ficosa/utils.py:255 tculink/gdc_proto/ficosa/utils.py:273
+#: tculink/gdc_proto/ficosa/utils.py:289 tculink/gdc_proto/ficosa/utils.py:306
 msgid "Japan Configuration (all data)"
 msgstr "Jaapani konfiguratsioon (kõik andmed)"
 
-#: tculink/gdc_proto/ficosa/utils.py:208 tculink/gdc_proto/ficosa/utils.py:242
-#: tculink/gdc_proto/ficosa/utils.py:259
+#: tculink/gdc_proto/ficosa/utils.py:256 tculink/gdc_proto/ficosa/utils.py:290
+#: tculink/gdc_proto/ficosa/utils.py:307
 msgid "USA Configuration (all data)"
 msgstr "USA konfiguratsioon (kõik andmed)"
 
-#: tculink/gdc_proto/ficosa/utils.py:223 tculink/gdc_proto/ficosa/utils.py:257
+#: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
 msgstr "EL-i konfiguratsioon (vähem andmeid)"
 
-#: tculink/gdc_proto/ficosa/utils.py:224
+#: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
 msgstr "USA konfiguratsioon (rohkem andmeid)"
 
@@ -1269,19 +1334,19 @@ msgstr "Uksed edukalt lukustatud!"
 msgid "Door Lock/Unlock"
 msgstr "Ukse lukustamine/avamine"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:92
-#: tculink/management/commands/tcuserver.py:297
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:93
+#: tculink/management/commands/tcuserver.py:284
 msgid "Vehicle is unplugged. Please check the situation if necessary."
 msgstr ""
 "Sõiduk on lahti ühendatud. Palun kontrolli olukorda, kui see on vajalik."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:93
-#: tculink/management/commands/tcuserver.py:298
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:94
+#: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
 msgstr "Laadija lahtiühendamise teavitus"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:101
-#: tculink/management/commands/tcuserver.py:305
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:102
+#: tculink/management/commands/tcuserver.py:292
 msgid ""
 "The A/C preconditioning command could not be executed. One of the reasons "
 "behind such error could be: a) low state of charge b) command already "
@@ -1290,36 +1355,36 @@ msgstr ""
 "Kliimaseadme eelkonditsioneerimise käsku ei õnnestunud täita. Võimalikud "
 "põhjused: a) madal aku laetuse tase b) käsk juba täidetud c) TCU viga."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:103
-#: tculink/management/commands/tcuserver.py:307
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:104
+#: tculink/management/commands/tcuserver.py:294
 msgid "A/C preconditioning error"
 msgstr "Kliimaseadme eelkonditsioneerimise viga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:109
-#: tculink/management/commands/tcuserver.py:313
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:110
+#: tculink/management/commands/tcuserver.py:300
 msgid "A/C preconditioning started"
 msgstr "Kliimaseadme eelkonditsioneerimine alustatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:110
-#: tculink/management/commands/tcuserver.py:314
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:111
+#: tculink/management/commands/tcuserver.py:301
 msgid "A/C preconditioning has been successfully switched on"
 msgstr "Kliimaseadme eelkonditsioneerimine on edukalt sisse lülitatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:114
-#: tculink/management/commands/tcuserver.py:318
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:115
+#: tculink/management/commands/tcuserver.py:305
 msgid "The A/C preconditioning has finished unexpectedly"
 msgstr "Kliimaseadme eelkonditsioneerimine lõppes ootamatult"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:115
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:127
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:116
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:128
+#: tculink/management/commands/tcuserver.py:306
 #: tculink/management/commands/tcuserver.py:319
-#: tculink/management/commands/tcuserver.py:332
 msgid "A/C precondition stopped"
 msgstr "Kliimaseadme eelkonditsioneerimine peatatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:120
-#: tculink/management/commands/tcuserver.py:324
-#: tculink/management/commands/tcuserver.py:411
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:121
+#: tculink/management/commands/tcuserver.py:311
+#: tculink/management/commands/tcuserver.py:398
 msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
@@ -1327,97 +1392,97 @@ msgstr ""
 "Kliimaseadme eelkonditsioneerimine on lõppenud ja välja lülitatud pärast "
 "teatud aja möödumist."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:122
-#: tculink/management/commands/tcuserver.py:326
-#: tculink/management/commands/tcuserver.py:413
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:123
+#: tculink/management/commands/tcuserver.py:313
+#: tculink/management/commands/tcuserver.py:400
 msgid "A/C precondition finished"
 msgstr "Kliimaseadme eelkonditsioneerimine lõpetatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:128
-#: tculink/management/commands/tcuserver.py:333
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:129
+#: tculink/management/commands/tcuserver.py:320
 msgid "A/C preconditioning has been successfully switched off"
 msgstr "Kliimaseadme eelkonditsioneerimine on edukalt välja lülitatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:132
-#: tculink/management/commands/tcuserver.py:337
-#: tculink/management/commands/tcuserver.py:406
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:133
+#: tculink/management/commands/tcuserver.py:324
+#: tculink/management/commands/tcuserver.py:393
 msgid "A/C precondition notification"
 msgstr "Kliimaseadme eelkonditsioneerimise teavitus"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:133
-#: tculink/management/commands/tcuserver.py:338
-#: tculink/management/commands/tcuserver.py:360
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:134
+#: tculink/management/commands/tcuserver.py:325
+#: tculink/management/commands/tcuserver.py:347
 msgid "A/C preconditioning already switched off"
 msgstr "Kliimaseadme eelkonditsioneerimine on juba välja lülitatud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:138
-#: tculink/management/commands/tcuserver.py:344
-#: tculink/management/commands/tcuserver.py:417
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:139
+#: tculink/management/commands/tcuserver.py:331
+#: tculink/management/commands/tcuserver.py:404
 msgid "A/C preconditioning fault"
 msgstr "Kliimaseadme eelkonditsioneerimise viga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:141
-#: tculink/management/commands/tcuserver.py:347
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:142
+#: tculink/management/commands/tcuserver.py:334
 msgid "The vehicle failed to start A/C preconditioning"
 msgstr "Sõidukil ei õnnestunud käivitada kliimaseadme eelkonditsioneerimist"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:144
-#: tculink/management/commands/tcuserver.py:350
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:145
+#: tculink/management/commands/tcuserver.py:337
 msgid "The A/C preconditioning has finished with error"
 msgstr "Kliimaseadme eelkonditsioneerimine lõppes veaga"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:147
-#: tculink/management/commands/tcuserver.py:357
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:148
+#: tculink/management/commands/tcuserver.py:344
 msgid "A/C preconditioning could not be switched off"
 msgstr "Kliimaseadme eelkonditsioneerimist ei saanud välja lülitada"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:172
-#: tculink/management/commands/tcuserver.py:381
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:173
+#: tculink/management/commands/tcuserver.py:368
 msgid "Charging notification"
 msgstr "Laadimise teatis"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:178
-#: tculink/management/commands/tcuserver.py:387
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:179
+#: tculink/management/commands/tcuserver.py:374
 msgid "Vehicle has finished charging."
 msgstr "Sõiduk on laadimise lõpetanud."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:179
-#: tculink/management/commands/tcuserver.py:388
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:180
+#: tculink/management/commands/tcuserver.py:375
 msgid "Charge finish notification"
 msgstr "Laadimise lõpetamise teavitus"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:182
-#: tculink/management/commands/tcuserver.py:391
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:183
+#: tculink/management/commands/tcuserver.py:378
 msgid "Vehicle has finished quick-charging."
 msgstr "Sõiduk on kiirlaadimise lõpetanud."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:183
-#: tculink/management/commands/tcuserver.py:392
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:184
+#: tculink/management/commands/tcuserver.py:379
 msgid "Quick-charge finish notification"
 msgstr "Kiirlaadimise lõpetamise teavitus"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:186
-#: tculink/management/commands/tcuserver.py:395
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:187
+#: tculink/management/commands/tcuserver.py:382
 msgid "Charge interruption notification"
 msgstr "Laadimise katkestuse teatis"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:189
-#: tculink/management/commands/tcuserver.py:398
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:190
+#: tculink/management/commands/tcuserver.py:385
 msgid "Charging has been stopped due to an interruption"
 msgstr "Laadimine peatati katkestuse tõttu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:191
-#: tculink/management/commands/tcuserver.py:400
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:192
+#: tculink/management/commands/tcuserver.py:387
 msgid "Quick-charging has been stopped due to an interruption"
 msgstr "Kiirlaadimine on peatatud katkestuse tõttu"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:209
-#: tculink/management/commands/tcuserver.py:440
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:210
+#: tculink/management/commands/tcuserver.py:427
 msgid "Charge start command executed"
 msgstr "Laadimise alustamise käsk täidetud"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:210
-#: tculink/management/commands/tcuserver.py:441
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:211
+#: tculink/management/commands/tcuserver.py:428
 msgid ""
 "Charging command has been sent successfully. If vehicle did not start "
 "charging, please check that the charging cable is connected and power is "
@@ -1426,55 +1491,55 @@ msgstr ""
 "Laadimiskäsk on edukalt saadetud. Kui sõiduk ei alustanud laadimist, "
 "kontrolli, kas laadimiskaabel on ühendatud ja toide on saadaval."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:215
-#: tculink/management/commands/tcuserver.py:444
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:216
+#: tculink/management/commands/tcuserver.py:431
 msgid "Charge start command executed with failure"
 msgstr "Laadimise käivitamise käsk täideti vea tõttu ebaõnnestunult"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:216
-#: tculink/management/commands/tcuserver.py:445
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:217
+#: tculink/management/commands/tcuserver.py:432
 msgid ""
 "Charging command has been sent successfully, but the vehicle did not start "
 "charging."
 msgstr "Laadimise käsk saadeti edukalt, kuid sõiduk ei alustanud laadimist."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:221
-#: tculink/management/commands/tcuserver.py:450
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:222
+#: tculink/management/commands/tcuserver.py:437
 msgid "Charge start failure"
 msgstr "Laadimise alustamine ebaõnnestus"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:222
-#: tculink/management/commands/tcuserver.py:451
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:223
+#: tculink/management/commands/tcuserver.py:438
 msgid "Charge start command failed to execute."
 msgstr "Laadimise alustamise käsu täitmine ebaõnnestus."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:246
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:271
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:247
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblock charge failure"
 msgstr "Laadimise ebaõnnestumise blokeerimise tühistamine"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:247
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:248
 msgid "Unblocking charge features could not be completed."
 msgstr "Maksefunktsioonide blokeeringu tühistamine ei õnnestunud."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:251
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:276
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:252
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
 msgstr "Laadimise blokeeringu tühistamine"
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:252
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
 msgstr "Blokeeringu tühistamise taotlus saadeti edukalt."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:272
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:273
 msgid "Unblocking charge features failed."
 msgstr "Laadimisfunktsioonide blokeeringu tühistamine ebaõnnestus."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Charging has been unblocked successfully."
 msgstr "Laadimine on edukalt blokeeritud."
 
-#: tculink/httpgateway/ficosa/destinations/evinfo.py:277
+#: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Failed to unblock charging, CAN Error!"
 msgstr "Laadimise blokeeringu tühistamine ebaõnnestus, CAN-viga!"
 
@@ -1502,19 +1567,19 @@ msgstr ""
 msgid "Received new health report!"
 msgstr "Uus tervisearuanne vastu võetud!"
 
-#: tculink/management/commands/tcuserver.py:165
+#: tculink/management/commands/tcuserver.py:152
 msgid "TCU ID does not match with specified ID, please double check!"
 msgstr "TCU ID ei vasta määratud ID-le, palun kontrollige üle!"
 
-#: tculink/management/commands/tcuserver.py:174
+#: tculink/management/commands/tcuserver.py:161
 msgid "Navi ID does not match with specified ID, please double check!"
 msgstr "Navi ID ei vasta määratud ID-le, palun kontrollige üle!"
 
-#: tculink/management/commands/tcuserver.py:183
+#: tculink/management/commands/tcuserver.py:170
 msgid "Sim ID does not match with specified ID, please double check!"
 msgstr "SIM-kaardi ID ei vasta määratud ID-le, palun kontrollige üle!"
 
-#: tculink/management/commands/tcuserver.py:201
+#: tculink/management/commands/tcuserver.py:188
 msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
@@ -1522,7 +1587,7 @@ msgstr ""
 "Autentimine ebaõnnestus, kasutajanimi või parool puudub! Palun logige uuesti "
 "sisse navigeerimisüksuse abil."
 
-#: tculink/management/commands/tcuserver.py:219
+#: tculink/management/commands/tcuserver.py:206
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
@@ -1530,22 +1595,22 @@ msgstr ""
 "Autentimine ebaõnnestus, kasutajanimi või parool on vale! Palun logige "
 "uuesti sisse navigeerimisüksuse abil."
 
-#: tculink/management/commands/tcuserver.py:353
-#: tculink/management/commands/tcuserver.py:420
+#: tculink/management/commands/tcuserver.py:340
+#: tculink/management/commands/tcuserver.py:407
 msgid ""
 "The A/C preconditioning is finished and switched off because of an error"
 msgstr ""
 "Kliimaseadme eelkonditsioneerimine on lõppenud ja välja lülitatud vea tõttu"
 
-#: tculink/management/commands/tcuserver.py:473
+#: tculink/management/commands/tcuserver.py:460
 msgid "Battery heater notification"
 msgstr "Aku soojendi teavitus"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned on"
 msgstr "Aku soojendus on sisse lülitatud"
 
-#: tculink/management/commands/tcuserver.py:474
+#: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned off"
 msgstr "Aku soojendus on välja lülitatud"
 
@@ -1595,13 +1660,13 @@ msgstr ""
 "Automaatset sõnumite saatmist ei seadistata. SMS-sõnum, mida saata pärast "
 "käsu andmist veebisaidil: {sms}"
 
-#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:317
+#: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:322
 #: ui/templates/ui/landing.html:28 ui/templates/ui/signin.html:9
 msgid "Username"
 msgstr "Kasutajanimi"
 
-#: tculink/sms/monogoto.py:12 ui/forms.py:79 ui/forms.py:81
-#: ui/templates/ui/car_detail.html:318 ui/templates/ui/landing.html:37
+#: tculink/sms/monogoto.py:12 ui/forms.py:87 ui/forms.py:89
+#: ui/templates/ui/car_detail.html:323 ui/templates/ui/landing.html:37
 #: ui/templates/ui/signin.html:13
 msgid "Password"
 msgstr "Parool"
@@ -1685,80 +1750,110 @@ msgstr "Veebihaagi URL"
 msgid "POST-request will be sent to specified webhook URL when necessary."
 msgstr "POST-päring saadetakse vajadusel määratud veebihaagi URL-ile."
 
-#: ui/decorators.py:52 ui/views.py:504 ui/views.py:531 ui/views.py:567
+#: ui/decorators.py:60 ui/views.py:564 ui/views.py:591 ui/views.py:627
 msgid "Code is not valid!"
 msgstr "Kood ei kehti!"
 
-#: ui/forms.py:19 ui/forms.py:34 ui/templates/ui/car_detail.html:542
+#: ui/forms.py:26 ui/forms.py:42 ui/templates/ui/car_detail.html:553
 msgid "Nickname"
 msgstr "Hüüdnimi"
 
-#: ui/forms.py:20
+#: ui/forms.py:27
 msgid "Disable TCU authentication"
 msgstr "Keela TCU autentimine"
 
-#: ui/forms.py:21 ui/templates/ui/car_detail.html:597
+#: ui/forms.py:28 ui/templates/ui/car_detail.html:608
 msgid "Show calculated battery percentage"
 msgstr "Näita arvutatud aku protsenti"
 
-#: ui/forms.py:22
+#: ui/forms.py:29
 msgid "HMAC Key"
 msgstr "HMAC-võti"
 
-#: ui/forms.py:59 ui/templates/ui/reset_password.html:26
+#: ui/forms.py:30
+#, fuzzy
+#| msgid "Error"
+msgid "ABRP Token"
+msgstr "Viga"
+
+#: ui/forms.py:67 ui/templates/ui/reset_password.html:26
 msgid "Email"
 msgstr "E-post"
 
-#: ui/forms.py:60
+#: ui/forms.py:68
 msgid "Notifications"
 msgstr "Teavitused"
 
-#: ui/forms.py:61
+#: ui/forms.py:69
 msgid "Imperial Units"
 msgstr "Keiserlikud ühikud"
 
-#: ui/forms.py:62
+#: ui/forms.py:70
 msgid "Timezone"
 msgstr "Ajavöönd"
 
-#: ui/forms.py:80
+#: ui/forms.py:88
 msgid "Password Confirmation"
 msgstr "Parooli kinnitamine"
 
-#: ui/forms.py:108
+#: ui/forms.py:116
 msgid "Can include only letters, numbers, dashes, dots and underscores"
 msgstr ""
 "Võib sisaldada ainult tähti, numbreid, sidekriipse, punkte ja alakriipse"
 
-#: ui/forms.py:109
+#: ui/forms.py:117
 msgid "This password is used for signing in to your account inside the car"
 msgstr "See parool on vajalik sinu konto sisselogimiseks autos"
 
-#: ui/forms.py:114
+#: ui/forms.py:122
 #, fuzzy
 #| msgid "Enter email"
 msgid "Recipient email"
 msgstr "Sisesta e-post"
 
-#: ui/forms.py:115
+#: ui/forms.py:123
 msgid ""
 "The new owner must sign in with an account that uses this email address."
 msgstr ""
 
-#: ui/forms.py:116
+#: ui/forms.py:124
 #, fuzzy
 #| msgid "ABS history"
 msgid "Keep history"
 msgstr "ABS ajalugu"
 
-#: ui/forms.py:117
+#: ui/forms.py:125
 msgid ""
 "Let the new owner see your alerts, trips, charges, probe data, saved "
 "locations, routes and timers for this car. If unchecked, they are deleted "
 "when the car is transferred."
 msgstr ""
 
+#: ui/forms.py:155
+msgid "Must be after the start date."
+msgstr ""
+
+#: ui/serializers.py:199
+msgid "Vehicle not found or insufficient permissions"
+msgstr ""
+
+#: ui/templates/404.html:5 ui/templates/404.html:10
+msgid "404 Not Found"
+msgstr ""
+
+#: ui/templates/404.html:11
+msgid "Requested resource was not found."
+msgstr ""
+
+#: ui/templates/404.html:12 ui/templates/ui/probeviewer/main.html:59
+#: ui/templates/ui/probeviewer/trip.html:16
+#: ui/templates/ui/shared_access_list.html:9
+#: ui/templates/ui/signin_otp_re.html:18
+msgid "Back"
+msgstr "Tagasi"
+
 #: ui/templates/emails/car_transfer.txt:1
+#: ui/templates/emails/new_shared_access.txt:1
 msgid "Hi!"
 msgstr ""
 
@@ -1786,51 +1881,72 @@ msgid "If you weren't expecting this, you can ignore this email."
 msgstr ""
 
 #: ui/templates/emails/car_transfer.txt:13
+#: ui/templates/emails/new_shared_access.txt:7
 msgid "Sincerely,"
 msgstr ""
 
-#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:73
+#: ui/templates/emails/new_shared_access.txt:3
+#, python-format
+msgid ""
+"We're letting you know, that a new shared access invitation was created for "
+"vehicle \"%(car)s\" (VIN %(vin)s)."
+msgstr ""
+
+#: ui/templates/emails/new_shared_access.txt:5
+msgid ""
+"If you didn't create this invitation, please take immediate action to secure "
+"your account, such as changing your password and enabling two-factor "
+"authentication."
+msgstr ""
+
+#: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:76
 #: ui/templates/ui/car_list.html:19 ui/templates/ui/car_transfer.html:16
 #: ui/templates/ui/car_transfer_create.html:17
 #: ui/templates/ui/change_carwings_password.html:18
 #: ui/templates/ui/change_command_pin.html:18
 #: ui/templates/ui/change_password.html:18
-#: ui/templates/ui/probeviewer/main.html:78
+#: ui/templates/ui/probeviewer/main.html:80
 #: ui/templates/ui/probeviewer/trip.html:108
 #: ui/templates/ui/reset_password_confirm.html:35
 #: ui/templates/ui/setup/step2.html:14 ui/templates/ui/setup/step3.html:14
 #: ui/templates/ui/setup/step4.html:14
+#: ui/templates/ui/shared_access_grant.html:16
+#: ui/templates/ui/shared_access_list.html:33
 msgid "Notice"
 msgstr "Teade"
 
-#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:74
+#: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:77
 #: ui/templates/ui/car_list.html:20 ui/templates/ui/car_transfer.html:17
 #: ui/templates/ui/car_transfer_create.html:18
 #: ui/templates/ui/change_carwings_password.html:19
 #: ui/templates/ui/change_command_pin.html:19
 #: ui/templates/ui/change_password.html:19
-#: ui/templates/ui/probeviewer/main.html:79
+#: ui/templates/ui/probeviewer/main.html:81
 #: ui/templates/ui/probeviewer/trip.html:109
 #: ui/templates/ui/reset_password_confirm.html:36
 #: ui/templates/ui/setup/step2.html:15 ui/templates/ui/setup/step3.html:15
 #: ui/templates/ui/setup/step4.html:15
+#: ui/templates/ui/shared_access_grant.html:17
+#: ui/templates/ui/shared_access_list.html:34
 msgid "Warning"
 msgstr "Hoiatus"
 
-#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:79
-#: ui/templates/ui/car_detail.html:700 ui/templates/ui/car_detail.html:719
-#: ui/templates/ui/car_detail.html:753 ui/templates/ui/car_detail.html:797
+#: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:82
+#: ui/templates/ui/car_detail.html:727 ui/templates/ui/car_detail.html:746
+#: ui/templates/ui/car_detail.html:780 ui/templates/ui/car_detail.html:824
 #: ui/templates/ui/car_list.html:25 ui/templates/ui/car_transfer.html:22
 #: ui/templates/ui/car_transfer_create.html:23
 #: ui/templates/ui/change_carwings_password.html:24
 #: ui/templates/ui/change_command_pin.html:24
 #: ui/templates/ui/change_password.html:24
-#: ui/templates/ui/probeviewer/main.html:84
+#: ui/templates/ui/probeviewer/main.html:86
 #: ui/templates/ui/probeviewer/trip.html:114
 #: ui/templates/ui/reset_password_confirm.html:20
 #: ui/templates/ui/reset_password_confirm.html:41
 #: ui/templates/ui/setup/step2.html:20 ui/templates/ui/setup/step3.html:20
 #: ui/templates/ui/setup/step4.html:20
+#: ui/templates/ui/shared_access_grant.html:22
+#: ui/templates/ui/shared_access_list.html:39
 #: ui/templates/ui/snippets/security.html:12
 #: ui/templates/ui/snippets/security.html:49
 msgid "Close"
@@ -1880,11 +1996,12 @@ msgstr "Keela 2FA"
 msgid "Enable 2FA"
 msgstr "Luba kaheastmeline autentimine"
 
-#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:432
-#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:683
-#: ui/templates/ui/car_detail.html:782 ui/templates/ui/car_detail.html:881
+#: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:442
+#: ui/templates/ui/car_detail.html:512 ui/templates/ui/car_detail.html:710
+#: ui/templates/ui/car_detail.html:809 ui/templates/ui/car_detail.html:908
 #: ui/templates/ui/setup/step2.html:50 ui/templates/ui/setup/step3.html:36
 #: ui/templates/ui/setup/step4.html:63
+#: ui/templates/ui/shared_access_form.html:34
 #: ui/templates/ui/snippets/security.html:33
 msgid "Save"
 msgstr "Salvesta"
@@ -1930,460 +2047,487 @@ msgstr "VFlash redaktor"
 msgid "Back to cars"
 msgstr "Tagasi autode juurde"
 
-#: ui/templates/ui/car_detail.html:41 ui/templates/ui/car_detail.html:1442
-#: ui/templates/ui/car_detail.html:1452 ui/templates/ui/car_list.html:64
+#: ui/templates/ui/car_detail.html:28 ui/templates/ui/car_detail.html:112
+#: ui/templates/ui/car_list.html:42 ui/templates/ui/shared_access_grant.html:4
+#: ui/templates/ui/shared_access_grant.html:8
+#: ui/templates/ui/shared_access_list.html:4
+#: ui/templates/ui/shared_access_list.html:15
+#, fuzzy
+#| msgid "Success"
+msgid "Shared Access"
+msgstr "Õnnestus"
+
+#: ui/templates/ui/car_detail.html:42 ui/templates/ui/car_detail.html:1504
+#: ui/templates/ui/car_detail.html:1514 ui/templates/ui/car_list.html:65
 msgid "Last connected"
 msgstr "Viimati ühendatud"
 
-#: ui/templates/ui/car_detail.html:61
+#: ui/templates/ui/car_detail.html:64
 msgid "Send command"
 msgstr "Saada käsk"
 
-#: ui/templates/ui/car_detail.html:96 ui/templates/ui/car_detail.html:123
+#: ui/templates/ui/car_detail.html:99 ui/templates/ui/car_detail.html:127
 msgid "Overview"
 msgstr "Ülevaade"
 
-#: ui/templates/ui/car_detail.html:97
+#: ui/templates/ui/car_detail.html:100
 msgid "EV Status"
 msgstr "EV staatus"
 
-#: ui/templates/ui/car_detail.html:98 ui/templates/ui/car_detail.html:252
+#: ui/templates/ui/car_detail.html:101 ui/templates/ui/car_detail.html:256
 msgid "Timers"
 msgstr "Taimerid"
 
-#: ui/templates/ui/car_detail.html:99
+#: ui/templates/ui/car_detail.html:102
 msgid "Vehicle journal"
 msgstr "Sõiduki logi"
 
-#: ui/templates/ui/car_detail.html:100 ui/templates/ui/car_detail.html:891
+#: ui/templates/ui/car_detail.html:103 ui/templates/ui/car_detail.html:918
 msgid "Location"
 msgstr "Asukoht"
 
-#: ui/templates/ui/car_detail.html:102
-msgid "New!"
-msgstr "Uus!"
-
-#: ui/templates/ui/car_detail.html:104
+#: ui/templates/ui/car_detail.html:107
 msgid "Recent Alerts"
 msgstr "Viimased hoiatused"
 
-#: ui/templates/ui/car_detail.html:105
+#: ui/templates/ui/car_detail.html:108
 msgid "Route Planner"
 msgstr "Marsruudi planeerija"
 
-#: ui/templates/ui/car_detail.html:107
+#: ui/templates/ui/car_detail.html:110
 msgid "Basic Info"
 msgstr "Põhiinfo"
 
-#: ui/templates/ui/car_detail.html:108
+#: ui/templates/ui/car_detail.html:111
 #: ui/templates/ui/ficosa/configuration.html:5
 msgid "TCU Configuration"
 msgstr "TCU konfiguratsioon"
 
-#: ui/templates/ui/car_detail.html:109 ui/templates/ui/car_detail.html:530
+#: ui/templates/ui/car_detail.html:112
+msgid "New!"
+msgstr "Uus!"
+
+#: ui/templates/ui/car_detail.html:113 ui/templates/ui/car_detail.html:541
 msgid "Settings"
 msgstr "Seaded"
 
-#: ui/templates/ui/car_detail.html:130 ui/templates/ui/car_detail.html:344
+#: ui/templates/ui/car_detail.html:134 ui/templates/ui/car_detail.html:349
 msgid "Range (AC On)"
 msgstr "Sõiduulatus (kliimaseade sisse lülitatud)"
 
-#: ui/templates/ui/car_detail.html:135 ui/templates/ui/car_detail.html:345
+#: ui/templates/ui/car_detail.html:139 ui/templates/ui/car_detail.html:350
 msgid "Range (AC Off)"
 msgstr "Sõiduulatus (kliimaseade välja lülitatud)"
 
-#: ui/templates/ui/car_detail.html:141 ui/templates/ui/car_detail.html:144
-#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:145 ui/templates/ui/car_detail.html:148
+#: ui/templates/ui/car_detail.html:345 ui/templates/ui/car_detail.html:346
 msgid "State of Charge"
 msgstr "Aku laetuse tase"
 
-#: ui/templates/ui/car_detail.html:144 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:148 ui/templates/ui/car_detail.html:346
 msgid "Nominal"
 msgstr "Nominaalne"
 
-#: ui/templates/ui/car_detail.html:161
+#: ui/templates/ui/car_detail.html:165
 msgid "EMPTY"
 msgstr "TÜHI"
 
-#: ui/templates/ui/car_detail.html:162
+#: ui/templates/ui/car_detail.html:166
 msgid "FULL"
 msgstr "TÄIS"
 
-#: ui/templates/ui/car_detail.html:167 ui/templates/ui/car_detail.html:334
-#: ui/templates/ui/car_detail.html:335 ui/templates/ui/car_detail.html:337
+#: ui/templates/ui/car_detail.html:171 ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:342
 msgid "Charge time"
 msgstr "Laadimisaeg"
 
-#: ui/templates/ui/car_detail.html:175
+#: ui/templates/ui/car_detail.html:179
 msgid "Charge Cable"
 msgstr "Laadimiskaabel"
 
-#: ui/templates/ui/car_detail.html:180
+#: ui/templates/ui/car_detail.html:184
 msgid "Plugged In,Unplugged"
 msgstr "Ühendatud, Lahti ühendatud"
 
-#: ui/templates/ui/car_detail.html:182 ui/templates/ui/car_detail.html:1341
+#: ui/templates/ui/car_detail.html:186 ui/templates/ui/car_detail.html:1404
 msgid "No Power"
 msgstr "Ei voolu"
 
-#: ui/templates/ui/car_detail.html:189
+#: ui/templates/ui/car_detail.html:193
 msgid "Car status"
 msgstr "Auto staatus"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:195
-#: ui/templates/ui/car_detail.html:1347 ui/templates/ui/car_detail.html:1349
-#: ui/templates/ui/car_detail.html:1367
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:199
+#: ui/templates/ui/car_detail.html:1410 ui/templates/ui/car_detail.html:1412
+#: ui/templates/ui/car_detail.html:1430
 msgid "On"
 msgstr "Sees"
 
-#: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:1347
-#: ui/templates/ui/car_detail.html:1415
+#: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:1410
+#: ui/templates/ui/car_detail.html:1479
 msgid "Parked"
 msgstr "Parkitud"
 
-#: ui/templates/ui/car_detail.html:195 ui/templates/ui/car_detail.html:1349
+#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1412
 msgid "Driving"
 msgstr "Sõitmine"
 
-#: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1353
-#: ui/templates/ui/probeviewer/main.html:504
-#: ui/templates/ui/probeviewer/main.html:578
+#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:1416
+#: ui/templates/ui/probeviewer/main.html:506
+#: ui/templates/ui/probeviewer/main.html:580
 msgid "Charging finished"
 msgstr "Laadimine lõpetatud"
 
-#: ui/templates/ui/car_detail.html:201 ui/templates/ui/car_detail.html:1355
+#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:1418
 msgid "Charging interrupted"
 msgstr "Laadimine katkestatud"
 
-#: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:348
-#: ui/templates/ui/car_detail.html:1357
+#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:353
+#: ui/templates/ui/car_detail.html:1420
 msgid "Charging"
 msgstr "Laadimine"
 
-#: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:353
-#: ui/templates/ui/car_detail.html:1359
+#: ui/templates/ui/car_detail.html:209 ui/templates/ui/car_detail.html:358
+#: ui/templates/ui/car_detail.html:1422
 msgid "Battery heater active"
 msgstr "Aku soojendus on aktiivne"
 
-#: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:1361
-#: ui/templates/ui/car_detail.html:1367
+#: ui/templates/ui/car_detail.html:211 ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1430
 msgid "Off"
 msgstr "Väljas"
 
-#: ui/templates/ui/car_detail.html:214
+#: ui/templates/ui/car_detail.html:218
 msgid "AC Status"
 msgstr "Kliimaseadme staatus"
 
-#: ui/templates/ui/car_detail.html:216
+#: ui/templates/ui/car_detail.html:220
 msgid "On,Off"
 msgstr "Sees, Väljas"
 
-#: ui/templates/ui/car_detail.html:225 ui/templates/ui/car_detail.html:324
-#: ui/templates/ui/car_detail.html:357 ui/templates/ui/car_detail.html:379
+#: ui/templates/ui/car_detail.html:229 ui/templates/ui/car_detail.html:329
+#: ui/templates/ui/car_detail.html:362 ui/templates/ui/car_detail.html:387
 #: ui/templates/ui/ficosa/veh_health.html:29
-#: ui/templates/ui/probeviewer/main.html:173
-#: ui/templates/ui/probeviewer/main.html:201
+#: ui/templates/ui/probeviewer/main.html:175
+#: ui/templates/ui/probeviewer/main.html:203
 msgid "Last Updated"
 msgstr "Viimati uuendatud"
 
-#: ui/templates/ui/car_detail.html:234
-#: ui/templates/ui/probeviewer/main.html:129
+#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/probeviewer/main.html:131
 msgid "Odometer"
 msgstr "Odomeeter"
 
-#: ui/templates/ui/car_detail.html:235
+#: ui/templates/ui/car_detail.html:239
 msgid "Navi version"
 msgstr "Navi Versioon"
 
-#: ui/templates/ui/car_detail.html:236
+#: ui/templates/ui/car_detail.html:240
 msgid "Map version"
 msgstr "Kaardi Versioon"
 
-#: ui/templates/ui/car_detail.html:237
+#: ui/templates/ui/car_detail.html:241
 msgid "TCU version (from navi)"
 msgstr "TCU versioon (navist)"
 
-#: ui/templates/ui/car_detail.html:238
+#: ui/templates/ui/car_detail.html:242
 msgid "TCU version (from TCU)"
 msgstr "TCU versioon (TCU-lt)"
 
-#: ui/templates/ui/car_detail.html:239 ui/templates/ui/car_detail.html:240
-#: ui/templates/ui/car_detail.html:241 ui/templates/ui/car_detail.html:242
+#: ui/templates/ui/car_detail.html:243 ui/templates/ui/car_detail.html:244
+#: ui/templates/ui/car_detail.html:245 ui/templates/ui/car_detail.html:246
 msgid "Vehicle Code"
 msgstr "Sõiduki kood"
 
-#: ui/templates/ui/car_detail.html:246
+#: ui/templates/ui/car_detail.html:250
 msgid "Last Connection"
 msgstr "Viimane ühendus"
 
-#: ui/templates/ui/car_detail.html:252 ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:256 ui/templates/ui/car_detail.html:397
 #: ui/templates/ui/car_list.html:33
 msgid "Add"
 msgstr "Lisa"
 
-#: ui/templates/ui/car_detail.html:261
+#: ui/templates/ui/car_detail.html:265
 msgid "Mon"
 msgstr "E"
 
-#: ui/templates/ui/car_detail.html:264
+#: ui/templates/ui/car_detail.html:268
 msgid "Tue"
 msgstr "T"
 
-#: ui/templates/ui/car_detail.html:267
+#: ui/templates/ui/car_detail.html:271
 msgid "Wed"
 msgstr "K"
 
-#: ui/templates/ui/car_detail.html:270
+#: ui/templates/ui/car_detail.html:274
 msgid "Thu"
 msgstr "N"
 
-#: ui/templates/ui/car_detail.html:273
+#: ui/templates/ui/car_detail.html:277
 msgid "Fri"
 msgstr "R"
 
-#: ui/templates/ui/car_detail.html:276
+#: ui/templates/ui/car_detail.html:280
 msgid "Sat"
 msgstr "L"
 
-#: ui/templates/ui/car_detail.html:279
+#: ui/templates/ui/car_detail.html:283
 msgid "Sun"
 msgstr "P"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "Last run"
 msgstr "Viimati"
 
-#: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
+#: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "result"
 msgstr "tulemus"
 
-#: ui/templates/ui/car_detail.html:288 ui/templates/ui/car_detail.html:397
-#: ui/templates/ui/car_detail.html:1791 ui/templates/ui/car_detail.html:2735
+#: ui/templates/ui/car_detail.html:292 ui/templates/ui/car_detail.html:407
+#: ui/templates/ui/car_detail.html:1867 ui/templates/ui/car_detail.html:2813
+#: ui/templates/ui/shared_access_list.html:71
 msgid "Edit"
 msgstr "Redigeeri"
 
-#: ui/templates/ui/car_detail.html:294 ui/templates/ui/car_detail.html:403
-#: ui/templates/ui/car_detail.html:1796 ui/templates/ui/car_detail.html:2740
+#: ui/templates/ui/car_detail.html:298 ui/templates/ui/car_detail.html:413
+#: ui/templates/ui/car_detail.html:1872 ui/templates/ui/car_detail.html:2818
+#: ui/templates/ui/shared_access_confirm_delete.html:18
+#: ui/templates/ui/shared_access_list.html:69
 msgid "Delete"
 msgstr "Kustuta"
 
-#: ui/templates/ui/car_detail.html:300 ui/templates/ui/car_detail.html:2682
+#: ui/templates/ui/car_detail.html:304 ui/templates/ui/car_detail.html:2760
 msgid "No timers added"
 msgstr "Taimereid pole lisatud"
 
-#: ui/templates/ui/car_detail.html:304
+#: ui/templates/ui/car_detail.html:308
 msgid "Note: Times are shown in local local timezone"
 msgstr "Märkus: Ajad on näidatud kohaliku ajavööndi järgi"
 
-#: ui/templates/ui/car_detail.html:315
+#: ui/templates/ui/car_detail.html:320
 msgid "PPP Dial Code"
 msgstr "PPP sissehelistamiskood"
 
-#: ui/templates/ui/car_detail.html:321
+#: ui/templates/ui/car_detail.html:326
 msgid "Server"
 msgstr "Server"
 
-#: ui/templates/ui/car_detail.html:322
+#: ui/templates/ui/car_detail.html:327
 msgid "Proxy"
 msgstr "Puhverserver"
 
-#: ui/templates/ui/car_detail.html:323
+#: ui/templates/ui/car_detail.html:328
 msgid "Connection Type"
 msgstr "Ühenduse tüüp"
 
-#: ui/templates/ui/car_detail.html:332
+#: ui/templates/ui/car_detail.html:337
 msgid "Car on"
 msgstr "Auto sees"
 
-#: ui/templates/ui/car_detail.html:332 ui/templates/ui/car_detail.html:336
-#: ui/templates/ui/car_detail.html:346 ui/templates/ui/car_detail.html:347
-#: ui/templates/ui/car_detail.html:348 ui/templates/ui/car_detail.html:349
-#: ui/templates/ui/car_detail.html:350 ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:337 ui/templates/ui/car_detail.html:341
+#: ui/templates/ui/car_detail.html:351 ui/templates/ui/car_detail.html:352
 #: ui/templates/ui/car_detail.html:353 ui/templates/ui/car_detail.html:354
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:355 ui/templates/ui/car_detail.html:357
+#: ui/templates/ui/car_detail.html:358 ui/templates/ui/car_detail.html:359
+#: ui/templates/ui/car_detail.html:385
 msgid "Yes,No"
 msgstr "Jah, Ei"
 
-#: ui/templates/ui/car_detail.html:333
+#: ui/templates/ui/car_detail.html:338
 msgid "Gear"
 msgstr "Käik"
 
-#: ui/templates/ui/car_detail.html:336
+#: ui/templates/ui/car_detail.html:341
 msgid "6kW OBC exists"
 msgstr "6kW pardal olev laadija on olemas"
 
-#: ui/templates/ui/car_detail.html:338
+#: ui/templates/ui/car_detail.html:343
 msgid "Charge bars"
 msgstr "Laadimisribad"
 
-#: ui/templates/ui/car_detail.html:339
+#: ui/templates/ui/car_detail.html:344
 #: ui/templates/ui/probeviewer/trip.html:237
 msgid "Capacity bars"
 msgstr "Mahutavusribad"
 
-#: ui/templates/ui/car_detail.html:340
+#: ui/templates/ui/car_detail.html:345
 msgid "Display"
 msgstr "Ekraan"
 
-#: ui/templates/ui/car_detail.html:342
+#: ui/templates/ui/car_detail.html:347
 msgid "State of Health"
 msgstr "Aku seisund"
 
-#: ui/templates/ui/car_detail.html:343
+#: ui/templates/ui/car_detail.html:348
 msgid "Remaining kWh"
 msgstr "Järelejäänud kWh"
 
-#: ui/templates/ui/car_detail.html:346
+#: ui/templates/ui/car_detail.html:351
 msgid "Plugged in"
 msgstr "Ühendatud"
 
-#: ui/templates/ui/car_detail.html:347
+#: ui/templates/ui/car_detail.html:352
 msgid "Power Available"
 msgstr "Toide on saadaval"
 
-#: ui/templates/ui/car_detail.html:349
+#: ui/templates/ui/car_detail.html:354
 msgid "Quick-charging"
 msgstr "Kiirlaadimine"
 
-#: ui/templates/ui/car_detail.html:350
+#: ui/templates/ui/car_detail.html:355
 msgid "Preconditioning (A/C)"
 msgstr "Eelkonditsioneerimine (kliimaseade)"
 
-#: ui/templates/ui/car_detail.html:351
+#: ui/templates/ui/car_detail.html:356
 msgid "GIDs remaining"
 msgstr "Järelejäänud GID-id"
 
-#: ui/templates/ui/car_detail.html:352
+#: ui/templates/ui/car_detail.html:357
 msgid "Battery heater exists"
 msgstr "Aku soojendus on olemas"
 
-#: ui/templates/ui/car_detail.html:354
+#: ui/templates/ui/car_detail.html:359
 msgid "Battery Lease Contract's Charging Block Active"
 msgstr "Aku rendilepingu laadimisplokk on aktiivne"
 
-#: ui/templates/ui/car_detail.html:355
+#: ui/templates/ui/car_detail.html:360
 msgid "Cabin Temperature"
 msgstr "Salongi temperatuur"
 
-#: ui/templates/ui/car_detail.html:356
+#: ui/templates/ui/car_detail.html:361
 msgid "Counter"
 msgstr "Loendur"
 
-#: ui/templates/ui/car_detail.html:364
+#: ui/templates/ui/car_detail.html:370
 msgid "Send location to car"
 msgstr "Saada asukoht autole"
 
-#: ui/templates/ui/car_detail.html:366 ui/templates/ui/car_detail.html:420
-#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:2034
+#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:430
+#: ui/templates/ui/car_detail.html:439 ui/templates/ui/car_detail.html:2112
 msgid "Search for locations or enter google/apple maps link"
 msgstr "Otsi asukohti või sisesta Google/Apple Mapsi link"
 
-#: ui/templates/ui/car_detail.html:370 ui/templates/ui/car_detail.html:1457
+#: ui/templates/ui/car_detail.html:376 ui/templates/ui/car_detail.html:1520
 msgid "Last shared location"
 msgstr "Viimati jagatud asukoht"
 
-#: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:1459
+#: ui/templates/ui/car_detail.html:378 ui/templates/ui/car_detail.html:1522
 msgid "No past shared location"
 msgstr "Varasemat jagatud asukohta pole"
 
-#: ui/templates/ui/car_detail.html:375
+#: ui/templates/ui/car_detail.html:381
 #: ui/templates/ui/ficosa/configuration.html:27
 msgid "Send"
 msgstr "Saada"
 
-#: ui/templates/ui/car_detail.html:378
+#: ui/templates/ui/car_detail.html:385
 msgid "At Home"
 msgstr "Kodus"
 
-#: ui/templates/ui/car_detail.html:387
+#: ui/templates/ui/car_detail.html:386
+msgid "Coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:389
+msgid "Copy coordinates"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:390
+msgid "Walk to car in Google Maps"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:397
 msgid "Route plans"
 msgstr "Marsruudiplaanid"
 
-#: ui/templates/ui/car_detail.html:409 ui/templates/ui/car_detail.html:1774
+#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:1850
 msgid "No route plans added"
 msgstr "Marsruudiplaane pole lisatud"
 
-#: ui/templates/ui/car_detail.html:414
+#: ui/templates/ui/car_detail.html:424
 msgid "Add/Edit a route plan"
 msgstr "Marsruudiplaani lisamine/muutmine"
 
-#: ui/templates/ui/car_detail.html:416
+#: ui/templates/ui/car_detail.html:426
 msgid "Name of the plan"
 msgstr "Plaani nimi"
 
-#: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:704
+#: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:731
 msgid "Starting point"
 msgstr "Alguspunkt"
 
-#: ui/templates/ui/car_detail.html:426
+#: ui/templates/ui/car_detail.html:436
 msgid "Add waypoint"
 msgstr "Lisa teekonnapunkt"
 
-#: ui/templates/ui/car_detail.html:428 ui/templates/ui/car_detail.html:705
+#: ui/templates/ui/car_detail.html:438 ui/templates/ui/car_detail.html:732
 msgid "Destination point"
 msgstr "Sihtkoht"
 
-#: ui/templates/ui/car_detail.html:433
+#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/shared_access_confirm_delete.html:21
+#: ui/templates/ui/shared_access_form.html:37
 msgid "Cancel"
 msgstr "Tühista"
 
-#: ui/templates/ui/car_detail.html:443
+#: ui/templates/ui/car_detail.html:453
 msgid "Favorite channels"
 msgstr "Lemmikkanalid"
 
-#: ui/templates/ui/car_detail.html:452 ui/templates/ui/car_detail.html:453
-#: ui/templates/ui/car_detail.html:454 ui/templates/ui/car_detail.html:455
-#: ui/templates/ui/car_detail.html:456 ui/templates/ui/car_detail.html:457
-#: ui/templates/ui/car_detail.html:458 ui/templates/ui/car_detail.html:461
 #: ui/templates/ui/car_detail.html:462 ui/templates/ui/car_detail.html:463
 #: ui/templates/ui/car_detail.html:464 ui/templates/ui/car_detail.html:465
 #: ui/templates/ui/car_detail.html:466 ui/templates/ui/car_detail.html:467
-#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:2260
+#: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:471
+#: ui/templates/ui/car_detail.html:472 ui/templates/ui/car_detail.html:473
+#: ui/templates/ui/car_detail.html:474 ui/templates/ui/car_detail.html:475
+#: ui/templates/ui/car_detail.html:476 ui/templates/ui/car_detail.html:477
+#: ui/templates/ui/car_detail.html:478 ui/templates/ui/car_detail.html:2338
 msgid "No selected channel"
 msgstr "Valitud kanalit pole olemas"
 
-#: ui/templates/ui/car_detail.html:474
+#: ui/templates/ui/car_detail.html:484
 msgid "Custom channels"
 msgstr "Minu kanalid"
 
-#: ui/templates/ui/car_detail.html:482 ui/templates/ui/car_detail.html:483
-#: ui/templates/ui/car_detail.html:484 ui/templates/ui/car_detail.html:485
-#: ui/templates/ui/car_detail.html:486 ui/templates/ui/car_detail.html:487
-#: ui/templates/ui/car_detail.html:488 ui/templates/ui/car_detail.html:489
 #: ui/templates/ui/car_detail.html:492 ui/templates/ui/car_detail.html:493
 #: ui/templates/ui/car_detail.html:494 ui/templates/ui/car_detail.html:495
 #: ui/templates/ui/car_detail.html:496 ui/templates/ui/car_detail.html:497
 #: ui/templates/ui/car_detail.html:498 ui/templates/ui/car_detail.html:499
-#: ui/templates/ui/car_detail.html:2336
+#: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:503
+#: ui/templates/ui/car_detail.html:504 ui/templates/ui/car_detail.html:505
+#: ui/templates/ui/car_detail.html:506 ui/templates/ui/car_detail.html:507
+#: ui/templates/ui/car_detail.html:508 ui/templates/ui/car_detail.html:509
+#: ui/templates/ui/car_detail.html:2414
 msgid "No content"
 msgstr "Ei sisu"
 
-#: ui/templates/ui/car_detail.html:511
+#: ui/templates/ui/car_detail.html:522
 msgid "Type"
 msgstr "Tüüp"
 
-#: ui/templates/ui/car_detail.html:512
+#: ui/templates/ui/car_detail.html:523
 msgid "Timestamp"
 msgstr "Ajatempel"
 
-#: ui/templates/ui/car_detail.html:513
+#: ui/templates/ui/car_detail.html:524
 msgid "Additional Data"
 msgstr "Lisandmed"
 
-#: ui/templates/ui/car_detail.html:537
+#: ui/templates/ui/car_detail.html:548
 #, fuzzy
 msgid "Car Identification"
 msgstr "Laadimise teatis"
 
-#: ui/templates/ui/car_detail.html:560
+#: ui/templates/ui/car_detail.html:571
 msgid "Leave empty to use default key"
 msgstr "Jäta tühjaks, et kasutada vaikimisi võtit"
 
-#: ui/templates/ui/car_detail.html:568
+#: ui/templates/ui/car_detail.html:579
 msgid "Skip authentication from TCU"
 msgstr "Jäta TCU autentimine vahele"
 
-#: ui/templates/ui/car_detail.html:569
+#: ui/templates/ui/car_detail.html:580
 msgid ""
 "On AZE0 (2013) and newer LEAFs, username and password inserted to navi are "
 "not saved due to an error. In this case, check this box to skip the "
@@ -2393,19 +2537,19 @@ msgstr ""
 "kasutajanime ja parooli vea tõttu. Sellisel juhul märgi see kast, et "
 "autentimine vahele jätta"
 
-#: ui/templates/ui/car_detail.html:577
+#: ui/templates/ui/car_detail.html:588
 msgid "Battery & vehicle"
 msgstr ""
 
-#: ui/templates/ui/car_detail.html:582
+#: ui/templates/ui/car_detail.html:593
 msgid "Car color"
 msgstr "Auto värv"
 
-#: ui/templates/ui/car_detail.html:590
+#: ui/templates/ui/car_detail.html:601
 msgid "Maximum GIDs value"
 msgstr "Maksimaalne GID-ide väärtus"
 
-#: ui/templates/ui/car_detail.html:592
+#: ui/templates/ui/car_detail.html:603
 #, python-format
 msgid ""
 "OpenCARWINGS will try to auto-detect your battery size and fill this field. "
@@ -2416,7 +2560,7 @@ msgstr ""
 "välja. Vahetatud/asendatud akuga autode puhul sisesta maksimaalne GID-ide "
 "arv, kui aku on uus (SoH 100%%)."
 
-#: ui/templates/ui/car_detail.html:598
+#: ui/templates/ui/car_detail.html:609
 msgid ""
 "On AZE0 (>2013) generation cars, it is possible to see available battery "
 "capacity in percentage. For ZE0, such feature was never implemented. By "
@@ -2427,317 +2571,349 @@ msgstr ""
 "ZE0 puhul seda funktsiooni kunagi ei rakendatud. Selle valiku lubamisel "
 "arvutatakse kuvatav protsendiväärtus, mis võib olla ebatäpne."
 
-#: ui/templates/ui/car_detail.html:606
+#: ui/templates/ui/car_detail.html:617
 #, fuzzy
 msgid "Refresh intervals"
 msgstr "Andmete värskendamine"
 
-#: ui/templates/ui/car_detail.html:611
+#: ui/templates/ui/car_detail.html:622
 msgid "Periodic data refresh interval"
 msgstr "Perioodiliste andmete värskendamise intervall"
 
-#: ui/templates/ui/car_detail.html:619
+#: ui/templates/ui/car_detail.html:630
 msgid "Periodic data refresh interval (while driving or charging)"
 msgstr ""
 "Perioodiliste andmete värskendamise intervall (sõitmise või laadimise ajal)"
 
-#: ui/templates/ui/car_detail.html:631 ui/templates/ui/setup/step4.html:29
+#: ui/templates/ui/car_detail.html:642 ui/templates/ui/setup/step4.html:29
 msgid "SMS provider"
 msgstr "SMS-teenuse pakkuja"
 
-#: ui/templates/ui/car_detail.html:669
+#: ui/templates/ui/car_detail.html:680
+msgid "3rd-party services"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:686
+msgid "Leave this value empty to disable ABRP integration."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:687
+msgid ""
+"Data from OpenCARWINGS will be sent to ABRP. ABRP User Token can be found in "
+"ABRP APP, Live Data > Edit connections > Custom connection."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:695
 #, fuzzy
 #| msgid "Transfer Ownership"
 msgid "Transfer ownership"
 msgstr "Omandi üleandmine"
 
-#: ui/templates/ui/car_detail.html:674
+#: ui/templates/ui/car_detail.html:700
 #, python-format
 msgid "A transfer link for %(email)s is waiting to be used."
 msgstr ""
 
-#: ui/templates/ui/car_detail.html:676
+#: ui/templates/ui/car_detail.html:702
 msgid "Send the new owner a link that moves the car to their account."
 msgstr ""
 
-#: ui/templates/ui/car_detail.html:678
+#: ui/templates/ui/car_detail.html:704
 #, fuzzy
 #| msgid "Transfer"
 msgid "Manage transfer"
 msgstr "Ülekanne"
 
-#: ui/templates/ui/car_detail.html:678
+#: ui/templates/ui/car_detail.html:704
 #, fuzzy
 #| msgid "Transfer"
 msgid "Transfer this car"
 msgstr "Ülekanne"
 
-#: ui/templates/ui/car_detail.html:684
+#: ui/templates/ui/car_detail.html:711
 msgid "Remove car"
 msgstr "Eemalda auto"
 
-#: ui/templates/ui/car_detail.html:703
+#: ui/templates/ui/car_detail.html:730
 msgid "Set car location as"
 msgstr "Määra auto asukoht kui"
 
-#: ui/templates/ui/car_detail.html:722
+#: ui/templates/ui/car_detail.html:749
 msgid "Select data channel"
 msgstr "Valige andmekanal"
 
-#: ui/templates/ui/car_detail.html:757
+#: ui/templates/ui/car_detail.html:784
 msgid "Edit data channel"
 msgstr "Muuda andmekanalit"
 
-#: ui/templates/ui/car_detail.html:758
+#: ui/templates/ui/car_detail.html:785
 msgid "Channel name"
 msgstr "Kanali nimi"
 
-#: ui/templates/ui/car_detail.html:762
+#: ui/templates/ui/car_detail.html:789
 msgid "Channel icon"
 msgstr "Kanali ikoon"
 
-#: ui/templates/ui/car_detail.html:773
+#: ui/templates/ui/car_detail.html:800
 msgid "Data URL"
 msgstr "Andmete URL"
 
-#: ui/templates/ui/car_detail.html:775
+#: ui/templates/ui/car_detail.html:802
 msgid "Data URL format and documentation"
 msgstr "Andmete URL-i vorming ja dokumentatsioon"
 
-#: ui/templates/ui/car_detail.html:779
+#: ui/templates/ui/car_detail.html:806
 msgid "Allow sending current vehicle location"
 msgstr "Luba sõiduki praeguse asukoha saatmine"
 
-#: ui/templates/ui/car_detail.html:801 ui/templates/ui/car_detail.html:2440
+#: ui/templates/ui/car_detail.html:828 ui/templates/ui/car_detail.html:2517
 msgid "Edit timer"
 msgstr "Muuda taimeri"
 
-#: ui/templates/ui/car_detail.html:802
+#: ui/templates/ui/car_detail.html:829
 msgid "Timer name"
 msgstr "Taimeri nimi"
 
-#: ui/templates/ui/car_detail.html:807
+#: ui/templates/ui/car_detail.html:834
 msgid "Enabled"
 msgstr "Kasutusel"
 
-#: ui/templates/ui/car_detail.html:810
+#: ui/templates/ui/car_detail.html:837
 msgid "Select time"
 msgstr "Valige aeg"
 
-#: ui/templates/ui/car_detail.html:820
+#: ui/templates/ui/car_detail.html:847
 msgid "Command"
 msgstr "Käsk"
 
-#: ui/templates/ui/car_detail.html:830
+#: ui/templates/ui/car_detail.html:857
 msgid "One-time"
 msgstr "Ühekordne"
 
-#: ui/templates/ui/car_detail.html:833
+#: ui/templates/ui/car_detail.html:860
 msgid "Repeating"
 msgstr "Kordub iganädalaselt"
 
-#: ui/templates/ui/car_detail.html:845
+#: ui/templates/ui/car_detail.html:872
 msgid "Select date"
 msgstr "Valige kuupäev"
 
-#: ui/templates/ui/car_detail.html:851
+#: ui/templates/ui/car_detail.html:878
 msgid "Monday"
 msgstr "Esmaspäev"
 
-#: ui/templates/ui/car_detail.html:855
+#: ui/templates/ui/car_detail.html:882
 msgid "Tuesday"
 msgstr "Teisipäev"
 
-#: ui/templates/ui/car_detail.html:859
+#: ui/templates/ui/car_detail.html:886
 msgid "Wednesday"
 msgstr "Kolmapäev"
 
-#: ui/templates/ui/car_detail.html:863
+#: ui/templates/ui/car_detail.html:890
 msgid "Thursday"
 msgstr "Neljapäev"
 
-#: ui/templates/ui/car_detail.html:867
+#: ui/templates/ui/car_detail.html:894
 msgid "Friday"
 msgstr "Reede"
 
-#: ui/templates/ui/car_detail.html:871
+#: ui/templates/ui/car_detail.html:898
 msgid "Saturday"
 msgstr "Laupäev"
 
-#: ui/templates/ui/car_detail.html:875
+#: ui/templates/ui/car_detail.html:902
 msgid "Sunday"
 msgstr "Pühapäev"
 
-#: ui/templates/ui/car_detail.html:892
+#: ui/templates/ui/car_detail.html:919
 msgid "Select a location for this point before saving."
 msgstr ""
 
-#: ui/templates/ui/car_detail.html:910
+#: ui/templates/ui/car_detail.html:922
+msgid "Coordinates copied."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:923
+msgid "Could not copy coordinates. Select and copy them manually."
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:941
 msgid "SMS from your device"
 msgstr "SMS sinu seadmest"
 
-#: ui/templates/ui/car_detail.html:1271 ui/templates/ui/car_detail.html:1273
-#: ui/templates/ui/car_detail.html:1277 ui/templates/ui/car_detail.html:1278
-#: ui/templates/ui/car_detail.html:1519 ui/templates/ui/car_detail.html:1527
-#: ui/templates/ui/car_detail.html:1528
+#: ui/templates/ui/car_detail.html:1331 ui/templates/ui/car_detail.html:1333
+#: ui/templates/ui/car_detail.html:1338 ui/templates/ui/car_detail.html:1339
+#: ui/templates/ui/car_detail.html:1585 ui/templates/ui/car_detail.html:1594
+#: ui/templates/ui/car_detail.html:1595
 #: ui/templates/ui/ficosa/configuration.html:331
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "Error sending command"
 msgstr "Käsu saatmisel ilmnes viga"
 
-#: ui/templates/ui/car_detail.html:1342
+#: ui/templates/ui/car_detail.html:1405
 msgid "Plugged In"
 msgstr "Ühendatud"
 
-#: ui/templates/ui/car_detail.html:1342
+#: ui/templates/ui/car_detail.html:1405
 msgid "Unplugged"
 msgstr "Lahti ühendatud"
 
-#: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
-#: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
-#: ui/templates/ui/car_detail.html:1403 ui/templates/ui/car_detail.html:1410
-#: ui/templates/ui/car_detail.html:1416 ui/templates/ui/car_detail.html:1417
-#: ui/templates/ui/car_detail.html:1418 ui/templates/ui/car_detail.html:1419
-#: ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "Yes"
 msgstr "Jah"
 
-#: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
-#: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
-#: ui/templates/ui/car_detail.html:1403 ui/templates/ui/car_detail.html:1410
-#: ui/templates/ui/car_detail.html:1416 ui/templates/ui/car_detail.html:1417
-#: ui/templates/ui/car_detail.html:1418 ui/templates/ui/car_detail.html:1419
-#: ui/templates/ui/car_detail.html:1424
+#: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
+#: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
+#: ui/templates/ui/car_detail.html:1467 ui/templates/ui/car_detail.html:1474
+#: ui/templates/ui/car_detail.html:1480 ui/templates/ui/car_detail.html:1481
+#: ui/templates/ui/car_detail.html:1482 ui/templates/ui/car_detail.html:1483
+#: ui/templates/ui/car_detail.html:1486
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "No"
 msgstr "Ei"
 
-#: ui/templates/ui/car_detail.html:1557 ui/templates/ui/car_detail.html:1565
-#: ui/templates/ui/car_detail.html:1566
+#: ui/templates/ui/car_detail.html:1626 ui/templates/ui/car_detail.html:1634
+#: ui/templates/ui/car_detail.html:1635
 msgid "Error sending location to car"
 msgstr "Asukoha saatmisel autole ilmnes viga"
 
-#: ui/templates/ui/car_detail.html:1559
+#: ui/templates/ui/car_detail.html:1628
 msgid "Location sent!"
 msgstr "Asukoht saadetud!"
 
-#: ui/templates/ui/car_detail.html:1615 ui/templates/ui/car_detail.html:1678
-#: ui/templates/ui/car_detail.html:2073
+#: ui/templates/ui/car_detail.html:1684 ui/templates/ui/car_detail.html:1747
+#: ui/templates/ui/car_detail.html:2151
 msgid "No address"
 msgstr "Aadressi pole"
 
-#: ui/templates/ui/car_detail.html:1625 ui/templates/ui/car_detail.html:1952
+#: ui/templates/ui/car_detail.html:1694 ui/templates/ui/car_detail.html:2030
 msgid "Could not get location from map link"
 msgstr "Asukohta ei õnnestunud kaardilingilt saada"
 
-#: ui/templates/ui/car_detail.html:1631 ui/templates/ui/car_detail.html:1703
-#: ui/templates/ui/car_detail.html:1958 ui/templates/ui/car_detail.html:2010
+#: ui/templates/ui/car_detail.html:1700 ui/templates/ui/car_detail.html:1772
+#: ui/templates/ui/car_detail.html:2036 ui/templates/ui/car_detail.html:2088
 msgid "Error searching locations"
 msgstr "Asukohtade otsimisel ilmnes viga"
 
-#: ui/templates/ui/car_detail.html:1697 ui/templates/ui/car_detail.html:2004
+#: ui/templates/ui/car_detail.html:1766 ui/templates/ui/car_detail.html:2082
 msgid "Search did not find any locations"
 msgstr "Otsing ei leidnud ühtegi asukohta"
 
-#: ui/templates/ui/car_detail.html:1722
+#: ui/templates/ui/car_detail.html:1792
 msgid "Connection established!"
 msgstr "Ühendus loodud!"
 
-#: ui/templates/ui/car_detail.html:1727
+#: ui/templates/ui/car_detail.html:1797
 msgid "Reconnecting..."
 msgstr "Ühenduse taastamine..."
 
-#: ui/templates/ui/car_detail.html:2018
+#: ui/templates/ui/car_detail.html:1806
+#, fuzzy
+#| msgid "Last Updated"
+msgid "Shared Access Updated"
+msgstr "Viimati uuendatud"
+
+#: ui/templates/ui/car_detail.html:1806
+msgid "Please refresh the page"
+msgstr ""
+
+#: ui/templates/ui/car_detail.html:2096
 msgid "Cannot add a new waypoint"
 msgstr "Uut teekonnapunkti ei saa lisada"
 
-#: ui/templates/ui/car_detail.html:2018
+#: ui/templates/ui/car_detail.html:2096
 msgid "Maximum number of waypoints reached"
 msgstr "Maksimaalne teekonnapunktide arv on saavutatud"
 
-#: ui/templates/ui/car_detail.html:2051
+#: ui/templates/ui/car_detail.html:2129
 msgid "Waypoint"
 msgstr "Teekonnapunkt"
 
-#: ui/templates/ui/car_detail.html:2117 ui/templates/ui/car_detail.html:2126
-#: ui/templates/ui/car_detail.html:2127
+#: ui/templates/ui/car_detail.html:2195 ui/templates/ui/car_detail.html:2204
+#: ui/templates/ui/car_detail.html:2205
 msgid "Error saving the route plan"
 msgstr "Marsruudiplaani salvestamisel tekkis viga"
 
-#: ui/templates/ui/car_detail.html:2119
+#: ui/templates/ui/car_detail.html:2197
 msgid "Route plan saved!"
 msgstr "Marsruudiplaan salvestatud!"
 
-#: ui/templates/ui/car_detail.html:2155
+#: ui/templates/ui/car_detail.html:2233
 msgid "Cannot add new route plan"
 msgstr "Uut marsruudiplaani ei saa lisada"
 
-#: ui/templates/ui/car_detail.html:2155
+#: ui/templates/ui/car_detail.html:2233
 msgid "You have too many route plans, please delete one and try again."
 msgstr ""
 "Teil on liiga palju marsruudiplaane, palun kustutage üks ja proovige uuesti."
 
-#: ui/templates/ui/car_detail.html:2225
+#: ui/templates/ui/car_detail.html:2303
 msgid "Are you sure you want to delete this route plan?"
 msgstr "Kas olete kindel, et soovite selle marsruudiplaani kustutada?"
 
-#: ui/templates/ui/car_detail.html:2238 ui/templates/ui/car_detail.html:2245
-#: ui/templates/ui/car_detail.html:2246
+#: ui/templates/ui/car_detail.html:2316 ui/templates/ui/car_detail.html:2323
+#: ui/templates/ui/car_detail.html:2324
 msgid "Error deleting the route plan"
 msgstr "Marsruudiplaani kustutamisel tekkis viga"
 
-#: ui/templates/ui/car_detail.html:2240
+#: ui/templates/ui/car_detail.html:2318
 msgid "Route plan removed!"
 msgstr "Marsruudiplaan eemaldatud!"
 
-#: ui/templates/ui/car_detail.html:2405 ui/templates/ui/car_detail.html:2413
-#: ui/templates/ui/car_detail.html:2414
+#: ui/templates/ui/car_detail.html:2482 ui/templates/ui/car_detail.html:2490
+#: ui/templates/ui/car_detail.html:2491
 msgid "Error saving CARWINGS settings"
 msgstr "Viga CARWINGSI seadete salvestamisel"
 
-#: ui/templates/ui/car_detail.html:2407
+#: ui/templates/ui/car_detail.html:2484
 msgid "CARWINGS settings saved!"
 msgstr "CARWINGSi seaded on salvestatud!"
 
-#: ui/templates/ui/car_detail.html:2420
+#: ui/templates/ui/car_detail.html:2497
 msgid "Add timer"
 msgstr "Lisa taimer"
 
-#: ui/templates/ui/car_detail.html:2571 ui/templates/ui/car_detail.html:2574
+#: ui/templates/ui/car_detail.html:2647 ui/templates/ui/car_detail.html:2650
 msgid "Missing field"
 msgstr "Puuduv väli"
 
-#: ui/templates/ui/car_detail.html:2571
+#: ui/templates/ui/car_detail.html:2647
 msgid "Please enter valid date for the timer"
 msgstr "Palun sisesta taimeri jaoks kehtiv kuupäev"
 
-#: ui/templates/ui/car_detail.html:2574
+#: ui/templates/ui/car_detail.html:2650
 msgid "Please select at least one weekday"
 msgstr "Palun vali vähemalt üks nädalapäev"
 
-#: ui/templates/ui/car_detail.html:2595 ui/templates/ui/car_detail.html:2603
-#: ui/templates/ui/car_detail.html:2604 ui/templates/ui/car_detail.html:2626
-#: ui/templates/ui/car_detail.html:2635 ui/templates/ui/car_detail.html:2636
+#: ui/templates/ui/car_detail.html:2671 ui/templates/ui/car_detail.html:2679
+#: ui/templates/ui/car_detail.html:2680 ui/templates/ui/car_detail.html:2702
+#: ui/templates/ui/car_detail.html:2711 ui/templates/ui/car_detail.html:2712
 msgid "Error saving the timer"
 msgstr "Taimeri salvestamisel tekkis viga"
 
-#: ui/templates/ui/car_detail.html:2597 ui/templates/ui/car_detail.html:2628
+#: ui/templates/ui/car_detail.html:2673 ui/templates/ui/car_detail.html:2704
 msgid "Timer saved!"
 msgstr "Taimer salvestatud!"
 
-#: ui/templates/ui/car_detail.html:2643
+#: ui/templates/ui/car_detail.html:2719
 msgid "Are you sure you want to delete this timer?"
 msgstr "Kas oled kindel, et soovid selle taimeri kustutada?"
 
-#: ui/templates/ui/car_detail.html:2652
+#: ui/templates/ui/car_detail.html:2728
 msgid "Timer removed!"
 msgstr "Taimer eemaldatud!"
 
-#: ui/templates/ui/car_detail.html:2655 ui/templates/ui/car_detail.html:2657
-#: ui/templates/ui/car_detail.html:2661 ui/templates/ui/car_detail.html:2662
+#: ui/templates/ui/car_detail.html:2731 ui/templates/ui/car_detail.html:2733
+#: ui/templates/ui/car_detail.html:2738 ui/templates/ui/car_detail.html:2739
 msgid "Error deleting the timer"
 msgstr "Viga taimeri kustutamisel"
 
@@ -2745,7 +2921,7 @@ msgstr "Viga taimeri kustutamisel"
 msgid "My cars"
 msgstr "Minu autod"
 
-#: ui/templates/ui/car_list.html:70
+#: ui/templates/ui/car_list.html:71
 msgid "No cars added."
 msgstr "Ühtegi autot pole lisatud."
 
@@ -2764,6 +2940,7 @@ msgstr ""
 
 #: ui/templates/ui/car_transfer.html:40
 #: ui/templates/ui/car_transfer_create.html:38
+#: ui/templates/ui/shared_access_grant.html:40
 msgid "VIN"
 msgstr ""
 
@@ -2801,6 +2978,7 @@ msgid "Copied"
 msgstr ""
 
 #: ui/templates/ui/car_transfer_create.html:48
+#: ui/templates/ui/shared_access_list.html:90
 msgid "Copy"
 msgstr ""
 
@@ -2950,10 +3128,11 @@ msgstr ""
 "autentimisrakendusele, on see ainus viis kontole tagasi pääseda. Seda ei "
 "näidata enam uuesti."
 
-#: ui/templates/ui/enroll_2fa_re.html:23 ui/templates/ui/setup/step0.html:72
-#: ui/templates/ui/snippets/security.html:59
-msgid "Continue"
-msgstr "Jätka"
+#: ui/templates/ui/enroll_2fa_re.html:21
+#, fuzzy
+#| msgid "Enter recovery code"
+msgid "I have saved my recovery code"
+msgstr "Sisesta taastekood"
 
 #: ui/templates/ui/ficosa/configuration.html:11
 msgid "Select a menu to get started"
@@ -3072,12 +3251,12 @@ msgid "Read at"
 msgstr "Loetud"
 
 #: ui/templates/ui/ficosa/veh_health.html:80
-#: ui/templates/ui/probeviewer/main.html:942
+#: ui/templates/ui/probeviewer/main.html:944
 msgid "ECU"
 msgstr "ECU"
 
 #: ui/templates/ui/ficosa/veh_health.html:81
-#: ui/templates/ui/probeviewer/main.html:943
+#: ui/templates/ui/probeviewer/main.html:945
 msgid "Code"
 msgstr "Kood"
 
@@ -3086,7 +3265,7 @@ msgid "Warning Light"
 msgstr "Hoiatustuli"
 
 #: ui/templates/ui/ficosa/veh_health.html:96
-#: ui/templates/ui/probeviewer/main.html:953
+#: ui/templates/ui/probeviewer/main.html:955
 msgid "No long trouble codes reported"
 msgstr "Pikki rikkekoode ei ole teatatud"
 
@@ -3140,97 +3319,91 @@ msgid "Get Started"
 msgstr "Alusta"
 
 #: ui/templates/ui/probeviewer/main.html:10
-#: ui/templates/ui/probeviewer/main.html:63
+#: ui/templates/ui/probeviewer/main.html:65
 #: ui/templates/ui/probeviewer/trip.html:10
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Vehicle data viewer"
 msgstr "Sõiduki andmete vaatur"
 
-#: ui/templates/ui/probeviewer/main.html:57
-#: ui/templates/ui/probeviewer/trip.html:16
-#: ui/templates/ui/signin_otp_re.html:18
-msgid "Back"
-msgstr "Tagasi"
-
-#: ui/templates/ui/probeviewer/main.html:102
+#: ui/templates/ui/probeviewer/main.html:104
 msgid "Latest"
 msgstr "Viimased"
 
-#: ui/templates/ui/probeviewer/main.html:103
+#: ui/templates/ui/probeviewer/main.html:105
 msgid "Lifetime statistics"
 msgstr "Eluaegne statistika"
 
-#: ui/templates/ui/probeviewer/main.html:104
+#: ui/templates/ui/probeviewer/main.html:106
 msgid "DOT-files"
 msgstr "DOT-failid"
 
-#: ui/templates/ui/probeviewer/main.html:105
-#: ui/templates/ui/probeviewer/main.html:367
+#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:369
 msgid "Trips"
 msgstr "Sõidud"
 
-#: ui/templates/ui/probeviewer/main.html:106
+#: ui/templates/ui/probeviewer/main.html:108
 msgid "Monthly statistics"
 msgstr "Kuu statistika"
 
-#: ui/templates/ui/probeviewer/main.html:107
+#: ui/templates/ui/probeviewer/main.html:109
 msgid "Location history"
 msgstr "Asukoha ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:108
+#: ui/templates/ui/probeviewer/main.html:110
 msgid "Charging history"
 msgstr "Laadimise ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:109
+#: ui/templates/ui/probeviewer/main.html:111
 msgid "Charges"
 msgstr "Laadimised"
 
-#: ui/templates/ui/probeviewer/main.html:110
+#: ui/templates/ui/probeviewer/main.html:112
 msgid "Excessive idling history"
 msgstr "Liigne tühikäigu ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:111
+#: ui/templates/ui/probeviewer/main.html:113
 msgid "Excessive A/C history"
 msgstr "Liigne kliimaseadme kasutamise ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:112
+#: ui/templates/ui/probeviewer/main.html:114
 msgid "ABS history"
 msgstr "ABS ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:113
+#: ui/templates/ui/probeviewer/main.html:115
 msgid "DTC history"
 msgstr "DTC ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:114
+#: ui/templates/ui/probeviewer/main.html:116
 msgid "MSN history"
 msgstr "MSN ajalugu"
 
-#: ui/templates/ui/probeviewer/main.html:130
+#: ui/templates/ui/probeviewer/main.html:132
 msgid "Phone contacts in memory"
 msgstr "Telefonikontaktid mälus"
 
-#: ui/templates/ui/probeviewer/main.html:131
+#: ui/templates/ui/probeviewer/main.html:133
 msgid "Locations saved in address book"
 msgstr "Aadressiraamatusse salvestatud asukohad"
 
-#: ui/templates/ui/probeviewer/main.html:135
-#: ui/templates/ui/probeviewer/main.html:169
+#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:171
 msgid "Telemetry configuration"
 msgstr "Telemeetria konfiguratsioon"
 
-#: ui/templates/ui/probeviewer/main.html:137
+#: ui/templates/ui/probeviewer/main.html:139
 msgid "Telemetry Configuration ID"
 msgstr "Telemeetria konfiguratsiooni ID"
 
-#: ui/templates/ui/probeviewer/main.html:139
+#: ui/templates/ui/probeviewer/main.html:141
 msgid "New Telemetry Configuration ID"
 msgstr "Uus telemeetria konfiguratsiooni ID"
 
-#: ui/templates/ui/probeviewer/main.html:142
+#: ui/templates/ui/probeviewer/main.html:144
 msgid "Configuration update status"
 msgstr "Konfiguratsiooni värskendamise olek"
 
-#: ui/templates/ui/probeviewer/main.html:145
+#: ui/templates/ui/probeviewer/main.html:147
 msgid ""
 "Please turn on the car for vehicle data auto-update or access a CARWINGS "
 "data channel to perform configuration update."
@@ -3238,133 +3411,133 @@ msgstr ""
 "Sõiduki andmete automaatseks värskendamiseks lülitage auto sisse või avage "
 "konfiguratsiooni värskendamiseks CARWINGSi andmekanal."
 
-#: ui/templates/ui/probeviewer/main.html:149
+#: ui/templates/ui/probeviewer/main.html:151
 msgid "Cancel update"
 msgstr "Tühista värskendus"
 
-#: ui/templates/ui/probeviewer/main.html:155
+#: ui/templates/ui/probeviewer/main.html:157
 msgid "New Telemetry Configuration"
 msgstr "Uus telemeetria konfiguratsioon"
 
-#: ui/templates/ui/probeviewer/main.html:163
+#: ui/templates/ui/probeviewer/main.html:165
 msgid "Update"
 msgstr "Värskendus"
 
-#: ui/templates/ui/probeviewer/main.html:170
+#: ui/templates/ui/probeviewer/main.html:172
 msgid "Telemetry configuration has moved to 'TCU Configuration' tab!"
 msgstr "Telemeetria seadistused on viidud vahekaardile „TCU seadistused“!"
 
-#: ui/templates/ui/probeviewer/main.html:177
-#: ui/templates/ui/probeviewer/main.html:205
+#: ui/templates/ui/probeviewer/main.html:179
+#: ui/templates/ui/probeviewer/main.html:207
 msgid "No vehicle data available"
 msgstr "Sõiduki andmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:190
+#: ui/templates/ui/probeviewer/main.html:192
 #: ui/templates/ui/probeviewer/trip.html:147
 msgid "A/C usage"
 msgstr "Kliimaseadme kasutus"
 
-#: ui/templates/ui/probeviewer/main.html:191
+#: ui/templates/ui/probeviewer/main.html:193
 msgid "Headlights usage"
 msgstr "Esitulede kasutus"
 
-#: ui/templates/ui/probeviewer/main.html:192
-#: ui/templates/ui/probeviewer/main.html:366
+#: ui/templates/ui/probeviewer/main.html:194
+#: ui/templates/ui/probeviewer/main.html:368
 #: ui/templates/ui/probeviewer/trip.html:32
 msgid "Average speed"
 msgstr "Keskmine kiirus"
 
-#: ui/templates/ui/probeviewer/main.html:193
+#: ui/templates/ui/probeviewer/main.html:195
 msgid "Energy regeneration"
 msgstr "Energia taastamine"
 
-#: ui/templates/ui/probeviewer/main.html:194
-#: ui/templates/ui/probeviewer/main.html:198
+#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:200
 msgid "Energy consumption"
 msgstr "Energiatarbimine"
 
-#: ui/templates/ui/probeviewer/main.html:195
+#: ui/templates/ui/probeviewer/main.html:197
 msgid "Runtime"
 msgstr "Tööaeg"
 
-#: ui/templates/ui/probeviewer/main.html:196
+#: ui/templates/ui/probeviewer/main.html:198
 msgid "Lifetime data mileage"
 msgstr "Eluaegne andmete läbisõit"
 
-#: ui/templates/ui/probeviewer/main.html:234
+#: ui/templates/ui/probeviewer/main.html:236
 msgid "Download CSV"
 msgstr "Laadi alla CSV-fail"
 
-#: ui/templates/ui/probeviewer/main.html:279
+#: ui/templates/ui/probeviewer/main.html:281
 msgid "No DOT data available"
 msgstr "DOT-andmed puuduvad"
 
-#: ui/templates/ui/probeviewer/main.html:280
+#: ui/templates/ui/probeviewer/main.html:282
 msgid "DOT data comes available on next startup after a trip."
 msgstr ""
 "DOT-andmed muutuvad kättesaadavaks järgmisel käivitamisel pärast reisi."
 
-#: ui/templates/ui/probeviewer/main.html:341
+#: ui/templates/ui/probeviewer/main.html:343
 msgid "No trip data available"
 msgstr "Sõiduandmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:364
+#: ui/templates/ui/probeviewer/main.html:366
 msgid "Driving distance"
 msgstr "Sõidukaugus"
 
-#: ui/templates/ui/probeviewer/main.html:365
+#: ui/templates/ui/probeviewer/main.html:367
 msgid "Driving time"
 msgstr "Sõiduaeg"
 
-#: ui/templates/ui/probeviewer/main.html:368
+#: ui/templates/ui/probeviewer/main.html:370
 #: ui/templates/ui/probeviewer/trip.html:195
 msgid "Regenerated energy"
 msgstr "Taastatud energia"
 
-#: ui/templates/ui/probeviewer/main.html:369
+#: ui/templates/ui/probeviewer/main.html:371
 msgid "Consumed energy"
 msgstr "Tarbitud energia"
 
-#: ui/templates/ui/probeviewer/main.html:372
+#: ui/templates/ui/probeviewer/main.html:374
 #: ui/templates/ui/probeviewer/trip.html:83
 #: ui/templates/ui/probeviewer/trip.html:89
 msgid "Average consumption"
 msgstr "Keskmine tarbimine"
 
-#: ui/templates/ui/probeviewer/main.html:379
+#: ui/templates/ui/probeviewer/main.html:381
 #: ui/templates/ui/probeviewer/trip.html:153
 msgid "Average acceleration"
 msgstr "Keskmine kiirendus"
 
-#: ui/templates/ui/probeviewer/main.html:418
+#: ui/templates/ui/probeviewer/main.html:420
 msgid "No monthly analytics available"
 msgstr "Kuu analüütika pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:419
+#: ui/templates/ui/probeviewer/main.html:421
 msgid "Monthly analytics information comes available at the end of the month."
 msgstr "Kuu analüütika info muutub kättesaadavaks kuu lõpus."
 
-#: ui/templates/ui/probeviewer/main.html:437
+#: ui/templates/ui/probeviewer/main.html:439
 msgid "Single Day"
 msgstr "Üksikpäev"
 
-#: ui/templates/ui/probeviewer/main.html:441
+#: ui/templates/ui/probeviewer/main.html:443
 msgid "Single Week"
 msgstr "Üks nädal"
 
-#: ui/templates/ui/probeviewer/main.html:445
+#: ui/templates/ui/probeviewer/main.html:447
 msgid "Single Month"
 msgstr "Üks kuu"
 
-#: ui/templates/ui/probeviewer/main.html:473
+#: ui/templates/ui/probeviewer/main.html:475
 msgid "Export to GPX"
 msgstr "Ekspordi GPX-vormingus"
 
-#: ui/templates/ui/probeviewer/main.html:480
+#: ui/templates/ui/probeviewer/main.html:482
 msgid "No location available"
 msgstr "Asukoht pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:481
+#: ui/templates/ui/probeviewer/main.html:483
 msgid ""
 "Location information comes available on next startup, if your current "
 "configuration allows it."
@@ -3372,91 +3545,91 @@ msgstr ""
 "Asukohateave on saadaval järgmisel käivitamisel, kui teie praegune "
 "konfiguratsioon seda lubab."
 
-#: ui/templates/ui/probeviewer/main.html:507
+#: ui/templates/ui/probeviewer/main.html:509
 msgid "State at start"
 msgstr "Seisund alguses"
 
-#: ui/templates/ui/probeviewer/main.html:508
+#: ui/templates/ui/probeviewer/main.html:510
 msgid "State at end"
 msgstr "Seisund lõpus"
 
-#: ui/templates/ui/probeviewer/main.html:509
-#: ui/templates/ui/probeviewer/main.html:582
+#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:584
 msgid "Charging type"
 msgstr "Laadimise tüüp"
 
-#: ui/templates/ui/probeviewer/main.html:510
+#: ui/templates/ui/probeviewer/main.html:512
 msgid "Charged energy"
 msgstr "Laaditud energia"
 
-#: ui/templates/ui/probeviewer/main.html:511
+#: ui/templates/ui/probeviewer/main.html:513
 msgid "Cell temp. (start)"
 msgstr "Raku temp. (algus)"
 
-#: ui/templates/ui/probeviewer/main.html:511
-#: ui/templates/ui/probeviewer/main.html:512
 #: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "avg/max/min"
 msgstr "keskmine/max/min"
 
-#: ui/templates/ui/probeviewer/main.html:512
+#: ui/templates/ui/probeviewer/main.html:514
 msgid "Cell temp. (end)"
 msgstr "Raku temp. (lõpp)"
 
-#: ui/templates/ui/probeviewer/main.html:513
+#: ui/templates/ui/probeviewer/main.html:515
 msgid "Cell volt. (start)"
 msgstr "Raku pinge (algus)"
 
-#: ui/templates/ui/probeviewer/main.html:514
+#: ui/templates/ui/probeviewer/main.html:516
 msgid "Charges while ign. off"
 msgstr "Laadimised süüte väljalülitamisel"
 
-#: ui/templates/ui/probeviewer/main.html:554
+#: ui/templates/ui/probeviewer/main.html:556
 msgid "No charging history available"
 msgstr "Laadimise ajalugu pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:555
+#: ui/templates/ui/probeviewer/main.html:557
 msgid ""
 "Charging history may become available on next startup after the charging."
 msgstr ""
 "Laadimise ajalugu võib muutuda kättesaadavaks järgmisel käivitamisel pärast "
 "laadimist."
 
-#: ui/templates/ui/probeviewer/main.html:581
+#: ui/templates/ui/probeviewer/main.html:583
 msgid "Charge count"
 msgstr "Laadimiste arv"
 
-#: ui/templates/ui/probeviewer/main.html:622
+#: ui/templates/ui/probeviewer/main.html:624
 msgid "No charge data available"
 msgstr "Laadimisandmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:623
+#: ui/templates/ui/probeviewer/main.html:625
 msgid "Charging data may become available on next startup after the charging."
 msgstr ""
 "Laadimisandmed võivad muutuda kättesaadavaks järgmisel käivitamisel pärast "
 "laadimist."
 
-#: ui/templates/ui/probeviewer/main.html:646
+#: ui/templates/ui/probeviewer/main.html:648
 msgid "Operation time"
 msgstr "Tööaeg"
 
-#: ui/templates/ui/probeviewer/main.html:647
+#: ui/templates/ui/probeviewer/main.html:649
 msgid "Vehicle speed at start"
 msgstr "Sõiduki kiirus alguses"
 
-#: ui/templates/ui/probeviewer/main.html:648
+#: ui/templates/ui/probeviewer/main.html:650
 msgid "Vehicle speed at end"
 msgstr "Sõiduki kiirus lõpus"
 
-#: ui/templates/ui/probeviewer/main.html:649
+#: ui/templates/ui/probeviewer/main.html:651
 msgid "Road type"
 msgstr "Tee tüüp"
 
-#: ui/templates/ui/probeviewer/main.html:689
+#: ui/templates/ui/probeviewer/main.html:691
 msgid "No ABS data available"
 msgstr "ABS andmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:690
+#: ui/templates/ui/probeviewer/main.html:692
 msgid ""
 "ABS data may become available on next startup if your vehicle configuration "
 "allows it."
@@ -3464,29 +3637,29 @@ msgstr ""
 "ABS andmed võivad muutuda kättesaadavaks järgmisel käivitamisel, kui sinu "
 "sõiduki konfiguratsioon seda võimaldab."
 
-#: ui/templates/ui/probeviewer/main.html:707
-#: ui/templates/ui/probeviewer/main.html:779
-#: ui/templates/ui/probeviewer/main.html:851
-#: ui/templates/ui/probeviewer/main.html:923
-#: ui/templates/ui/probeviewer/main.html:1016
+#: ui/templates/ui/probeviewer/main.html:709
+#: ui/templates/ui/probeviewer/main.html:781
+#: ui/templates/ui/probeviewer/main.html:853
+#: ui/templates/ui/probeviewer/main.html:925
+#: ui/templates/ui/probeviewer/main.html:1018
 msgid "Date and time"
 msgstr "Kuupäev ja kellaaeg"
 
-#: ui/templates/ui/probeviewer/main.html:710
-#: ui/templates/ui/probeviewer/main.html:854
+#: ui/templates/ui/probeviewer/main.html:712
+#: ui/templates/ui/probeviewer/main.html:856
 #: ui/templates/ui/probeviewer/trip.html:45
 msgid "Duration"
 msgstr "Kestus"
 
-#: ui/templates/ui/probeviewer/main.html:762
-#: ui/templates/ui/probeviewer/main.html:834
-#: ui/templates/ui/probeviewer/main.html:906
+#: ui/templates/ui/probeviewer/main.html:764
+#: ui/templates/ui/probeviewer/main.html:836
+#: ui/templates/ui/probeviewer/main.html:908
 msgid "No idling data available"
 msgstr "Tühikäigu andmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:763
-#: ui/templates/ui/probeviewer/main.html:835
-#: ui/templates/ui/probeviewer/main.html:907
+#: ui/templates/ui/probeviewer/main.html:765
+#: ui/templates/ui/probeviewer/main.html:837
+#: ui/templates/ui/probeviewer/main.html:909
 msgid ""
 "Idling data may become available on next startup if your vehicle "
 "configuration allows it."
@@ -3494,20 +3667,20 @@ msgstr ""
 "Tühikäigu andmed võivad muutuda kättesaadavaks järgmisel käivitamisel, kui "
 "sinu sõiduki konfiguratsioon seda võimaldab."
 
-#: ui/templates/ui/probeviewer/main.html:782
+#: ui/templates/ui/probeviewer/main.html:784
 msgid "Consumption"
 msgstr "Tarbimine"
 
-#: ui/templates/ui/probeviewer/main.html:926
-#: ui/templates/ui/probeviewer/main.html:1019
+#: ui/templates/ui/probeviewer/main.html:928
+#: ui/templates/ui/probeviewer/main.html:1021
 msgid "Data"
 msgstr "Andmed"
 
-#: ui/templates/ui/probeviewer/main.html:999
+#: ui/templates/ui/probeviewer/main.html:1001
 msgid "No DTC data available"
 msgstr "DTC andmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:1000
+#: ui/templates/ui/probeviewer/main.html:1002
 msgid ""
 "DTC data may become available on next startup if your vehicle has active DTC "
 "trouble code."
@@ -3515,27 +3688,27 @@ msgstr ""
 "DTC andmed võivad muutuda kättesaadavaks järgmisel käivitamisel, kui sinu "
 "sõidukil on aktiivne DTC veakood."
 
-#: ui/templates/ui/probeviewer/main.html:1071
+#: ui/templates/ui/probeviewer/main.html:1073
 msgid "No MSN data available"
 msgstr "MSN andmed pole saadaval"
 
-#: ui/templates/ui/probeviewer/main.html:1072
+#: ui/templates/ui/probeviewer/main.html:1074
 msgid "MSN data may become available on next startup."
 msgstr "MSN andmed võivad muutuda kättesaadavaks järgmisel käivitamisel."
 
-#: ui/templates/ui/probeviewer/main.html:1280
-#: ui/templates/ui/probeviewer/main.html:1281
-#: ui/templates/ui/probeviewer/main.html:1353
+#: ui/templates/ui/probeviewer/main.html:1282
+#: ui/templates/ui/probeviewer/main.html:1283
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "Error loading DOT file"
 msgstr "Viga DOT-faili laadimisel"
 
-#: ui/templates/ui/probeviewer/main.html:1353
+#: ui/templates/ui/probeviewer/main.html:1355
 msgid "No usable GPS points found in this file."
 msgstr "Sellest failist ei leitud kasutatavaid GPS-punkte."
 
-#: ui/templates/ui/probeviewer/main.html:1483
-#: ui/templates/ui/probeviewer/main.html:1487
-#: ui/templates/ui/probeviewer/main.html:1488
+#: ui/templates/ui/probeviewer/main.html:1485
+#: ui/templates/ui/probeviewer/main.html:1489
+#: ui/templates/ui/probeviewer/main.html:1490
 msgid "Error loading location history"
 msgstr "Asukohaajaloo laadimisel tekkis viga"
 
@@ -3867,6 +4040,11 @@ msgstr "TCU seade"
 msgid "No car models available."
 msgstr "Ühtegi automudelit ei ole saadaval."
 
+#: ui/templates/ui/setup/step0.html:72
+#: ui/templates/ui/snippets/security.html:59
+msgid "Continue"
+msgstr "Jätka"
+
 #: ui/templates/ui/setup/step1.html:4 ui/templates/ui/setup/step2.html:4
 #: ui/templates/ui/setup/step3.html:4 ui/templates/ui/setup/step4.html:4
 #: ui/templates/ui/setup/step5.html:4 ui/templates/ui/setup/stepbase.html:4
@@ -3996,6 +4174,99 @@ msgstr ""
 msgid "Finish"
 msgstr "Lõpeta"
 
+#: ui/templates/ui/shared_access_confirm_delete.html:3
+#: ui/templates/ui/shared_access_confirm_delete.html:7
+msgid "Delete shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:10
+#, python-format
+msgid "<strong>%(name)s</strong> will lose access to %(car)s."
+msgstr ""
+
+#: ui/templates/ui/shared_access_confirm_delete.html:12
+#, python-format
+msgid "This pending invitation for %(car)s will stop working."
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+msgid "Edit shared access"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:3
+#: ui/templates/ui/shared_access_form.html:7
+#: ui/templates/ui/shared_access_list.html:22
+#, fuzzy
+#| msgid "Destination point"
+msgid "New invitation"
+msgstr "Sihtkoht"
+
+#: ui/templates/ui/shared_access_form.html:30
+msgid "NOTE: basic read-only vehicle information is granted automatically"
+msgstr ""
+
+#: ui/templates/ui/shared_access_form.html:34
+#, fuzzy
+msgid "Create invitation"
+msgstr "Laadimise teatis"
+
+#: ui/templates/ui/shared_access_grant.html:31
+#, python-format
+msgid ""
+"<strong>%(owner)s</strong> has invited you to share access to their car."
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:45
+msgid "You get access to:"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:49
+#, fuzzy
+#| msgid "Success"
+msgid "Full access"
+msgstr "Õnnestus"
+
+#: ui/templates/ui/shared_access_grant.html:51
+#: ui/templates/ui/shared_access_list.html:79
+msgid "Vehicle status and information"
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:59
+#, python-format
+msgid "Shared access ends on %(expires)s."
+msgstr ""
+
+#: ui/templates/ui/shared_access_grant.html:64
+msgid "Accept"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:52
+msgid "Pending invitation"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:54
+msgid "Expired"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:56
+msgid "Scheduled"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:58
+#, fuzzy
+#| msgid "Activate"
+msgid "Active"
+msgstr "Aktiveeri"
+
+#: ui/templates/ui/shared_access_list.html:77
+msgid "Full access (administrator)"
+msgstr ""
+
+#: ui/templates/ui/shared_access_list.html:96
+msgid "This car is not shared with anyone yet."
+msgstr ""
+
 #: ui/templates/ui/signin.html:10
 msgid "Enter username"
 msgstr "Sisesta kasutajanimi"
@@ -4113,27 +4384,27 @@ msgstr "Ekspordi"
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: ui/views.py:58
+#: ui/views.py:62
 msgid "TCU setup"
 msgstr "TCU seadistamine"
 
-#: ui/views.py:59
+#: ui/views.py:63
 msgid "TCU identifiers"
 msgstr "TCU identifikaatorid"
 
-#: ui/views.py:60
+#: ui/views.py:64
 msgid "Basic information"
 msgstr "Põhiinfo"
 
-#: ui/views.py:61
+#: ui/views.py:65
 msgid "SMS configuration"
 msgstr "SMS konfiguratsioon"
 
-#: ui/views.py:62
+#: ui/views.py:66
 msgid "Car added"
 msgstr "Auto lisatud"
 
-#: ui/views.py:131 ui/views.py:258
+#: ui/views.py:135 ui/views.py:262
 msgid ""
 "It is recommended to enable 2FA for enhanced security. Please do so by "
 "clicking your username, on top right corner."
@@ -4142,19 +4413,19 @@ msgstr ""
 "tagamiseks. Palun tee seda, klikkides oma kasutajanimele üleval paremas "
 "nurgas."
 
-#: ui/views.py:147
+#: ui/views.py:151
 msgid "Account successfully updated!"
 msgstr "Konto edukalt uuendatud!"
 
-#: ui/views.py:150 ui/views.py:833
+#: ui/views.py:154 ui/views.py:893
 msgid "Please fill the form correctly and try again."
 msgstr "Palun täida vorm korrektselt ja proovi uuesti."
 
-#: ui/views.py:226
+#: ui/views.py:230
 msgid "Command Pin successfully changed"
 msgstr "Juhtviigu asendamine õnnestus"
 
-#: ui/views.py:271
+#: ui/views.py:288
 msgid ""
 "Transfer link not found! It may have expired, or the transfer is already "
 "completed."
@@ -4162,60 +4433,73 @@ msgstr ""
 "Ülekandelinki ei leitud! See võib olla aegunud või ülekanne on juba "
 "lõpetatud."
 
-#: ui/views.py:275
+#: ui/views.py:292
 msgid ""
 "This link was sent to a different email address. Sign in with the account "
 "that uses that address."
 msgstr ""
 
-#: ui/views.py:282
+#: ui/views.py:299
 #, python-format
 msgid ""
 "You now own %(car)s. To let the car connect, sign in on its navigation unit "
 "with your CARWINGS username and password."
 msgstr ""
 
-#: ui/views.py:284
+#: ui/views.py:301
 #, python-format
 msgid "You now own %(car)s."
 msgstr ""
 
-#: ui/views.py:305
+#: ui/views.py:320
+#, python-format
+msgid "You now have access to %(car)s."
+msgstr ""
+
+#: ui/views.py:322
+msgid "Access cannot be granted."
+msgstr ""
+
+#: ui/views.py:351
 #, fuzzy
 #| msgid "Transfer was successful!"
 msgid "The transfer link was cancelled."
 msgstr "Ülekanne õnnestus!"
 
-#: ui/views.py:311
+#: ui/views.py:357
 msgid "This is your own email address. Enter the new owner's address."
 msgstr ""
 
-#: ui/views.py:317
+#: ui/views.py:363
 #, python-format
 msgid "Transfer link created for %(email)s."
 msgstr ""
 
-#: ui/views.py:374
+#: ui/views.py:424
 msgid "Successfully saved settings."
 msgstr "Seaded edukalt salvestatud."
 
-#: ui/views.py:376 ui/views.py:707 ui/views.py:727
+#: ui/views.py:426 ui/views.py:767 ui/views.py:787
 msgid "Please fill the form correctly"
 msgstr "Palun täida vorm korrektselt"
 
-#: ui/views.py:379 ui/views.py:763
+#: ui/views.py:429 ui/views.py:823
 msgid "Please fill all necessary fields and try again."
 msgstr "Palun täida kõik vajalikud väljad ja proovi uuesti."
 
-#: ui/views.py:383
+#: ui/views.py:432
+msgid "Insufficient permissions."
+msgstr ""
+
+#: ui/views.py:435
 msgid "Waiting for first connection.."
 msgstr "Ootan esimest ühendust..."
 
-#: ui/views.py:433
+#: ui/views.py:493
 msgid "Sign-up is not enabled on this instance"
 msgstr "Registreerumine pole selles eksemplaris lubatud"
 
-#: ui/views.py:453
+#: ui/views.py:513
 msgid ""
 "Your current timezone is UTC. Please set your local timezone in account "
 "settings."
@@ -4223,56 +4507,68 @@ msgstr ""
 "Teie praegune ajavöönd on UTC. Palun määrake oma kohalik ajavöönd konto "
 "seadetes."
 
-#: ui/views.py:479
+#: ui/views.py:539
 msgid "Invalid username or password."
 msgstr "Vale kasutajanimi või parool."
 
-#: ui/views.py:497 ui/views.py:523
+#: ui/views.py:557 ui/views.py:583
 msgid "2FA Authentication is not enabled!"
 msgstr "Kaheastmeline autentimine (2FA) ei ole lubatud!"
 
-#: ui/views.py:529
+#: ui/views.py:589
 msgid "2FA was reset, please setup again in account settings."
 msgstr ""
 "Kaheastmeline autentimine (2FA) lähtestati, palun seadista see uuesti konto "
 "seadetes."
 
-#: ui/views.py:540
+#: ui/views.py:600
 msgid "2FA is already enabled."
 msgstr "Kaheastmeline autentimine (2FA) on juba lubatud."
 
-#: ui/views.py:594
+#: ui/views.py:654
 msgid "2FA was disabled successfully!"
 msgstr "Kaheastmeline autentimine (2FA) lülitati edukalt välja!"
 
-#: ui/views.py:602
+#: ui/views.py:662
 msgid "Command PIN is strictly enforced on this server, it cannot be disabled."
 msgstr ""
 "Käsu PIN on sellel serveril rangelt nõutud, seda ei saa välja lülitada."
 
-#: ui/views.py:606
+#: ui/views.py:666
 msgid "Command PIN was disabled successfully!"
 msgstr "Käsu PIN-kood on edukalt keelatud!"
 
-#: ui/views.py:694
+#: ui/views.py:754
 msgid "Car is already added. Please remove and try again."
 msgstr "Auto on juba lisatud. Palun eemalda ja proovi uuesti."
 
-#: ui/views.py:744
+#: ui/views.py:804
 msgid "Please select a provider for SMS."
 msgstr "Palun vali SMS-teenuse pakkuja."
 
-#: ui/views.py:816
+#: ui/views.py:876
 msgid "This function is not available for TCU Model"
 msgstr "This function is not available for TCU Model"
 
-#: ui/views.py:825
+#: ui/views.py:885
 msgid "Update requested! Update will occur on next boot."
 msgstr "Värskendust taotletud! Värskendus toimub järgmisel käivitamisel."
 
-#: ui/views.py:831
+#: ui/views.py:891
 msgid "Update request cancelled!"
 msgstr "Värskendustaotlus tühistatud!"
+
+#: ui/views.py:1065
+msgid "Invitation created. Copy the link and send it to the user."
+msgstr ""
+
+#: ui/views.py:1078
+msgid "Shared access removed."
+msgstr ""
+
+#: ui/views.py:1096
+msgid "Shared access updated."
+msgstr ""
 
 msgid "Tools"
 msgstr "Tööriistad"
@@ -4328,9 +4624,6 @@ msgstr "Suund"
 
 msgid "Result"
 msgstr "Tulemus"
-
-msgid "Version"
-msgstr "Versioon"
 
 msgid "OpenCARWINGS"
 msgstr "OpenCARWINGS"

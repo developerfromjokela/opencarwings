@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% translate "Hi!" %}
+
+{% blocktranslate with car=car.nickname vin=car.vin %}We're letting you know, that a new shared access invitation was created for vehicle "{{ car }}" (VIN {{ vin }}).{% endblocktranslate %}
+
+{% blocktranslate %}If you didn't create this invitation, please take immediate action to secure your account, such as changing your password and enabling two-factor authentication.{% endblocktranslate %}
+
+{% translate "Sincerely," %}
+OpenCARWINGS
+{% endautoescape %}

@@ -8,158 +8,162 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-21 22:38+0000\n"
-"PO-Revision-Date: 2026-10-22 02:09+0300\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-11-30 11:49+0000\n"
+"Last-Translator: Axel Albrecht <axelalbrecht@gmx.net>\n"
+"Language-Team: Dutch <https://i18n.viaaq.eu/projects/opencarwings-server/"
+"server/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Weblate 2026.11.1\n"
 
 #: api/serializers.py:41 ui/forms.py:56
 msgid "PIN codes do not match."
-msgstr ""
+msgstr "De pincodes komen niet overeen."
 
 #: api/views.py:102
 msgid "Too many timer commands, please delete one and try again"
-msgstr ""
+msgstr "Te veel timeropdrachten. Verwijder er één en probeer het opnieuw."
 
 #: api/views.py:374 api/views.py:422
 msgid "Invalid PIN, please try again"
-msgstr ""
+msgstr "Ongeldige pincode. Probeer het opnieuw"
 
 #: api/views.py:377
 msgid "Invalid OTP, please try again"
-msgstr ""
+msgstr "Ongeldige eenmalige verificatiecode. Probeer het opnieuw."
 
 #: api/views.py:420
 msgid "Command PIN is not set up, please set up and try again"
 msgstr ""
+"De opdracht-pincode is niet ingesteld. Stel deze in en probeer het opnieuw"
 
 #: api/views.py:435 tculink/coordinators/continental2012.py:25
 #: tculink/coordinators/ficosa2016.py:134
 msgid "Failed to send SMS message to TCU. Please try again in a moment."
 msgstr ""
+"Het verzenden van een sms naar de TCU is mislukt. Probeer het zo meteen "
+"opnieuw"
 
 #: db/admin.py:93 ui/templates/ui/car_transfer_create.html:47
 msgid "Transfer link"
-msgstr ""
+msgstr "Overdrachtslink"
 
 #: db/models.py:27
 msgid "Charge stop"
-msgstr ""
+msgstr "Laden stoppen"
 
 #: db/models.py:28 db/models.py:37 db/models.py:62 db/models.py:63
 msgid "Charge start"
-msgstr ""
+msgstr "Laden starten"
 
 #: db/models.py:29
 msgid "Charge cable reminder"
-msgstr ""
+msgstr "Herinnering laadkabel"
 
 #: db/models.py:30 db/models.py:64
 msgid "A/C on"
-msgstr ""
+msgstr "Airconditioning inschakelen"
 
 #: db/models.py:31 db/models.py:65
 msgid "A/C off"
-msgstr ""
+msgstr "Airconditioning uitschakelen"
 
 #: db/models.py:32
 msgid "Configuration read"
-msgstr ""
+msgstr "Configuratie uitlezen"
 
 #: db/models.py:33
 msgid "A/C auto off"
-msgstr ""
+msgstr "Airconditioning automatisch uitschakelen"
 
 #: db/models.py:34
 msgid "Quick charge stop"
-msgstr ""
+msgstr "Snelladen stoppen"
 
 #: db/models.py:35
 msgid "Battery heater start"
-msgstr ""
+msgstr "Accuverwarming starten"
 
 #: db/models.py:36
 msgid "Battery heater stop"
-msgstr ""
+msgstr "Accuverwarming stoppen"
 
 #: db/models.py:38 db/models.py:67
 msgid "Door unlock"
-msgstr ""
+msgstr "Deuren ontgrendelen"
 
 #: db/models.py:39 db/models.py:68
 msgid "Door lock"
-msgstr ""
+msgstr "Deuren vergrendelen"
 
 #: db/models.py:40 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
 msgid "Horn & Light"
-msgstr ""
+msgstr "Claxon en verlichting"
 
 #: db/models.py:41
 msgid "Stop Horn & Light"
-msgstr ""
+msgstr "Claxon en verlichting stoppen"
 
 #: db/models.py:42 db/models.py:73
 msgid "Remote Start"
-msgstr ""
+msgstr "Op afstand starten"
 
 #: db/models.py:43 db/models.py:74
 msgid "Remote Stop"
-msgstr ""
+msgstr "Op afstand stoppen"
 
 #: db/models.py:44
 msgid "Configuration Updated"
-msgstr ""
+msgstr "Configuratie bijgewerkt"
 
 #: db/models.py:45
 msgid "Received new data"
-msgstr ""
+msgstr "Nieuwe gegevens ontvangen"
 
 #: db/models.py:46
 msgid "Burglar alert"
-msgstr ""
+msgstr "Inbraakalarm"
 
 #: db/models.py:47 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
-msgstr ""
+msgstr "Sleepwaarschuwing"
 
 #: db/models.py:48 db/models.py:76
 msgid "End Battery Lease Contract"
-msgstr ""
+msgstr "Batterijleasecontract beëindigen"
 
 #: db/models.py:49
 msgid "TCU Configuration error"
-msgstr ""
+msgstr "TCU-configuratiefout"
 
 #: db/models.py:50
 msgid "Remote Start/Stop error"
-msgstr ""
+msgstr "Fout bij starten of stoppen op afstand"
 
 #: db/models.py:51
 msgid "Horn & Light error"
-msgstr ""
+msgstr "Fout met claxon en verlichting"
 
 #: db/models.py:52
 msgid "Door Lock/Unlock error"
-msgstr ""
+msgstr "Fout bij vergrendelen of ontgrendelen van de deuren"
 
 #: db/models.py:53
 msgid "Charge error"
-msgstr ""
+msgstr "Laadfout"
 
 #: db/models.py:54
 msgid "A/C error"
-msgstr ""
+msgstr "Fout in de airconditioning"
 
 #: db/models.py:55
 msgid "Command timeout"
-msgstr ""
+msgstr "Time-out van opdracht"
 
 #: db/models.py:56 db/models.py:84 ui/templates/ui/account.html:15
 #: ui/templates/ui/car_detail.html:72 ui/templates/ui/car_list.html:18
@@ -174,43 +178,43 @@ msgstr ""
 #: ui/templates/ui/setup/step2.html:13 ui/templates/ui/setup/step3.html:13
 #: ui/templates/ui/setup/step4.html:13
 msgid "Error"
-msgstr ""
+msgstr "Fout"
 
 #: db/models.py:60 db/models.py:140
 msgid "No command"
-msgstr ""
+msgstr "Geen opdracht"
 
 #: db/models.py:61
 msgid "Refresh data"
-msgstr ""
+msgstr "Gegevens vernieuwen"
 
 #: db/models.py:66
 msgid "Read configuration"
-msgstr ""
+msgstr "Configuratie uitlezen"
 
 #: db/models.py:69
 msgid "Horn"
-msgstr ""
+msgstr "Claxon"
 
 #: db/models.py:70
 msgid "Lights"
-msgstr ""
+msgstr "Verlichting"
 
 #: db/models.py:71 tculink/gdc_proto/ficosa/utils.py:94
 msgid "Horn & Lights"
-msgstr ""
+msgstr "Claxon en verlichting"
 
 #: db/models.py:72
 msgid "Stop Horn & light"
-msgstr ""
+msgstr "Claxon en verlichting stoppen"
 
 #: db/models.py:75
 msgid "Configuration Request"
-msgstr ""
+msgstr "Configuratieverzoek"
 
 #: db/models.py:82
 msgid "Waiting"
-msgstr ""
+msgstr "Bezig met wachten"
 
 #: db/models.py:83 db/models.py:142 ui/templates/ui/account.html:14
 #: ui/templates/ui/car_detail.html:71 ui/templates/ui/car_list.html:17
@@ -226,262 +230,283 @@ msgstr ""
 #: ui/templates/ui/setup/step2.html:12 ui/templates/ui/setup/step3.html:12
 #: ui/templates/ui/setup/step4.html:12
 msgid "Success"
-msgstr ""
+msgstr "Geslaagd"
 
 #: db/models.py:85
 msgid "Timeout"
-msgstr ""
+msgstr "Time-out"
 
 #: db/models.py:86
 msgid "Await response"
-msgstr ""
+msgstr "Wachten op antwoord"
 
 #: db/models.py:90
 msgid "Park"
-msgstr ""
+msgstr "Parkeren"
 
 #: db/models.py:91 ui/templates/ui/car_detail.html:1415
 msgid "Drive"
-msgstr ""
+msgstr "Vooruit"
 
 #: db/models.py:92 ui/templates/ui/car_detail.html:1415
 msgid "Reverse"
-msgstr ""
+msgstr "Achteruit"
 
 #: db/models.py:96 db/models.py:106
 msgid "Never"
-msgstr ""
+msgstr "Nooit"
 
 #: db/models.py:97 db/models.py:110
 msgid "Every 30 minutes"
-msgstr ""
+msgstr "Elke 30 minuten"
 
 #: db/models.py:98 db/models.py:111
 msgid "Every 45 minutes"
-msgstr ""
+msgstr "Elke 45 minuten"
 
 #: db/models.py:99 db/models.py:112
 msgid "Every hour"
-msgstr ""
+msgstr "Elk uur"
 
 #: db/models.py:100 db/models.py:113
 msgid "Every three hours"
-msgstr ""
+msgstr "Elke 3 uur"
 
 #: db/models.py:101 db/models.py:114
 msgid "Every 12 hours"
-msgstr ""
+msgstr "Elke 12 uur"
 
 #: db/models.py:102 db/models.py:115
 msgid "Every day"
-msgstr ""
+msgstr "Elke dag"
 
 #: db/models.py:107
 msgid "Every 5 minutes"
-msgstr ""
+msgstr "Elke 5 minuten"
 
 #: db/models.py:108
 msgid "Every 10 minutes"
-msgstr ""
+msgstr "Elke 10 minuten"
 
 #: db/models.py:109
 msgid "Every 15 minutes"
-msgstr ""
+msgstr "Elke 15 minuten"
 
 #: db/models.py:135
 msgid "Slow charge"
-msgstr ""
+msgstr "Langzaam laden"
 
 #: db/models.py:136
 msgid "Quick charge"
-msgstr ""
+msgstr "Snel laden"
 
 #: db/models.py:141
 msgid "Pending"
-msgstr ""
+msgstr "In behandeling"
 
 #: db/models.py:143
 msgid "Failure"
-msgstr ""
+msgstr "Mislukt"
 
 #: db/models.py:144
 msgid "Rejected"
-msgstr ""
+msgstr "Afgewezen"
 
 #: db/models.py:154
 msgid "Continental 2012-2015"
-msgstr ""
+msgstr "Continental 2012-2015"
 
 #: db/models.py:155
 msgid "Ficosa 2016-2019"
-msgstr ""
+msgstr "Ficosa 2016-2019"
 
 #: db/models.py:166
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
 msgstr ""
+"Voer een geldige gebruikersnaam in. Alleen niet-geaccentueerde kleine "
+"letters a-z, hoofdletters A-Z, cijfers en de tekens punt (.), koppelteken "
+"(-) en liggend streepje (_) zijn toegestaan"
 
 #: db/models.py:174
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
 msgstr ""
+"Voer een geldig TCU-wachtwoord in. Alleen niet-geaccentueerde kleine letters "
+"a-z, hoofdletters A-Z, cijfers en de tekens =, -, _, +, @, #, ?, en ! zijn "
+"toegestaan"
 
 #: db/models.py:198
 msgid "username"
-msgstr ""
+msgstr "Gebruikersnaam"
 
 #: db/models.py:202
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
 msgstr ""
+"Verplicht. Maximaal 16 tekens. Alleen letters, cijfers en de tekens punt (.)"
+", koppelteken (-) en liggend streepje (_) zijn toegestaan"
 
 #: db/models.py:206
 msgid "A user with that username already exists."
-msgstr ""
+msgstr "Er bestaat al een gebruiker met deze gebruikersnaam"
 
 #: db/models.py:401
 msgid "created"
-msgstr ""
+msgstr "Aangemaakt"
 
 #: db/models.py:402
 msgid "expires"
-msgstr ""
+msgstr "Verloopt"
 
 #: db/models.py:403
 msgid "car"
-msgstr ""
+msgstr "Auto"
 
 #: db/models.py:404
 msgid "transfer code"
-msgstr ""
+msgstr "Overdrachtscode"
 
 #: db/models.py:405
 msgid "recipient email"
-msgstr ""
+msgstr "E-mailadres ontvanger"
 
 #: db/models.py:405
 msgid ""
 "The transfer link is sent to this address. Only an account with this email "
 "can claim the car."
 msgstr ""
+"De overdrachtslink wordt naar dit adres verzonden. Alleen een account met "
+"dit e-mailadres kan de auto overnemen."
 
 #: db/models.py:406
 msgid "keep history"
-msgstr ""
+msgstr "Geschiedenis behouden"
 
 #: db/models.py:406
 msgid ""
 "Keep the previous owner's alerts, trips, charges, vehicle data, saved "
 "locations, routes and timers on the car."
 msgstr ""
+"Bewaar de meldingen, ritten, laadsessies, voertuiggegevens, opgeslagen "
+"locaties, routes en timers van de vorige eigenaar bij de auto."
 
 #: db/models.py:407
 msgid "previous owner"
-msgstr ""
+msgstr "Vorige eigenaar"
 
 #: db/models.py:410
 #, python-format
 msgid "%(car)s to %(email)s"
-msgstr ""
+msgstr "%(car)s overdragen aan %(email)s"
 
 #: db/models.py:433
 #, python-format
 msgid "%(user)s is transferring a car to you"
-msgstr ""
+msgstr "%(user)s draagt een auto aan je over"
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Not authenticated"
-msgstr ""
+msgstr "Niet aangemeld"
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Please authenticate to Car Wings before saving a favorite channel"
-msgstr ""
+msgstr "Meld je aan bij Car Wings voordat je een favoriet kanaal opslaat"
 
 #: tculink/carwings_proto/applications/dj.py:92
 msgid "Favorite channel added"
-msgstr ""
+msgstr "Favoriet kanaal toegevoegd"
 
 #: tculink/carwings_proto/applications/dj.py:92
 msgid "The channel has been added to favorites"
-msgstr ""
+msgstr "Het kanaal is toegevoegd aan je favorieten"
 
 #: tculink/carwings_proto/autodj/abrp.py:27
 #: tculink/carwings_proto/autodj/abrp.py:59
 #: tculink/carwings_proto/autodj/abrp.py:60
 msgid "No Destination"
-msgstr ""
+msgstr "Geen bestemming"
 
 #: tculink/carwings_proto/autodj/abrp.py:37
 msgid "No Destination Set"
-msgstr ""
+msgstr "Geen bestemming ingesteld"
 
 #: tculink/carwings_proto/autodj/abrp.py:39
 msgid ""
 "To calculate charging stops along your route, please set a destination in "
 "your navigation or send one from your phone."
 msgstr ""
+"Stel een bestemming in je navigatiesysteem in of verstuur er een vanaf je "
+"telefoon om laadstops langs je route te berekenen."
 
 #: tculink/carwings_proto/autodj/abrp.py:75
 msgid "Updating battery info"
-msgstr ""
+msgstr "Accugegevens bijwerken"
 
 #: tculink/carwings_proto/autodj/abrp.py:85
 #: tculink/carwings_proto/autodj/abrp.py:107
 #: tculink/carwings_proto/autodj/abrp.py:108
 msgid "Updating current battery information"
-msgstr ""
+msgstr "Huidige accugegevens bijwerken"
 
 #: tculink/carwings_proto/autodj/abrp.py:87
 msgid ""
 "Before planning the route, current battery information needs to be updated. "
 "Please wait while it is updated, and try again within 1 to 2 minutes."
 msgstr ""
+"Voordat de route kan worden gepland, moeten de actuele accugegevens worden "
+"bijgewerkt. Wacht tot dit is gebeurd en probeer het over 1 à 2 minuten "
+"opnieuw."
 
 #: tculink/carwings_proto/autodj/abrp.py:154
 #: tculink/carwings_proto/autodj/abrp.py:155
 msgid "ABRP Error"
-msgstr ""
+msgstr "ABRP-fout"
 
 #: tculink/carwings_proto/autodj/abrp.py:284
 msgid "Cannot update battery information. Please try again later."
 msgstr ""
+"De accugegevens kunnen niet worden bijgewerkt. Probeer het later opnieuw."
 
 #: tculink/carwings_proto/autodj/abrp.py:290
 msgid "My Location"
-msgstr ""
+msgstr "Mijn locatie"
 
 #: tculink/carwings_proto/autodj/abrp.py:295
 msgid "ABRP could not plan a route. Please try again later."
-msgstr ""
+msgstr "ABRP kon geen route plannen. Probeer het later opnieuw."
 
 #: tculink/carwings_proto/autodj/abrp.py:299
 msgid ""
 "Impossible plan to destination. There are not enough chargers along the "
 "route or your battery capacity is not enough. Proceed at your own risk."
 msgstr ""
+"Het is niet mogelijk een route naar deze bestemming te plannen. Er zijn "
+"onvoldoende laadstations langs de route of de accucapaciteit is niet "
+"toereikend. Vervolg de reis op eigen risico."
 
 #: tculink/carwings_proto/autodj/abrp.py:407
 #, python-brace-format
 msgid "Failed to communicate with {brand}. Please try again later."
-msgstr ""
+msgstr "Communicatie met {brand} mislukt. Probeer het later opnieuw."
 
 #: tculink/carwings_proto/autodj/handler.py:56
 #: tculink/carwings_proto/autodj/handler.py:57
 #: tculink/carwings_proto/autodj/opencarwings.py:173
 #: tculink/carwings_proto/autodj/opencarwings.py:174
 msgid "Info from OpenCARWINGS"
-msgstr ""
+msgstr "Informatie van OpenCARWINGS"
 
 #: tculink/carwings_proto/autodj/handler.py:105
 #: tculink/carwings_proto/autodj/handler.py:106
 msgid "Data Channel not available"
-msgstr ""
+msgstr "Datakanaal niet beschikbaar"
 
 #: tculink/carwings_proto/autodj/handler.py:124
 #: tculink/carwings_proto/autodj/handler.py:125
 msgid "Not authorized"
-msgstr ""
+msgstr "Geen toestemming"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:32
 msgid ""
@@ -493,6 +518,13 @@ msgid ""
 "\n"
 "Learn more about them on Git Hub and Open Car Wings website."
 msgstr ""
+"Tweede voertuig: Nissan LEAF 30 kWh. \n"
+"\n"
+"Dit voertuig is eveneens uitgerust met een vergelijkbare familie Ficosa-"
+"telematicabesturingseenheden. Het enige verschil betreft de ondersteunde "
+"netwerkgeneraties, die beperkt zijn tot 3G. \n"
+"\n"
+"Meer informatie vind je op GitHub en de website van Open Car Wings."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:574
 msgid ""
@@ -500,18 +532,26 @@ msgid ""
 "comfortable temperature before starting.  This allows the car to save energy "
 "whilst being driven."
 msgstr ""
+"Gebruik de klimaatregeling op afstand of de timer, zodat het interieur al op "
+"een aangename temperatuur is voordat je vertrekt.   Hierdoor verbruikt de "
+"auto tijdens het rijden minder energie."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:575
 msgid ""
 "Keep your car in the garage during winter times to keep the battery pack "
 "warm.  This will increase your range a bit, especially in colder climates."
 msgstr ""
+"Zet je auto in de winter in de garage om het accupakket warm te houden. Dit "
+"kan je actieradius iets vergroten, vooral in koude gebieden."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:576
 msgid ""
 "Use <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme> "
 "mode or B-mode when possible to increase your regenerative energy."
 msgstr ""
+"Gebruik <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">Eco</"
+"phoneme> Modus of B-Modus om meer energie terug te winnen via regeneratief "
+"remmen."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:577
 msgid ""
@@ -519,24 +559,34 @@ msgid ""
 "level.  Low tire pressure decreases rolling effect of the car and more "
 "energy is used on propulsion."
 msgstr ""
+"Controleer minstens één keer per maand de bandenspanning om ervoor te zorgen "
+"dat deze optimaal is.   Een te lage bandenspanning verhoogt de rolweerstand, "
+"waardoor de auto meer energie nodig heeft om vooruit te komen."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:578
 msgid ""
 "Plan your routes to include charging stations, especially on longer trips, "
 "to avoid range anxiety and ensure smooth travel."
 msgstr ""
+"Plan je routes met laadstations onderweg, vooral bij langere ritten. Zo "
+"voorkom je laadstress en verloopt je reis soepeler."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:579
 msgid ""
 "Avoid rapid acceleration and maintain a steady speed to maximize battery "
 "efficiency, as aggressive driving can significantly reduce your range."
 msgstr ""
+"Vermijd snel optrekken en houd een constante snelheid aan om het "
+"energieverbruik te beperken. Een sportieve rijstijl kan je actieradius "
+"aanzienlijk verkleinen."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:580
 msgid ""
 "Use the Nissan Leaf’s navigation system to find the most energy-efficient "
 "routes, which can help conserve battery power on unfamiliar roads."
 msgstr ""
+"Gebruik het navigatiesysteem van de Nissan Leaf om de meest energiezuinige "
+"routes te vinden. Zo bespaar je acculading op onbekende wegen."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:581
 msgid ""
@@ -544,18 +594,25 @@ msgid ""
 "while keeping your air conditioning on lower settings. Auxiliary heating "
 "elements consume less than car's air conditioning system."
 msgstr ""
+"Gebruik bij koud weer bij voorkeur de stoelverwarming en stuurverwarming en "
+"zet de klimaatregeling wat lager. Deze elektrische verwarmingselementen "
+"verbruiken minder energie dan het verwarmingssysteem van de auto."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:582
 msgid ""
 "Park in shaded areas during hot weather to keep the battery cool, as extreme "
 "heat can reduce battery efficiency and longevity."
 msgstr ""
+"Parkeer bij warm weer in de schaduw om de accu koel te houden. Extreme hitte "
+"kan de efficiëntie en levensduur van de accu verminderen."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:583
 msgid ""
 "Try to charge the battery up to 80 percent for daily usage. Charging to "
 "full, every day, is not recommended for battery longevity."
 msgstr ""
+"Laad de accu bij dagelijks gebruik bij voorkeur op tot 80%. Dagelijks "
+"volledig opladen wordt afgeraden om de levensduur van de accu te behouden."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:584
 msgid ""
@@ -563,51 +620,56 @@ msgid ""
 "online. With the data, it is easier to determine which areas of driving "
 "needs to be improved to achieve supreme energy efficiency. "
 msgstr ""
+"Met Open Car Wings kun je online het energieverbruik van elke rit bekijken. "
+"Met deze gegevens kun je gemakkelijker bepalen op welke punten je rijstijl "
+"verbeterd kan worden om zo energiezuinig mogelijk te rijden. "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:648
 msgid "Average"
-msgstr ""
+msgstr "Gemiddeld"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:638
 msgid "Good"
-msgstr ""
+msgstr "Goed"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:640
 msgid "Very good"
-msgstr ""
+msgstr "Zeer Goed"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:615
 msgid "Check Energy Economy"
-msgstr ""
+msgstr "Energieverbruik controleren"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:620
 msgid ""
 "The energy economy trend compared with the average of the last five trips is "
 "shown above."
 msgstr ""
+"De bovenstaande trend van het energieverbruik wordt vergeleken met het "
+"gemiddelde van de laatste vijf ritten."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:625
 msgid "Trend of Energy Economy\n"
-msgstr ""
+msgstr "Trend van het energieverbruik\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:651
 msgid "Bad"
-msgstr ""
+msgstr "Slecht"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:656
 msgid "[Average]\n"
-msgstr ""
+msgstr "[Gemiddeld]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:658
 msgid "[Best]\n"
-msgstr ""
+msgstr "[Beste]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:660
 msgid "[Worst]\n"
-msgstr ""
+msgstr "[Slechtste]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:663
 #, python-brace-format
@@ -617,12 +679,18 @@ msgid ""
 "{cons_formatted_str} watt hours per kilometer.\n"
 "Based on the last 5 trips, Your energy economy is {economy_status}. "
 msgstr ""
+"\n"
+"Op {day_word} {month}, bedroeg je energieverbruik {cons_formatted_str} "
+"wattuur per kilometer.\n"
+"Op basis van de laatste 5 ritten is je energieverbruik  {economy_status}. "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:669
 msgid ""
 "There is no trip records available yet. Try checking in again after your "
 "next trip."
 msgstr ""
+"Er zijn nog geen ritgegevens beschikbaar. Controleer dit kanaal opnieuw na "
+"je volgende rit."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:671
 #, python-brace-format
@@ -632,47 +700,53 @@ msgid ""
 "yet, because of missing trip information. Try checking in to this channel "
 "again after your next trip. "
 msgstr ""
+"\n"
+"Op {day_word}  {month}, kan je energieverbruik nog niet worden berekend "
+"vanwege ontbrekende ritgegevens. Controleer dit kanaal opnieuw na je "
+"volgende rit. "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:713
 msgid "Electric Car Column"
-msgstr ""
+msgstr "Elektrische auto-rubriek"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:714
 #: tculink/carwings_proto/autodj/opencarwings.py:719
 msgid "Drive Tip"
-msgstr ""
+msgstr "Rijtips"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:768
 #: tculink/carwings_proto/autodj/opencarwings.py:769
 msgid "Energy Information"
-msgstr ""
+msgstr "Energie-informatie"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:821
 msgid "Eco Tree Record"
-msgstr ""
+msgstr "Eco-boomregistratie"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:831
 msgid ""
 "Your Eco Tree Record \n"
 "\n"
 msgstr ""
+"Jouw eco-boomregistratie \n"
+"\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:837
 #: tculink/carwings_proto/autodj/opencarwings.py:843
 msgid "tree"
-msgstr ""
+msgstr "boom"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:839
 #: tculink/carwings_proto/autodj/opencarwings.py:845
 #: tculink/carwings_proto/autodj/opencarwings.py:858
 #: tculink/carwings_proto/autodj/opencarwings.py:904
 msgid "trees"
-msgstr ""
+msgstr "bomen"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:846
 #, python-brace-format
 msgid "Sum total: {trees} {tree_word}"
-msgstr ""
+msgstr "Totaal: {trees} {tree_word}"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:852
 #, python-brace-format
@@ -680,10 +754,12 @@ msgid ""
 "On the {day_word} of {month}, you saved {trees} <phoneme alphabet=\"x-SVOX-"
 "sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme>trees.\")"
 msgstr ""
+"Op {day_word}  {month}, heb je {trees} <phoneme alphabet=\"x-SVOX-sampa_en-"
+"GB\" ph=\"'i:-k@@U\">Eco</phoneme>bomen bespaard.\")"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:858
 msgid "Total:"
-msgstr ""
+msgstr "Totaal:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:896
 msgid "World's Eco Forest"
@@ -691,31 +767,33 @@ msgstr ""
 
 #: tculink/carwings_proto/autodj/opencarwings.py:905
 msgid "tonnes"
-msgstr ""
+msgstr "ton"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:906
 msgid "Total number of Eco Trees:"
-msgstr ""
+msgstr "Totaal aantal ecobomen:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:908
 msgid "CO2 Emission Cuts:"
-msgstr ""
+msgstr "CO₂-uitstootvermindering:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:916
 #, python-brace-format
 msgid "Total number of Eco Trees by {day} / {month}:"
-msgstr ""
+msgstr "Totaal aantal ecobomen op {day} / {month}:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:918
 #, python-brace-format
 msgid "CO2 emissions reduced by {day} / {month}:"
-msgstr ""
+msgstr "Vermindering van de CO₂-uitstoot op {day} / {month}:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:921
 msgid ""
 "(This calculation is based on an assumption that the CO2 emitted by petrol-"
 "driven cars of equivalent class can be reduced by driving electric cars)"
 msgstr ""
+"(Deze berekening is gebaseerd op de aanname dat de CO₂-uitstoot van "
+"vergelijkbare benzineauto's wordt vermeden door elektrisch te rijden.)"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:925
 #, python-brace-format
@@ -725,27 +803,32 @@ msgid ""
 "k@@U\">eco</phoneme>trees. And {tonnes} tonnes of carbon dioxide has been "
 "reduced."
 msgstr ""
+"Op {day_word}  {month}, hadden elektrische auto's met Open Car Wings "
+"wereldwijd in totaal {trees} <phoneme alphabet=\"x-SVOX-sampa_en-GB\" "
+"ph=\"'i:-k@@U\">Eco</phoneme>bomen bespaard. Daarnaast is {tonnes} ton "
+"koolstofdioxide-uitstoot vermeden."
 
 #: tculink/carwings_proto/autodj/opencarwings.py:983
 #: tculink/carwings_proto/autodj/opencarwings.py:984
 msgid "ECO Tree"
-msgstr ""
+msgstr "ECO-boom"
 
 #: tculink/carwings_proto/autodj/routeplanner.py:23
 #: tculink/carwings_proto/autodj/routeplanner.py:33
 msgid "Route Plan not available"
-msgstr ""
+msgstr "Routeplanning niet beschikbaar"
 
 #: tculink/carwings_proto/autodj/routeplanner.py:34
 msgid ""
 "This route plan is empty. Please save a route plan online and try again."
 msgstr ""
+"Dit routeplan is leeg. Sla online een routeplan op en probeer het opnieuw."
 
 #: tculink/carwings_proto/autodj/routeplanner.py:55
 #: tculink/carwings_proto/autodj/routeplanner.py:56
 #, python-brace-format
 msgid "Route Plan {num}"
-msgstr ""
+msgstr "Routeplan {num}"
 
 #: tculink/carwings_proto/autodj/sendtocar.py:39
 #, python-brace-format
@@ -753,10 +836,13 @@ msgid ""
 "Location point, \"{point_name}\", which is {distance} kilometers away. Set "
 "it as destination by pressing pause and setting map point as destination."
 msgstr ""
+"Locatiepunt, \"{point_name}\", ligt op {distance} kilometer afstand. Stel "
+"dit in als bestemming door op Pauze te drukken en het kaartpunt als "
+"bestemming te kiezen."
 
 #: tculink/carwings_proto/autodj/sendtocar.py:76
 msgid "Google Send To Car: No Destinations"
-msgstr ""
+msgstr "Google Send To Car: geen bestemmingen"
 
 #: tculink/carwings_proto/autodj/sendtocar.py:77
 msgid ""
@@ -764,49 +850,51 @@ msgid ""
 "destination from your computer or mobile device and access this channel "
 "again."
 msgstr ""
+"Er zijn geen bestemmingen naar de auto verzonden. Verzend ten minste één "
+"bestemming vanaf je computer of mobiele apparaat en open dit kanaal opnieuw."
 
 #: tculink/carwings_proto/autodj/weather.py:155
 #: tculink/carwings_proto/autodj/weather.py:161
 msgid "early morning"
-msgstr ""
+msgstr "Vroege ochtend"
 
 #: tculink/carwings_proto/autodj/weather.py:156
 #: tculink/carwings_proto/autodj/weather.py:162
 msgid "morning"
-msgstr ""
+msgstr "Ochtend"
 
 #: tculink/carwings_proto/autodj/weather.py:157
 #: tculink/carwings_proto/autodj/weather.py:163
 msgid "day"
-msgstr ""
+msgstr "Overdag"
 
 #: tculink/carwings_proto/autodj/weather.py:158
 #: tculink/carwings_proto/autodj/weather.py:164
 msgid "evening"
-msgstr ""
+msgstr "Avond"
 
 #: tculink/carwings_proto/autodj/weather.py:159
 #: tculink/carwings_proto/autodj/weather.py:165
 msgid "night"
-msgstr ""
+msgstr "Nacht"
 
 #: tculink/carwings_proto/autodj/weather.py:160
 msgid "late night"
-msgstr ""
+msgstr "Late nacht"
 
 #: tculink/carwings_proto/autodj/weather.py:168
 msgid "vehicle location"
-msgstr ""
+msgstr "Voertuiglocatie"
 
 #: tculink/carwings_proto/autodj/weather.py:263
 #, python-brace-format
 msgid "Weather Forecast for today, near {location_txt}."
-msgstr ""
+msgstr "Weersverwachting voor vandaag in de buurt van {location_txt}."
 
 #: tculink/carwings_proto/autodj/weather.py:267
 #: tculink/carwings_proto/autodj/weather.py:404
 msgid "No forecast data available."
-msgstr ""
+msgstr "Geen weersverwachting beschikbaar."
 
 #: tculink/carwings_proto/autodj/weather.py:270
 #, python-brace-format
@@ -815,18 +903,22 @@ msgid ""
 "degrees celsius, wind speed of {wind} meters per second and {rain} percent "
 "chance of rain. \n"
 msgstr ""
+"Tijdens de {period}, wordt {condition} verwacht. De temperatuur is {temp} "
+"graden Celsius, de windsnelheid is {wind} meter per seconde en de kans op "
+"regen is {rain} procent. \n"
 
 #: tculink/carwings_proto/autodj/weather.py:281
 #: tculink/carwings_proto/autodj/weather.py:419
 #: tculink/carwings_proto/autodj/weather.py:461
 #: tculink/carwings_proto/autodj/weather.py:462
 msgid "Weather forecast"
-msgstr ""
+msgstr "Weersverwachting"
 
 #: tculink/carwings_proto/autodj/weather.py:401
 #, python-brace-format
 msgid "Weather Forecast for next seven days, near {location_txt}."
 msgstr ""
+"Weersverwachting voor de komende zeven dagen in de buurt van {location_txt}."
 
 #: tculink/carwings_proto/autodj/weather.py:408
 #, python-brace-format
@@ -834,182 +926,184 @@ msgid ""
 "On {weekday}, forecasted to {condition}. With highest temperature of "
 "{maxtemp} degrees celsius, lowest temperature of {mintemp} degrees celsius\n"
 msgstr ""
+"Op {weekday}, wordt {condition} verwacht. De maximumtemperatuur is {maxtemp} "
+"graden Celsius en de minimumtemperatuur {mintemp} graden Celsius\n"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "first"
-msgstr ""
+msgstr "eerste"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "second"
-msgstr ""
+msgstr "tweede"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "third"
-msgstr ""
+msgstr "derde"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "fourth"
-msgstr ""
+msgstr "vierde"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "fifth"
-msgstr ""
+msgstr "vijfde"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "sixth"
-msgstr ""
+msgstr "zesde"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "seventh"
-msgstr ""
+msgstr "zevende"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "eighth"
-msgstr ""
+msgstr "achtste"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "ninth"
-msgstr ""
+msgstr "negende"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "tenth"
-msgstr ""
+msgstr "tiende"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "eleventh"
-msgstr ""
+msgstr "elfde"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "twelfth"
-msgstr ""
+msgstr "twaalfde"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "thirteenth"
-msgstr ""
+msgstr "dertiende"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "fourteenth"
-msgstr ""
+msgstr "veertiende"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "fifteenth"
-msgstr ""
+msgstr "vijftiende"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "sixteenth"
-msgstr ""
+msgstr "zestiende"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "seventeenth"
-msgstr ""
+msgstr "zeventiende"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "eighteenth"
-msgstr ""
+msgstr "achttiende"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "nineteenth"
-msgstr ""
+msgstr "negentiende"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "twentieth"
-msgstr ""
+msgstr "twintigste"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-first"
-msgstr ""
+msgstr "eenentwintigste"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-second"
-msgstr ""
+msgstr "tweeëntwintigste"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-third"
-msgstr ""
+msgstr "drieëntwintigste"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-fourth"
-msgstr ""
+msgstr "vierentwintigste"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-fifth"
-msgstr ""
+msgstr "vijfentwintigste"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-sixth"
-msgstr ""
+msgstr "zesentwintigste"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-seventh"
-msgstr ""
+msgstr "zevenentwintigste"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-eighth"
-msgstr ""
+msgstr "achtentwintigste"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-ninth"
-msgstr ""
+msgstr "negenentwintigste"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "thirtieth"
-msgstr ""
+msgstr "dertigste"
 
 #: tculink/carwings_proto/utils.py:152
 msgid "thirty-first"
-msgstr ""
+msgstr "eenendertigste"
 
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:32
 #: ui/templates/ui/car_detail.html:102
 msgid "Vehicle Health Report"
-msgstr ""
+msgstr "Voertuiggezondheidsrapport"
 
 #: tculink/gdc_proto/ficosa/utils.py:74
 msgid "Service Enabled"
-msgstr ""
+msgstr "Service ingeschakeld"
 
 #: tculink/gdc_proto/ficosa/utils.py:75
 msgid "Send frequency (days)"
-msgstr ""
+msgstr "Verzendfrequentie (dagen)"
 
 #: tculink/gdc_proto/ficosa/utils.py:79
 msgid "Service Provisioning"
-msgstr ""
+msgstr "Service-instellingen"
 
 #: tculink/gdc_proto/ficosa/utils.py:84
 msgid "EV Battery Charging Status"
-msgstr ""
+msgstr "Laadstatus van de EV-accu"
 
 #: tculink/gdc_proto/ficosa/utils.py:85
 msgid "EV Battery Charging History"
-msgstr ""
+msgstr "Laadgeschiedenis van de EV-accu"
 
 #: tculink/gdc_proto/ficosa/utils.py:86
 msgid "EV Battery Charging Remote Activation"
-msgstr ""
+msgstr "Op afstand laden van de EV-accu inschakelen"
 
 #: tculink/gdc_proto/ficosa/utils.py:87
 msgid "EV Remote HVAC Activation"
-msgstr ""
+msgstr "Klimaatregeling van de EV op afstand inschakelen"
 
 #: tculink/gdc_proto/ficosa/utils.py:88
 msgid "EV Plug Reminder"
-msgstr ""
+msgstr "Herinnering laadstekker"
 
 #: tculink/gdc_proto/ficosa/utils.py:89
 msgid "EV Battery Heating Notification"
-msgstr ""
+msgstr "Melding accuverwarming"
 
 #: tculink/gdc_proto/ficosa/utils.py:91
 #: tculink/httpgateway/ficosa/destinations/burglar.py:36
 msgid "Burglar Alarm"
-msgstr ""
+msgstr "Inbraakalarm"
 
 #: tculink/gdc_proto/ficosa/utils.py:92
 msgid "Door Lock & Unlock"
-msgstr ""
+msgstr "Deuren vergrendelen en ontgrendelen"
 
 #: tculink/gdc_proto/ficosa/utils.py:95 tculink/gdc_proto/ficosa/utils.py:96
 #: tculink/gdc_proto/ficosa/utils.py:97 tculink/gdc_proto/ficosa/utils.py:98
@@ -1020,49 +1114,51 @@ msgstr ""
 #: tculink/gdc_proto/ficosa/utils.py:231 tculink/gdc_proto/ficosa/utils.py:248
 #, python-brace-format
 msgid "Probe Service {num}"
-msgstr ""
+msgstr "Diagnoseservice {num}"
 
 #: tculink/gdc_proto/ficosa/utils.py:105
 msgid ""
 "EV Battery Lease Program: Charging block service (DO NOT ENABLE IF NOT "
 "NEEDED)"
 msgstr ""
+"EV-acculeaseprogramma: laadblokkadeservice (NIET INSCHAKELEN ALS DIT NIET "
+"NODIG IS)"
 
 #: tculink/gdc_proto/ficosa/utils.py:109
 msgid "SIM Settings 1"
-msgstr ""
+msgstr "Simkaartinstellingen 1"
 
 #: tculink/gdc_proto/ficosa/utils.py:115 tculink/gdc_proto/ficosa/utils.py:152
 msgid "SIM Pin Code"
-msgstr ""
+msgstr "Simkaart-pincode"
 
 #: tculink/gdc_proto/ficosa/utils.py:117 tculink/gdc_proto/ficosa/utils.py:153
 msgid "SIM Pin Locked"
-msgstr ""
+msgstr "Simkaart-pincode vergrendeld"
 
 #: tculink/gdc_proto/ficosa/utils.py:125 tculink/gdc_proto/ficosa/utils.py:157
 msgid "SMSC Number 1"
-msgstr ""
+msgstr "SMSC-nummer 1"
 
 #: tculink/gdc_proto/ficosa/utils.py:143 tculink/gdc_proto/ficosa/utils.py:166
 msgid "SMSC Number 2"
-msgstr ""
+msgstr "SMSC-nummer 2"
 
 #: tculink/gdc_proto/ficosa/utils.py:147
 msgid "SIM Settings 2"
-msgstr ""
+msgstr "Simkaartinstellingen 2"
 
 #: tculink/gdc_proto/ficosa/utils.py:170
 msgid "Server Settings"
-msgstr ""
+msgstr "Serverinstellingen"
 
 #: tculink/gdc_proto/ficosa/utils.py:175
 msgid "User ID"
-msgstr ""
+msgstr "Gebruikers-ID"
 
 #: tculink/gdc_proto/ficosa/utils.py:176
 msgid "User Password"
-msgstr ""
+msgstr "Gebruikerswachtwoord"
 
 #: tculink/gdc_proto/ficosa/utils.py:204 tculink/gdc_proto/ficosa/utils.py:220
 #: tculink/gdc_proto/ficosa/utils.py:237 tculink/gdc_proto/ficosa/utils.py:254

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-21 22:38+0000\n"
-"PO-Revision-Date: 2026-11-30 11:49+0000\n"
+"PO-Revision-Date: 2026-11-30 22:36+0000\n"
 "Last-Translator: Axel Albrecht <axelalbrecht@gmx.net>\n"
 "Language-Team: Dutch <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/nl/>\n"
@@ -754,7 +754,7 @@ msgid ""
 "On the {day_word} of {month}, you saved {trees} <phoneme alphabet=\"x-SVOX-"
 "sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme>trees.\")"
 msgstr ""
-"Op {day_word}  {month}, heb je {trees} <phoneme alphabet=\"x-SVOX-sampa_en-"
+"Op {day_word}  {month}, heb je {trees} <phoneme alphabet=\"x-SVOX-sampa_en-"
 "GB\" ph=\"'i:-k@@U\">Eco</phoneme>bomen bespaard.\")"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:858
@@ -803,7 +803,7 @@ msgid ""
 "k@@U\">eco</phoneme>trees. And {tonnes} tonnes of carbon dioxide has been "
 "reduced."
 msgstr ""
-"Op {day_word}  {month}, hadden elektrische auto's met Open Car Wings "
+"Op {day_word}  {month}, hadden elektrische auto's met Open Car Wings "
 "wereldwijd in totaal {trees} <phoneme alphabet=\"x-SVOX-sampa_en-GB\" "
 "ph=\"'i:-k@@U\">Eco</phoneme>bomen bespaard. Daarnaast is {tonnes} ton "
 "koolstofdioxide-uitstoot vermeden."
@@ -1163,58 +1163,58 @@ msgstr "Gebruikerswachtwoord"
 #: tculink/gdc_proto/ficosa/utils.py:204 tculink/gdc_proto/ficosa/utils.py:220
 #: tculink/gdc_proto/ficosa/utils.py:237 tculink/gdc_proto/ficosa/utils.py:254
 msgid "Data Configuration"
-msgstr ""
+msgstr "Gegevensconfiguratie"
 
 #: tculink/gdc_proto/ficosa/utils.py:206 tculink/gdc_proto/ficosa/utils.py:240
 msgid "EU Configuration (all data)"
-msgstr ""
+msgstr "EU-configuratie (alle gegevens)"
 
 #: tculink/gdc_proto/ficosa/utils.py:207 tculink/gdc_proto/ficosa/utils.py:225
 #: tculink/gdc_proto/ficosa/utils.py:241 tculink/gdc_proto/ficosa/utils.py:258
 msgid "Japan Configuration (all data)"
-msgstr ""
+msgstr "Japan-configuratie (alle gegevens)"
 
 #: tculink/gdc_proto/ficosa/utils.py:208 tculink/gdc_proto/ficosa/utils.py:242
 #: tculink/gdc_proto/ficosa/utils.py:259
 msgid "USA Configuration (all data)"
-msgstr ""
+msgstr "VS-configuratie (alle gegevens)"
 
 #: tculink/gdc_proto/ficosa/utils.py:223 tculink/gdc_proto/ficosa/utils.py:257
 msgid "EU Configuration (less data)"
-msgstr ""
+msgstr "EU-configuratie (minder gegevens)"
 
 #: tculink/gdc_proto/ficosa/utils.py:224
 msgid "USA Configuration (more data)"
-msgstr ""
+msgstr "VS-configuratie (meer gegevens)"
 
 #: tculink/httpgateway/ficosa/destinations/burglar.py:35
 msgid "Burglar alarm has been triggered"
-msgstr ""
+msgstr "Inbraakalarm is geactiveerd"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:71
 msgid "One or more service provisionings failed to apply"
-msgstr ""
+msgstr "Een of meer service-instellingen konden niet worden toegepast"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:72
 #: tculink/httpgateway/ficosa/destinations/config.py:112
 msgid "Configuration Update Failed"
-msgstr ""
+msgstr "Configuratie-update mislukt"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:85
 msgid "Service Provisioning performed successfully!"
-msgstr ""
+msgstr "Service-instellingen succesvol toegepast!"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:86
 #: tculink/httpgateway/ficosa/destinations/config.py:127
 msgid "Configuration Updated Successfully"
-msgstr ""
+msgstr "Configuratie succesvol bijgewerkt"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:45
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:45
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:45
 #, python-brace-format
 msgid "{name} function is disabled in TCU"
-msgstr ""
+msgstr "De functie {name} is uitgeschakeld in de TCU"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:53
 #: tculink/httpgateway/ficosa/destinations/door.py:73
@@ -1227,55 +1227,59 @@ msgstr ""
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:88
 #, python-brace-format
 msgid "Could not execute {name}"
-msgstr ""
+msgstr "Kan {name} niet uitvoeren"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:60
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:60
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:60
 #, python-brace-format
 msgid "Could not execute {name}, please try again later"
-msgstr ""
+msgstr "Kan {name} niet uitvoeren. Probeer het later opnieuw"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:63
 msgid ""
 "Vehicle conditions not met for command execution. Make sure car is not "
 "running and key is not inside."
 msgstr ""
+"Er is niet voldaan aan de voertuigvoorwaarden voor het uitvoeren van de "
+"opdracht. Zorg ervoor dat de auto niet rijdt en dat de sleutel zich niet in "
+"de auto bevindt."
 
 #: tculink/httpgateway/ficosa/destinations/door.py:80
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:80
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:80
 msgid "CANBUS failure when executing lock/unlock"
-msgstr ""
+msgstr "CAN-busfout bij het uitvoeren van vergrendelen/ontgrendelen"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:87
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:87
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:87
 #, python-brace-format
 msgid "CANBUS failure when executing {name}"
-msgstr ""
+msgstr "CAN-busfout bij het uitvoeren van {name}"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door unlocked successfully!"
-msgstr ""
+msgstr "De deuren zijn succesvol ontgrendeld!"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door locked successfully!"
-msgstr ""
+msgstr "De deuren zijn succesvol vergrendeld!"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:102
 msgid "Door Lock/Unlock"
-msgstr ""
+msgstr "Deuren vergrendelen/ontgrendelen"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:92
 #: tculink/management/commands/tcuserver.py:297
 msgid "Vehicle is unplugged. Please check the situation if necessary."
 msgstr ""
+"De laadstekker is niet aangesloten. Controleer indien nodig de situatie."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:93
 #: tculink/management/commands/tcuserver.py:298
 msgid "Charger unplugged notification"
-msgstr ""
+msgstr "Melding: laadstekker losgekoppeld"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:101
 #: tculink/management/commands/tcuserver.py:305
@@ -1284,33 +1288,36 @@ msgid ""
 "behind such error could be: a) low state of charge b) command already "
 "executed c) TCU error."
 msgstr ""
+"De opdracht voor het voorverwarmen of voorkoelen van de airconditioning kon "
+"niet worden uitgevoerd. Mogelijke oorzaken zijn: a) een lage acculading, b) "
+"de opdracht is al uitgevoerd, c) een TCU-fout."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:103
 #: tculink/management/commands/tcuserver.py:307
 msgid "A/C preconditioning error"
-msgstr ""
+msgstr "Fout bij voorverwarmen/voorkoelen"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:109
 #: tculink/management/commands/tcuserver.py:313
 msgid "A/C preconditioning started"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen gestart"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:110
 #: tculink/management/commands/tcuserver.py:314
 msgid "A/C preconditioning has been successfully switched on"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen van het interieur is succesvol ingeschakeld"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:114
 #: tculink/management/commands/tcuserver.py:318
 msgid "The A/C preconditioning has finished unexpectedly"
-msgstr ""
+msgstr "Het voorverwarmen/voorkoelen van het interieur is onverwacht beëindigd"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:115
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:127
 #: tculink/management/commands/tcuserver.py:319
 #: tculink/management/commands/tcuserver.py:332
 msgid "A/C precondition stopped"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen gestopt"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:120
 #: tculink/management/commands/tcuserver.py:324
@@ -1319,95 +1326,97 @@ msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
 msgstr ""
+"Het voorverwarmen/voorkoelen is beëindigd en na enige tijd automatisch "
+"uitgeschakeld."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:122
 #: tculink/management/commands/tcuserver.py:326
 #: tculink/management/commands/tcuserver.py:413
 msgid "A/C precondition finished"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen voltooid"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:128
 #: tculink/management/commands/tcuserver.py:333
 msgid "A/C preconditioning has been successfully switched off"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen van het interieur is succesvol uitgeschakeld"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:132
 #: tculink/management/commands/tcuserver.py:337
 #: tculink/management/commands/tcuserver.py:406
 msgid "A/C precondition notification"
-msgstr ""
+msgstr "Melding voorverwarmen/voorkoelen"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:133
 #: tculink/management/commands/tcuserver.py:338
 #: tculink/management/commands/tcuserver.py:360
 msgid "A/C preconditioning already switched off"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen is al uitgeschakeld"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:138
 #: tculink/management/commands/tcuserver.py:344
 #: tculink/management/commands/tcuserver.py:417
 msgid "A/C preconditioning fault"
-msgstr ""
+msgstr "Storing bij voorverwarmen/voorkoelen"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:141
 #: tculink/management/commands/tcuserver.py:347
 msgid "The vehicle failed to start A/C preconditioning"
-msgstr ""
+msgstr "Het voertuig kon het voorverwarmen/voorkoelen niet starten"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:144
 #: tculink/management/commands/tcuserver.py:350
 msgid "The A/C preconditioning has finished with error"
-msgstr ""
+msgstr "Het voorverwarmen/voorkoelen is met een fout beëindigd"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:147
 #: tculink/management/commands/tcuserver.py:357
 msgid "A/C preconditioning could not be switched off"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen kon niet worden uitgeschakeld"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:172
 #: tculink/management/commands/tcuserver.py:381
 msgid "Charging notification"
-msgstr ""
+msgstr "Laadmelding"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:178
 #: tculink/management/commands/tcuserver.py:387
 msgid "Vehicle has finished charging."
-msgstr ""
+msgstr "Het voertuig is klaar met laden."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:179
 #: tculink/management/commands/tcuserver.py:388
 msgid "Charge finish notification"
-msgstr ""
+msgstr "Melding: laden voltooid"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:182
 #: tculink/management/commands/tcuserver.py:391
 msgid "Vehicle has finished quick-charging."
-msgstr ""
+msgstr "Het voertuig is klaar met snelladen."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:183
 #: tculink/management/commands/tcuserver.py:392
 msgid "Quick-charge finish notification"
-msgstr ""
+msgstr "Melding: snelladen voltooid"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:186
 #: tculink/management/commands/tcuserver.py:395
 msgid "Charge interruption notification"
-msgstr ""
+msgstr "Melding: laden onderbroken"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:189
 #: tculink/management/commands/tcuserver.py:398
 msgid "Charging has been stopped due to an interruption"
-msgstr ""
+msgstr "Het laden is onderbroken en daarom gestopt"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:191
 #: tculink/management/commands/tcuserver.py:400
 msgid "Quick-charging has been stopped due to an interruption"
-msgstr ""
+msgstr "Het snelladen is onderbroken en daarom gestopt"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:209
 #: tculink/management/commands/tcuserver.py:440
 msgid "Charge start command executed"
-msgstr ""
+msgstr "Opdracht om het laden te starten uitgevoerd"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:210
 #: tculink/management/commands/tcuserver.py:441
@@ -1416,11 +1425,14 @@ msgid ""
 "charging, please check that the charging cable is connected and power is "
 "available."
 msgstr ""
+"De laadopdracht is succesvol verzonden. Als het voertuig niet is begonnen "
+"met laden, controleer dan of de laadkabel is aangesloten en er stroom "
+"beschikbaar is."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:215
 #: tculink/management/commands/tcuserver.py:444
 msgid "Charge start command executed with failure"
-msgstr ""
+msgstr "Opdracht om het laden te starten uitgevoerd met een fout"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:216
 #: tculink/management/commands/tcuserver.py:445
@@ -1428,146 +1440,163 @@ msgid ""
 "Charging command has been sent successfully, but the vehicle did not start "
 "charging."
 msgstr ""
+"De laadopdracht is succesvol verzonden, maar het voertuig is niet begonnen "
+"met laden."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:221
 #: tculink/management/commands/tcuserver.py:450
 msgid "Charge start failure"
-msgstr ""
+msgstr "Laden starten mislukt"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:222
 #: tculink/management/commands/tcuserver.py:451
 msgid "Charge start command failed to execute."
-msgstr ""
+msgstr "De opdracht om het laden te starten kon niet worden uitgevoerd."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:246
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:271
 msgid "Unblock charge failure"
-msgstr ""
+msgstr "Laadblokkering opheffen mislukt"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:247
 msgid "Unblocking charge features could not be completed."
-msgstr ""
+msgstr "De laadblokkering kon niet worden opgeheven."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:251
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:276
 msgid "Unblock charging"
-msgstr ""
+msgstr "Laadblokkering opheffen"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:252
 msgid "Unblock request sent successfully."
-msgstr ""
+msgstr "Verzoek om de laadblokkering op te heffen succesvol verzonden."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblocking charge features failed."
-msgstr ""
+msgstr "Opheffen van de laadblokkering mislukt."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Charging has been unblocked successfully."
-msgstr ""
+msgstr "De laadblokkering is succesvol opgeheven."
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Failed to unblock charging, CAN Error!"
-msgstr ""
+msgstr "Laadblokkering opheffen mislukt: CAN-fout!"
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:63
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:63
 msgid "Vehicle conditions not met for command execution."
 msgstr ""
+"Er is niet voldaan aan de voertuigvoorwaarden voor het uitvoeren van de "
+"opdracht."
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:101
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:101
 msgid "Horn & Light started successfully!"
-msgstr ""
+msgstr "Claxon en verlichting succesvol ingeschakeld!"
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:101
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:101
 msgid "Horn & Light stopped successfully!"
-msgstr ""
+msgstr "Claxon en verlichting succesvol uitgeschakeld!"
 
 #: tculink/httpgateway/ficosa/destinations/tow.py:35
 msgid "Your vehicle is being towed. Please check the situation if necessary."
-msgstr ""
+msgstr "Je voertuig wordt weggesleept. Controleer indien nodig de situatie."
 
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:31
 msgid "Received new health report!"
-msgstr ""
+msgstr "Nieuw voertuiggezondheidsrapport ontvangen!"
 
 #: tculink/management/commands/tcuserver.py:165
 msgid "TCU ID does not match with specified ID, please double check!"
 msgstr ""
+"De TCU-ID komt niet overeen met de opgegeven ID. Controleer deze nogmaals!"
 
 #: tculink/management/commands/tcuserver.py:174
 msgid "Navi ID does not match with specified ID, please double check!"
 msgstr ""
+"De navigatie-ID komt niet overeen met de opgegeven ID. Controleer deze "
+"nogmaals!"
 
 #: tculink/management/commands/tcuserver.py:183
 msgid "Sim ID does not match with specified ID, please double check!"
 msgstr ""
+"De simkaart-ID komt niet overeen met de opgegeven ID. Controleer deze "
+"nogmaals!"
 
 #: tculink/management/commands/tcuserver.py:201
 msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
 msgstr ""
+"Authenticatie mislukt: gebruikersnaam of wachtwoord ontbreekt. Meld je aan "
+"via het navigatiesysteem."
 
 #: tculink/management/commands/tcuserver.py:219
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
 msgstr ""
+"Authenticatie mislukt: gebruikersnaam of wachtwoord is onjuist. Meld je aan "
+"via het navigatiesysteem."
 
 #: tculink/management/commands/tcuserver.py:353
 #: tculink/management/commands/tcuserver.py:420
 msgid ""
 "The A/C preconditioning is finished and switched off because of an error"
 msgstr ""
+"Het voorverwarmen/voorkoelen is beëindigd en uitgeschakeld vanwege een fout"
 
 #: tculink/management/commands/tcuserver.py:473
 msgid "Battery heater notification"
-msgstr ""
+msgstr "Melding accuverwarming"
 
 #: tculink/management/commands/tcuserver.py:474
 msgid "Battery heater has turned on"
-msgstr ""
+msgstr "Accuverwarming is ingeschakeld"
 
 #: tculink/management/commands/tcuserver.py:474
 msgid "Battery heater has turned off"
-msgstr ""
+msgstr "Accuverwarming is uitgeschakeld"
 
 #: tculink/sms/46elks.py:11
 msgid "API Username"
-msgstr ""
+msgstr "API-gebruikersnaam"
 
 #: tculink/sms/46elks.py:12
 msgid "API Password"
-msgstr ""
+msgstr "API-wachtwoord"
 
 #: tculink/sms/46elks.py:13 tculink/sms/gatewayapi.py:14
 #: tculink/sms/ondevice.py:9 tculink/sms/seven.py:13
 #: tculink/sms/smsgateway.py:11 tculink/sms/webhook.py:14
 msgid "TCU Phone Number (international format)"
-msgstr ""
+msgstr "Telefoonnummer van de TCU (internationaal formaat)"
 
 #: tculink/sms/46elks.py:15
 msgid "API credentials are available in your 46elks dashboard."
-msgstr ""
+msgstr "API-inloggegevens zijn beschikbaar in je 46elks-dashboard."
 
 #: tculink/sms/gatewayapi.py:13 tculink/sms/hologram.py:10
 #: tculink/sms/seven.py:12 tculink/sms/viaaqmobile.py:47
 msgid "API Key"
-msgstr ""
+msgstr "API-sleutel"
 
 #: tculink/sms/gatewayapi.py:16
 msgid "API credentials are available in gatewayapi.com API section."
 msgstr ""
+"API-inloggegevens zijn beschikbaar in het API-gedeelte van gatewayapi.com."
 
 #: tculink/sms/hologram.py:11 tculink/sms/smsgateway.py:9
 msgid "Device ID"
-msgstr ""
+msgstr "Apparaat-ID"
 
 #: tculink/sms/hologram.py:13
 msgid "API credentials are available in Hologram dashboard Settings."
 msgstr ""
+"API-inloggegevens zijn beschikbaar onder Instellingen in het Hologram-"
+"dashboard."
 
 #: tculink/sms/manual.py:11
 #, python-brace-format
@@ -1576,21 +1605,24 @@ msgid ""
 "for this to work. No automated messaging will be set up. SMS message to send "
 "after you've issued a command on the website: {sms}"
 msgstr ""
+"Belangrijk: met deze optie moet je de sms zelf handmatig verzenden om dit te "
+"laten werken. Er wordt geen automatische verzending ingesteld. Sms-bericht "
+"dat je moet verzenden nadat je op de website een opdracht hebt gegeven: {sms}"
 
 #: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:317
 #: ui/templates/ui/landing.html:28 ui/templates/ui/signin.html:9
 msgid "Username"
-msgstr ""
+msgstr "Gebruikersnaam"
 
 #: tculink/sms/monogoto.py:12 ui/forms.py:79 ui/forms.py:81
 #: ui/templates/ui/car_detail.html:318 ui/templates/ui/landing.html:37
 #: ui/templates/ui/signin.html:13
 msgid "Password"
-msgstr ""
+msgstr "Wachtwoord"
 
 #: tculink/sms/monogoto.py:13
 msgid "Thing ID"
-msgstr ""
+msgstr "Thing-ID"
 
 #: tculink/sms/monogoto.py:15
 msgid ""
@@ -1598,6 +1630,9 @@ msgid ""
 "the URL when viewing your SIM. It has this structure: "
 "ThingId_ICCID_9999999999999999999"
 msgstr ""
+"Inloggegevens zijn beschikbaar in het Monogoto-dashboard. De Thing-ID staat "
+"in de URL wanneer je je simkaart bekijkt. Deze heeft de volgende structuur: "
+"ThingId_ICCID_9999999999999999999"
 
 #: tculink/sms/ondevice.py:12
 msgid ""
@@ -1606,16 +1641,23 @@ msgid ""
 "This method won't work via API or automations, only from the website or "
 "mobile app!"
 msgstr ""
+"Met deze optie word je door de website doorgestuurd om de sms vanaf je "
+"telefoon te verzenden. Via de mobiele app wordt de sms indien mogelijk "
+"automatisch verzonden. Deze methode werkt niet via de API of "
+"automatiseringen, alleen via de website of mobiele app!"
 
 #: tculink/sms/seven.py:15
 msgid ""
 "API credentials are available in dashboard.seven.io Developer section. "
 "Remember to add 'OCW' as Sender ID under account settings!"
 msgstr ""
+"API-inloggegevens zijn beschikbaar in het gedeelte Developer van "
+"dashboard.seven.io. Vergeet niet om 'OCW' als afzender-ID toe te voegen bij "
+"de accountinstellingen!"
 
 #: tculink/sms/smsgateway.py:10
 msgid "Encryption Key"
-msgstr ""
+msgstr "Encryptiesleutel"
 
 #: tculink/sms/smsgateway.py:14
 msgid ""
@@ -1629,88 +1671,98 @@ msgid ""
 "Your subscription is automatically linked with OpenCARWINGS, using TCU ID "
 "shown in mobile.viaaq.eu/dashboard"
 msgstr ""
+"Je abonnement wordt automatisch gekoppeld aan OpenCARWINGS met behulp van de "
+"TCU-ID die wordt weergegeven op mobile.viaaq.eu/dashboard"
 
 #: tculink/sms/viaaqmobile.py:32
 msgid ""
 "Could not find mobile subscription in viaaq mobile. Are you sure it's active?"
 msgstr ""
+"Het mobiele abonnement kon niet worden gevonden in viaaq mobile. Weet je "
+"zeker dat het actief is?"
 
 #: tculink/sms/viaaqmobile.py:34
 msgid "You do not have permission to send SMS messages to this subscription"
 msgstr ""
+"Je hebt geen toestemming om sms-berichten naar dit abonnement te verzenden"
 
 #: tculink/sms/viaaqmobile.py:36
 msgid "Invalid API Key"
-msgstr ""
+msgstr "Ongeldige API-sleutel"
 
 #: tculink/sms/webhook.py:13
 msgid "Webhook URL"
-msgstr ""
+msgstr "Webhook-URL"
 
 #: tculink/sms/webhook.py:16
 msgid "POST-request will be sent to specified webhook URL when necessary."
 msgstr ""
+"Wanneer nodig wordt een POST-verzoek verzonden naar de opgegeven webhook-URL."
 
 #: ui/decorators.py:52 ui/views.py:504 ui/views.py:531 ui/views.py:567
 msgid "Code is not valid!"
-msgstr ""
+msgstr "De code is ongeldig!"
 
 #: ui/forms.py:19 ui/forms.py:34 ui/templates/ui/car_detail.html:542
 msgid "Nickname"
-msgstr ""
+msgstr "Bijnaam"
 
 #: ui/forms.py:20
 msgid "Disable TCU authentication"
-msgstr ""
+msgstr "TCU-authenticatie uitschakelen"
 
 #: ui/forms.py:21 ui/templates/ui/car_detail.html:597
 msgid "Show calculated battery percentage"
-msgstr ""
+msgstr "Berekend accupercentage weergeven"
 
 #: ui/forms.py:22
 msgid "HMAC Key"
-msgstr ""
+msgstr "HMAC-sleutel"
 
 #: ui/forms.py:59 ui/templates/ui/reset_password.html:26
 msgid "Email"
-msgstr ""
+msgstr "E-mailadres"
 
 #: ui/forms.py:60
 msgid "Notifications"
-msgstr ""
+msgstr "Meldingen"
 
 #: ui/forms.py:61
 msgid "Imperial Units"
-msgstr ""
+msgstr "Britse maateenheden"
 
 #: ui/forms.py:62
 msgid "Timezone"
-msgstr ""
+msgstr "Tijdzone"
 
 #: ui/forms.py:80
 msgid "Password Confirmation"
-msgstr ""
+msgstr "Wachtwoordbevestiging"
 
 #: ui/forms.py:108
 msgid "Can include only letters, numbers, dashes, dots and underscores"
 msgstr ""
+"Mag alleen letters, cijfers, streepjes, punten en liggende streepjes bevatten"
 
 #: ui/forms.py:109
 msgid "This password is used for signing in to your account inside the car"
 msgstr ""
+"Dit wachtwoord wordt gebruikt om je aan te melden bij je account in de auto"
 
 #: ui/forms.py:114
 msgid "Recipient email"
-msgstr ""
+msgstr "E-mailadres ontvanger"
 
 #: ui/forms.py:115
 msgid ""
 "The new owner must sign in with an account that uses this email address."
 msgstr ""
+"De nieuwe eigenaar moet zich aanmelden met een account dat dit e-mailadres "
+"gebruikt."
 
 #: ui/forms.py:116
 msgid "Keep history"
-msgstr ""
+msgstr "Geschiedenis behouden"
 
 #: ui/forms.py:117
 msgid ""
@@ -1718,10 +1770,14 @@ msgid ""
 "locations, routes and timers for this car. If unchecked, they are deleted "
 "when the car is transferred."
 msgstr ""
+"Geef de nieuwe eigenaar toegang tot je meldingen, ritten, laadsessies, "
+"meetgegevens, opgeslagen locaties, routes en timers voor deze auto. Als deze "
+"optie niet is aangevinkt, worden ze verwijderd wanneer de auto wordt "
+"overgedragen."
 
 #: ui/templates/emails/car_transfer.txt:1
 msgid "Hi!"
-msgstr ""
+msgstr "Hallo!"
 
 #: ui/templates/emails/car_transfer.txt:3
 #, python-format
@@ -1729,6 +1785,8 @@ msgid ""
 "%(from)s is transferring the car \"%(car)s\" (VIN %(vin)s) to you on "
 "OpenCARWINGS."
 msgstr ""
+"%(from)s draagt de auto \"%(car)s\" (VIN %(vin)s) aan je over via "
+"OpenCARWINGS."
 
 #: ui/templates/emails/car_transfer.txt:5
 #, python-format
@@ -1736,19 +1794,21 @@ msgid ""
 "To accept, sign in or create an account with this email address (%(email)s) "
 "and open this link:"
 msgstr ""
+"Om de overdracht te accepteren, meld je je aan of maak je een account aan "
+"met dit e-mailadres (%(email)s) en open je deze link:"
 
 #: ui/templates/emails/car_transfer.txt:9
 #, python-format
 msgid "The link expires on %(expires)s."
-msgstr ""
+msgstr "De link verloopt op %(expires)s."
 
 #: ui/templates/emails/car_transfer.txt:11
 msgid "If you weren't expecting this, you can ignore this email."
-msgstr ""
+msgstr "Als je dit niet verwachtte, kun je deze e-mail negeren."
 
 #: ui/templates/emails/car_transfer.txt:13
 msgid "Sincerely,"
-msgstr ""
+msgstr "Met vriendelijke groet,"
 
 #: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:73
 #: ui/templates/ui/car_list.html:19 ui/templates/ui/car_transfer.html:16
@@ -1762,7 +1822,7 @@ msgstr ""
 #: ui/templates/ui/setup/step2.html:14 ui/templates/ui/setup/step3.html:14
 #: ui/templates/ui/setup/step4.html:14
 msgid "Notice"
-msgstr ""
+msgstr "Mededeling"
 
 #: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:74
 #: ui/templates/ui/car_list.html:20 ui/templates/ui/car_transfer.html:17
@@ -1776,7 +1836,7 @@ msgstr ""
 #: ui/templates/ui/setup/step2.html:15 ui/templates/ui/setup/step3.html:15
 #: ui/templates/ui/setup/step4.html:15
 msgid "Warning"
-msgstr ""
+msgstr "Waarschuwing"
 
 #: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:79
 #: ui/templates/ui/car_detail.html:700 ui/templates/ui/car_detail.html:719
@@ -1795,51 +1855,51 @@ msgstr ""
 #: ui/templates/ui/snippets/security.html:12
 #: ui/templates/ui/snippets/security.html:49
 msgid "Close"
-msgstr ""
+msgstr "Sluiten"
 
 #: ui/templates/ui/account.html:31
 msgid "My Account"
-msgstr ""
+msgstr "Mijn account"
 
 #: ui/templates/ui/account.html:36
 msgid "API-key"
-msgstr ""
+msgstr "API-sleutel"
 
 #: ui/templates/ui/account.html:38
 msgid "API documentation"
-msgstr ""
+msgstr "API-documentatie"
 
 #: ui/templates/ui/account.html:42
 msgid "Reset API-key"
-msgstr ""
+msgstr "API-sleutel opnieuw instellen"
 
 #: ui/templates/ui/account.html:48
 msgid "Change Account Password"
-msgstr ""
+msgstr "Accountwachtwoord wijzigen"
 
 #: ui/templates/ui/account.html:49
 msgid "Change CARWINGS Password"
-msgstr ""
+msgstr "CARWINGS-wachtwoord wijzigen"
 
 #: ui/templates/ui/account.html:51
 msgid "Change Command PIN"
-msgstr ""
+msgstr "Opdracht-pincode wijzigen"
 
 #: ui/templates/ui/account.html:51
 msgid "Set Command PIN"
-msgstr ""
+msgstr "Opdracht-pincode instellen"
 
 #: ui/templates/ui/account.html:53
 msgid "Disable Command PIN"
-msgstr ""
+msgstr "Opdracht-pincode uitschakelen"
 
 #: ui/templates/ui/account.html:57
 msgid "Disable 2FA"
-msgstr ""
+msgstr "Tweestapsverificatie uitschakelen"
 
 #: ui/templates/ui/account.html:59 ui/templates/ui/enroll_2fa.html:5
 msgid "Enable 2FA"
-msgstr ""
+msgstr "Tweestapsverificatie inschakelen"
 
 #: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:432
 #: ui/templates/ui/car_detail.html:502 ui/templates/ui/car_detail.html:683
@@ -1848,194 +1908,194 @@ msgstr ""
 #: ui/templates/ui/setup/step4.html:63
 #: ui/templates/ui/snippets/security.html:33
 msgid "Save"
-msgstr ""
+msgstr "Opslaan"
 
 #: ui/templates/ui/account.html:69
 msgid "Are you sure you want to reset your API key?"
-msgstr ""
+msgstr "Weet je zeker dat je je API-sleutel opnieuw wilt instellen?"
 
 #: ui/templates/ui/account.html:84
 msgid "Failure occurred while resetting the API key"
-msgstr ""
+msgstr "Het opnieuw instellen van de API-sleutel is mislukt"
 
 #: ui/templates/ui/account.html:89
 msgid "An error occurred while resetting the API key"
-msgstr ""
+msgstr "Er is een fout opgetreden bij het opnieuw instellen van de API-sleutel"
 
 #: ui/templates/ui/base.html:48
 msgid "Sign Out"
-msgstr ""
+msgstr "Afmelden"
 
 #: ui/templates/ui/base.html:50 ui/templates/ui/landing.html:20
 #: ui/templates/ui/landing.html:46 ui/templates/ui/signin.html:3
 #: ui/templates/ui/signin.html:16 ui/templates/ui/signin_base.html:3
 #: ui/templates/ui/signin_base.html:9
 msgid "Sign In"
-msgstr ""
+msgstr "Aanmelden"
 
 #: ui/templates/ui/base.html:68
 msgid "Project"
-msgstr ""
+msgstr "Project"
 
 #: ui/templates/ui/base.html:70
 msgid "Guides & Documentation"
-msgstr ""
+msgstr "Handleidingen en documentatie"
 
 #: ui/templates/ui/base.html:71 ui/templates/ui/vflash_editor.html:5
 msgid "VFlash Editor"
-msgstr ""
+msgstr "VFlash-editor"
 
 #: ui/templates/ui/car_detail.html:13
 msgid "Back to cars"
-msgstr ""
+msgstr "Terug naar auto's"
 
 #: ui/templates/ui/car_detail.html:41 ui/templates/ui/car_detail.html:1442
 #: ui/templates/ui/car_detail.html:1452 ui/templates/ui/car_list.html:64
 msgid "Last connected"
-msgstr ""
+msgstr "Laatst verbonden"
 
 #: ui/templates/ui/car_detail.html:61
 msgid "Send command"
-msgstr ""
+msgstr "Opdracht verzenden"
 
 #: ui/templates/ui/car_detail.html:96 ui/templates/ui/car_detail.html:123
 msgid "Overview"
-msgstr ""
+msgstr "Overzicht"
 
 #: ui/templates/ui/car_detail.html:97
 msgid "EV Status"
-msgstr ""
+msgstr "EV-status"
 
 #: ui/templates/ui/car_detail.html:98 ui/templates/ui/car_detail.html:252
 msgid "Timers"
-msgstr ""
+msgstr "Timers"
 
 #: ui/templates/ui/car_detail.html:99
 msgid "Vehicle journal"
-msgstr ""
+msgstr "Voertuiglogboek"
 
 #: ui/templates/ui/car_detail.html:100 ui/templates/ui/car_detail.html:891
 msgid "Location"
-msgstr ""
+msgstr "Locatie"
 
 #: ui/templates/ui/car_detail.html:102
 msgid "New!"
-msgstr ""
+msgstr "Nieuw!"
 
 #: ui/templates/ui/car_detail.html:104
 msgid "Recent Alerts"
-msgstr ""
+msgstr "Recente waarschuwingen"
 
 #: ui/templates/ui/car_detail.html:105
 msgid "Route Planner"
-msgstr ""
+msgstr "Routeplanner"
 
 #: ui/templates/ui/car_detail.html:107
 msgid "Basic Info"
-msgstr ""
+msgstr "Basisinformatie"
 
 #: ui/templates/ui/car_detail.html:108
 #: ui/templates/ui/ficosa/configuration.html:5
 msgid "TCU Configuration"
-msgstr ""
+msgstr "TCU-configuratie"
 
 #: ui/templates/ui/car_detail.html:109 ui/templates/ui/car_detail.html:530
 msgid "Settings"
-msgstr ""
+msgstr "Instellingen"
 
 #: ui/templates/ui/car_detail.html:130 ui/templates/ui/car_detail.html:344
 msgid "Range (AC On)"
-msgstr ""
+msgstr "Actieradius (airco aan)"
 
 #: ui/templates/ui/car_detail.html:135 ui/templates/ui/car_detail.html:345
 msgid "Range (AC Off)"
-msgstr ""
+msgstr "Actieradius (airco uit)"
 
 #: ui/templates/ui/car_detail.html:141 ui/templates/ui/car_detail.html:144
 #: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:341
 msgid "State of Charge"
-msgstr ""
+msgstr "Laadstatus"
 
 #: ui/templates/ui/car_detail.html:144 ui/templates/ui/car_detail.html:341
 msgid "Nominal"
-msgstr ""
+msgstr "Nominaal"
 
 #: ui/templates/ui/car_detail.html:161
 msgid "EMPTY"
-msgstr ""
+msgstr "LEEG"
 
 #: ui/templates/ui/car_detail.html:162
 msgid "FULL"
-msgstr ""
+msgstr "VOL"
 
 #: ui/templates/ui/car_detail.html:167 ui/templates/ui/car_detail.html:334
 #: ui/templates/ui/car_detail.html:335 ui/templates/ui/car_detail.html:337
 msgid "Charge time"
-msgstr ""
+msgstr "Laadtijd"
 
 #: ui/templates/ui/car_detail.html:175
 msgid "Charge Cable"
-msgstr ""
+msgstr "Laadkabel"
 
 #: ui/templates/ui/car_detail.html:180
 msgid "Plugged In,Unplugged"
-msgstr ""
+msgstr "Aangesloten, losgekoppeld"
 
 #: ui/templates/ui/car_detail.html:182 ui/templates/ui/car_detail.html:1341
 msgid "No Power"
-msgstr ""
+msgstr "Geen stroom"
 
 #: ui/templates/ui/car_detail.html:189
 msgid "Car status"
-msgstr ""
+msgstr "Autostatus"
 
 #: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:195
 #: ui/templates/ui/car_detail.html:1347 ui/templates/ui/car_detail.html:1349
 #: ui/templates/ui/car_detail.html:1367
 msgid "On"
-msgstr ""
+msgstr "Aan"
 
 #: ui/templates/ui/car_detail.html:193 ui/templates/ui/car_detail.html:1347
 #: ui/templates/ui/car_detail.html:1415
 msgid "Parked"
-msgstr ""
+msgstr "Geparkeerd"
 
 #: ui/templates/ui/car_detail.html:195 ui/templates/ui/car_detail.html:1349
 msgid "Driving"
-msgstr ""
+msgstr "Rijden"
 
 #: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1353
 #: ui/templates/ui/probeviewer/main.html:504
 #: ui/templates/ui/probeviewer/main.html:578
 msgid "Charging finished"
-msgstr ""
+msgstr "Laden voltooid"
 
 #: ui/templates/ui/car_detail.html:201 ui/templates/ui/car_detail.html:1355
 msgid "Charging interrupted"
-msgstr ""
+msgstr "Laden onderbroken"
 
 #: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:348
 #: ui/templates/ui/car_detail.html:1357
 msgid "Charging"
-msgstr ""
+msgstr "Laden"
 
 #: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:353
 #: ui/templates/ui/car_detail.html:1359
 msgid "Battery heater active"
-msgstr ""
+msgstr "Accuverwarming actief"
 
 #: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:1361
 #: ui/templates/ui/car_detail.html:1367
 msgid "Off"
-msgstr ""
+msgstr "Uit"
 
 #: ui/templates/ui/car_detail.html:214
 msgid "AC Status"
-msgstr ""
+msgstr "Airconditioningstatus"
 
 #: ui/templates/ui/car_detail.html:216
 msgid "On,Off"
-msgstr ""
+msgstr "Aan, uit"
 
 #: ui/templates/ui/car_detail.html:225 ui/templates/ui/car_detail.html:324
 #: ui/templates/ui/car_detail.html:357 ui/templates/ui/car_detail.html:379
@@ -2043,116 +2103,116 @@ msgstr ""
 #: ui/templates/ui/probeviewer/main.html:173
 #: ui/templates/ui/probeviewer/main.html:201
 msgid "Last Updated"
-msgstr ""
+msgstr "Laatst bijgewerkt"
 
 #: ui/templates/ui/car_detail.html:234
 #: ui/templates/ui/probeviewer/main.html:129
 msgid "Odometer"
-msgstr ""
+msgstr "Kilometerstand"
 
 #: ui/templates/ui/car_detail.html:235
 msgid "Navi version"
-msgstr ""
+msgstr "Navigatieversie"
 
 #: ui/templates/ui/car_detail.html:236
 msgid "Map version"
-msgstr ""
+msgstr "Kaartversie"
 
 #: ui/templates/ui/car_detail.html:237
 msgid "TCU version (from navi)"
-msgstr ""
+msgstr "TCU-versie (volgens navigatiesysteem)"
 
 #: ui/templates/ui/car_detail.html:238
 msgid "TCU version (from TCU)"
-msgstr ""
+msgstr "TCU-versie (volgens TCU)"
 
 #: ui/templates/ui/car_detail.html:239 ui/templates/ui/car_detail.html:240
 #: ui/templates/ui/car_detail.html:241 ui/templates/ui/car_detail.html:242
 msgid "Vehicle Code"
-msgstr ""
+msgstr "Voertuigcode"
 
 #: ui/templates/ui/car_detail.html:246
 msgid "Last Connection"
-msgstr ""
+msgstr "Laatste verbinding"
 
 #: ui/templates/ui/car_detail.html:252 ui/templates/ui/car_detail.html:387
 #: ui/templates/ui/car_list.html:33
 msgid "Add"
-msgstr ""
+msgstr "Toevoegen"
 
 #: ui/templates/ui/car_detail.html:261
 msgid "Mon"
-msgstr ""
+msgstr "Ma"
 
 #: ui/templates/ui/car_detail.html:264
 msgid "Tue"
-msgstr ""
+msgstr "Di"
 
 #: ui/templates/ui/car_detail.html:267
 msgid "Wed"
-msgstr ""
+msgstr "Wo"
 
 #: ui/templates/ui/car_detail.html:270
 msgid "Thu"
-msgstr ""
+msgstr "Do"
 
 #: ui/templates/ui/car_detail.html:273
 msgid "Fri"
-msgstr ""
+msgstr "Vr"
 
 #: ui/templates/ui/car_detail.html:276
 msgid "Sat"
-msgstr ""
+msgstr "Za"
 
 #: ui/templates/ui/car_detail.html:279
 msgid "Sun"
-msgstr ""
+msgstr "Zo"
 
 #: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
 msgid "Last run"
-msgstr ""
+msgstr "Laatste uitvoering"
 
 #: ui/templates/ui/car_detail.html:282 ui/templates/ui/car_detail.html:2728
 msgid "result"
-msgstr ""
+msgstr "resultaat"
 
 #: ui/templates/ui/car_detail.html:288 ui/templates/ui/car_detail.html:397
 #: ui/templates/ui/car_detail.html:1791 ui/templates/ui/car_detail.html:2735
 msgid "Edit"
-msgstr ""
+msgstr "Bewerken"
 
 #: ui/templates/ui/car_detail.html:294 ui/templates/ui/car_detail.html:403
 #: ui/templates/ui/car_detail.html:1796 ui/templates/ui/car_detail.html:2740
 msgid "Delete"
-msgstr ""
+msgstr "Verwijderen"
 
 #: ui/templates/ui/car_detail.html:300 ui/templates/ui/car_detail.html:2682
 msgid "No timers added"
-msgstr ""
+msgstr "Geen timers toegevoegd"
 
 #: ui/templates/ui/car_detail.html:304
 msgid "Note: Times are shown in local local timezone"
-msgstr ""
+msgstr "Let op: tijden worden weergegeven in de lokale tijdzone"
 
 #: ui/templates/ui/car_detail.html:315
 msgid "PPP Dial Code"
-msgstr ""
+msgstr "PPP-inbelcode"
 
 #: ui/templates/ui/car_detail.html:321
 msgid "Server"
-msgstr ""
+msgstr "Server"
 
 #: ui/templates/ui/car_detail.html:322
 msgid "Proxy"
-msgstr ""
+msgstr "Proxy"
 
 #: ui/templates/ui/car_detail.html:323
 msgid "Connection Type"
-msgstr ""
+msgstr "Verbindingstype"
 
 #: ui/templates/ui/car_detail.html:332
 msgid "Car on"
-msgstr ""
+msgstr "Auto ingeschakeld"
 
 #: ui/templates/ui/car_detail.html:332 ui/templates/ui/car_detail.html:336
 #: ui/templates/ui/car_detail.html:346 ui/templates/ui/car_detail.html:347
@@ -2161,134 +2221,134 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:353 ui/templates/ui/car_detail.html:354
 #: ui/templates/ui/car_detail.html:378
 msgid "Yes,No"
-msgstr ""
+msgstr "Ja, nee"
 
 #: ui/templates/ui/car_detail.html:333
 msgid "Gear"
-msgstr ""
+msgstr "Versnelling"
 
 #: ui/templates/ui/car_detail.html:336
 msgid "6kW OBC exists"
-msgstr ""
+msgstr "6 kW OBC aanwezig"
 
 #: ui/templates/ui/car_detail.html:338
 msgid "Charge bars"
-msgstr ""
+msgstr "Laadbalkjes"
 
 #: ui/templates/ui/car_detail.html:339
 #: ui/templates/ui/probeviewer/trip.html:237
 msgid "Capacity bars"
-msgstr ""
+msgstr "Capaciteitsbalkjes"
 
 #: ui/templates/ui/car_detail.html:340
 msgid "Display"
-msgstr ""
+msgstr "Weergave"
 
 #: ui/templates/ui/car_detail.html:342
 msgid "State of Health"
-msgstr ""
+msgstr "Accugezondheid"
 
 #: ui/templates/ui/car_detail.html:343
 msgid "Remaining kWh"
-msgstr ""
+msgstr "Resterende kWh"
 
 #: ui/templates/ui/car_detail.html:346
 msgid "Plugged in"
-msgstr ""
+msgstr "Aangesloten"
 
 #: ui/templates/ui/car_detail.html:347
 msgid "Power Available"
-msgstr ""
+msgstr "Beschikbaar vermogen"
 
 #: ui/templates/ui/car_detail.html:349
 msgid "Quick-charging"
-msgstr ""
+msgstr "Snelladen"
 
 #: ui/templates/ui/car_detail.html:350
 msgid "Preconditioning (A/C)"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen (airco)"
 
 #: ui/templates/ui/car_detail.html:351
 msgid "GIDs remaining"
-msgstr ""
+msgstr "Resterende GIDs"
 
 #: ui/templates/ui/car_detail.html:352
 msgid "Battery heater exists"
-msgstr ""
+msgstr "Accuverwarming aanwezig"
 
 #: ui/templates/ui/car_detail.html:354
 msgid "Battery Lease Contract's Charging Block Active"
-msgstr ""
+msgstr "Laadblokkering van het batterijleasecontract actief"
 
 #: ui/templates/ui/car_detail.html:355
 msgid "Cabin Temperature"
-msgstr ""
+msgstr "Interieurtemperatuur"
 
 #: ui/templates/ui/car_detail.html:356
 msgid "Counter"
-msgstr ""
+msgstr "Teller"
 
 #: ui/templates/ui/car_detail.html:364
 msgid "Send location to car"
-msgstr ""
+msgstr "Locatie naar auto verzenden"
 
 #: ui/templates/ui/car_detail.html:366 ui/templates/ui/car_detail.html:420
 #: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:2034
 msgid "Search for locations or enter google/apple maps link"
-msgstr ""
+msgstr "Zoek locaties of voer een Google Maps- of Apple Kaarten-link in"
 
 #: ui/templates/ui/car_detail.html:370 ui/templates/ui/car_detail.html:1457
 msgid "Last shared location"
-msgstr ""
+msgstr "Laatst gedeelde locatie"
 
 #: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:1459
 msgid "No past shared location"
-msgstr ""
+msgstr "Geen eerder gedeelde locatie"
 
 #: ui/templates/ui/car_detail.html:375
 #: ui/templates/ui/ficosa/configuration.html:27
 msgid "Send"
-msgstr ""
+msgstr "Verzenden"
 
 #: ui/templates/ui/car_detail.html:378
 msgid "At Home"
-msgstr ""
+msgstr "Thuis"
 
 #: ui/templates/ui/car_detail.html:387
 msgid "Route plans"
-msgstr ""
+msgstr "Routeplannen"
 
 #: ui/templates/ui/car_detail.html:409 ui/templates/ui/car_detail.html:1774
 msgid "No route plans added"
-msgstr ""
+msgstr "Geen routeplannen toegevoegd"
 
 #: ui/templates/ui/car_detail.html:414
 msgid "Add/Edit a route plan"
-msgstr ""
+msgstr "Routeplan toevoegen/bewerken"
 
 #: ui/templates/ui/car_detail.html:416
 msgid "Name of the plan"
-msgstr ""
+msgstr "Naam van het plan"
 
 #: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:704
 msgid "Starting point"
-msgstr ""
+msgstr "Startpunt"
 
 #: ui/templates/ui/car_detail.html:426
 msgid "Add waypoint"
-msgstr ""
+msgstr "Tussenpunt toevoegen"
 
 #: ui/templates/ui/car_detail.html:428 ui/templates/ui/car_detail.html:705
 msgid "Destination point"
-msgstr ""
+msgstr "Bestemming"
 
 #: ui/templates/ui/car_detail.html:433
 msgid "Cancel"
-msgstr ""
+msgstr "Annuleren"
 
 #: ui/templates/ui/car_detail.html:443
 msgid "Favorite channels"
-msgstr ""
+msgstr "Favoriete kanalen"
 
 #: ui/templates/ui/car_detail.html:452 ui/templates/ui/car_detail.html:453
 #: ui/templates/ui/car_detail.html:454 ui/templates/ui/car_detail.html:455
@@ -2299,11 +2359,11 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:466 ui/templates/ui/car_detail.html:467
 #: ui/templates/ui/car_detail.html:468 ui/templates/ui/car_detail.html:2260
 msgid "No selected channel"
-msgstr ""
+msgstr "Geen kanaal geselecteerd"
 
 #: ui/templates/ui/car_detail.html:474
 msgid "Custom channels"
-msgstr ""
+msgstr "Aangepaste kanalen"
 
 #: ui/templates/ui/car_detail.html:482 ui/templates/ui/car_detail.html:483
 #: ui/templates/ui/car_detail.html:484 ui/templates/ui/car_detail.html:485
@@ -2315,31 +2375,31 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:498 ui/templates/ui/car_detail.html:499
 #: ui/templates/ui/car_detail.html:2336
 msgid "No content"
-msgstr ""
+msgstr "Geen inhoud"
 
 #: ui/templates/ui/car_detail.html:511
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #: ui/templates/ui/car_detail.html:512
 msgid "Timestamp"
-msgstr ""
+msgstr "Tijdstempel"
 
 #: ui/templates/ui/car_detail.html:513
 msgid "Additional Data"
-msgstr ""
+msgstr "Aanvullende gegevens"
 
 #: ui/templates/ui/car_detail.html:537
 msgid "Car Identification"
-msgstr ""
+msgstr "Voertuigidentificatie"
 
 #: ui/templates/ui/car_detail.html:560
 msgid "Leave empty to use default key"
-msgstr ""
+msgstr "Laat leeg om de standaardsleutel te gebruiken"
 
 #: ui/templates/ui/car_detail.html:568
 msgid "Skip authentication from TCU"
-msgstr ""
+msgstr "Authenticatie van TCU overslaan"
 
 #: ui/templates/ui/car_detail.html:569
 msgid ""
@@ -2347,18 +2407,22 @@ msgid ""
 "not saved due to an error. In this case, check this box to skip the "
 "authentication"
 msgstr ""
+"Bij LEAF-modellen vanaf AZE0 (2013) worden de gebruikersnaam en het "
+"wachtwoord die in het navigatiesysteem zijn ingevoerd door een fout niet "
+"opgeslagen. Vink in dat geval deze optie aan om de authenticatie over te "
+"slaan."
 
 #: ui/templates/ui/car_detail.html:577
 msgid "Battery & vehicle"
-msgstr ""
+msgstr "Accu en voertuig"
 
 #: ui/templates/ui/car_detail.html:582
 msgid "Car color"
-msgstr ""
+msgstr "Autokleur"
 
 #: ui/templates/ui/car_detail.html:590
 msgid "Maximum GIDs value"
-msgstr ""
+msgstr "Maximale GID-waarde"
 
 #: ui/templates/ui/car_detail.html:592
 #, python-format
@@ -2367,6 +2431,9 @@ msgid ""
 "For cars with swapped/replaced battery, please enter maximum amount of GIDS "
 "when battery is new (SoH 100%%)."
 msgstr ""
+"OpenCARWINGS probeert automatisch de accucapaciteit te herkennen en dit veld "
+"in te vullen. Voer bij auto's met een vervangen accupakket het maximale "
+"aantal GIDs in dat de accu had toen deze nieuw was (SoH 100%%)."
 
 #: ui/templates/ui/car_detail.html:598
 msgid ""
@@ -2375,147 +2442,156 @@ msgid ""
 "enabling this option, 'display' percentage value will be calculated, it may "
 "be inaccurate."
 msgstr ""
+"Bij auto's van de generatie AZE0 (vanaf 2013) kan de beschikbare "
+"accucapaciteit als percentage worden weergegeven. Deze functie is nooit "
+"geïmplementeerd voor de ZE0. Als je deze optie inschakelt, wordt het "
+"weergegeven percentage berekend; dit kan onnauwkeurig zijn."
 
 #: ui/templates/ui/car_detail.html:606
 msgid "Refresh intervals"
-msgstr ""
+msgstr "Vernieuwingsintervallen"
 
 #: ui/templates/ui/car_detail.html:611
 msgid "Periodic data refresh interval"
-msgstr ""
+msgstr "Interval voor periodiek vernieuwen van gegevens"
 
 #: ui/templates/ui/car_detail.html:619
 msgid "Periodic data refresh interval (while driving or charging)"
 msgstr ""
+"Interval voor periodiek vernieuwen van gegevens (tijdens rijden of laden)"
 
 #: ui/templates/ui/car_detail.html:631 ui/templates/ui/setup/step4.html:29
 msgid "SMS provider"
-msgstr ""
+msgstr "Sms-provider"
 
 #: ui/templates/ui/car_detail.html:669
 msgid "Transfer ownership"
-msgstr ""
+msgstr "Eigendom overdragen"
 
 #: ui/templates/ui/car_detail.html:674
 #, python-format
 msgid "A transfer link for %(email)s is waiting to be used."
 msgstr ""
+"Er staat een overdrachtslink voor %(email)s klaar die nog moet worden "
+"gebruikt."
 
 #: ui/templates/ui/car_detail.html:676
 msgid "Send the new owner a link that moves the car to their account."
 msgstr ""
+"Stuur de nieuwe eigenaar een link waarmee de auto naar diens account wordt "
+"overgezet."
 
 #: ui/templates/ui/car_detail.html:678
 msgid "Manage transfer"
-msgstr ""
+msgstr "Overdracht beheren"
 
 #: ui/templates/ui/car_detail.html:678
 msgid "Transfer this car"
-msgstr ""
+msgstr "Deze auto overdragen"
 
 #: ui/templates/ui/car_detail.html:684
 msgid "Remove car"
-msgstr ""
+msgstr "Auto verwijderen"
 
 #: ui/templates/ui/car_detail.html:703
 msgid "Set car location as"
-msgstr ""
+msgstr "Autolocatie instellen als"
 
 #: ui/templates/ui/car_detail.html:722
 msgid "Select data channel"
-msgstr ""
+msgstr "Gegevenskanaal selecteren"
 
 #: ui/templates/ui/car_detail.html:757
 msgid "Edit data channel"
-msgstr ""
+msgstr "Gegevenskanaal bewerken"
 
 #: ui/templates/ui/car_detail.html:758
 msgid "Channel name"
-msgstr ""
+msgstr "Kanaalnaam"
 
 #: ui/templates/ui/car_detail.html:762
 msgid "Channel icon"
-msgstr ""
+msgstr "Kanaalpictogram"
 
 #: ui/templates/ui/car_detail.html:773
 msgid "Data URL"
-msgstr ""
+msgstr "Gegevens-URL"
 
 #: ui/templates/ui/car_detail.html:775
 msgid "Data URL format and documentation"
-msgstr ""
+msgstr "Indeling en documentatie van de gegevens-URL"
 
 #: ui/templates/ui/car_detail.html:779
 msgid "Allow sending current vehicle location"
-msgstr ""
+msgstr "Verzenden van de huidige voertuiglocatie toestaan"
 
 #: ui/templates/ui/car_detail.html:801 ui/templates/ui/car_detail.html:2440
 msgid "Edit timer"
-msgstr ""
+msgstr "Timer bewerken"
 
 #: ui/templates/ui/car_detail.html:802
 msgid "Timer name"
-msgstr ""
+msgstr "Timernaam"
 
 #: ui/templates/ui/car_detail.html:807
 msgid "Enabled"
-msgstr ""
+msgstr "Ingeschakeld"
 
 #: ui/templates/ui/car_detail.html:810
 msgid "Select time"
-msgstr ""
+msgstr "Tijd selecteren"
 
 #: ui/templates/ui/car_detail.html:820
 msgid "Command"
-msgstr ""
+msgstr "Opdracht"
 
 #: ui/templates/ui/car_detail.html:830
 msgid "One-time"
-msgstr ""
+msgstr "Eenmalig"
 
 #: ui/templates/ui/car_detail.html:833
 msgid "Repeating"
-msgstr ""
+msgstr "Herhalen"
 
 #: ui/templates/ui/car_detail.html:845
 msgid "Select date"
-msgstr ""
+msgstr "Datum selecteren"
 
 #: ui/templates/ui/car_detail.html:851
 msgid "Monday"
-msgstr ""
+msgstr "Maandag"
 
 #: ui/templates/ui/car_detail.html:855
 msgid "Tuesday"
-msgstr ""
+msgstr "Dinsdag"
 
 #: ui/templates/ui/car_detail.html:859
 msgid "Wednesday"
-msgstr ""
+msgstr "Woensdag"
 
 #: ui/templates/ui/car_detail.html:863
 msgid "Thursday"
-msgstr ""
+msgstr "Donderdag"
 
 #: ui/templates/ui/car_detail.html:867
 msgid "Friday"
-msgstr ""
+msgstr "Vrijdag"
 
 #: ui/templates/ui/car_detail.html:871
 msgid "Saturday"
-msgstr ""
+msgstr "Zaterdag"
 
 #: ui/templates/ui/car_detail.html:875
 msgid "Sunday"
-msgstr ""
+msgstr "Zondag"
 
 #: ui/templates/ui/car_detail.html:892
 msgid "Select a location for this point before saving."
-msgstr ""
+msgstr "Selecteer een locatie voor dit punt voordat je opslaat."
 
 #: ui/templates/ui/car_detail.html:910
 msgid "SMS from your device"
-msgstr ""
+msgstr "Sms vanaf je apparaat"
 
 #: ui/templates/ui/car_detail.html:1271 ui/templates/ui/car_detail.html:1273
 #: ui/templates/ui/car_detail.html:1277 ui/templates/ui/car_detail.html:1278
@@ -2524,15 +2600,15 @@ msgstr ""
 #: ui/templates/ui/ficosa/configuration.html:331
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "Error sending command"
-msgstr ""
+msgstr "Fout bij verzenden van opdracht"
 
 #: ui/templates/ui/car_detail.html:1342
 msgid "Plugged In"
-msgstr ""
+msgstr "Aangesloten"
 
 #: ui/templates/ui/car_detail.html:1342
 msgid "Unplugged"
-msgstr ""
+msgstr "Losgekoppeld"
 
 #: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
 #: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
@@ -2543,7 +2619,7 @@ msgstr ""
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 #: ui/templates/ui/car_detail.html:1397 ui/templates/ui/car_detail.html:1398
 #: ui/templates/ui/car_detail.html:1399 ui/templates/ui/car_detail.html:1400
@@ -2554,146 +2630,146 @@ msgstr ""
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "No"
-msgstr ""
+msgstr "Nee"
 
 #: ui/templates/ui/car_detail.html:1557 ui/templates/ui/car_detail.html:1565
 #: ui/templates/ui/car_detail.html:1566
 msgid "Error sending location to car"
-msgstr ""
+msgstr "Fout bij verzenden van locatie naar auto"
 
 #: ui/templates/ui/car_detail.html:1559
 msgid "Location sent!"
-msgstr ""
+msgstr "Locatie verzonden!"
 
 #: ui/templates/ui/car_detail.html:1615 ui/templates/ui/car_detail.html:1678
 #: ui/templates/ui/car_detail.html:2073
 msgid "No address"
-msgstr ""
+msgstr "Geen adres"
 
 #: ui/templates/ui/car_detail.html:1625 ui/templates/ui/car_detail.html:1952
 msgid "Could not get location from map link"
-msgstr ""
+msgstr "Kon de locatie niet ophalen uit de kaartlink"
 
 #: ui/templates/ui/car_detail.html:1631 ui/templates/ui/car_detail.html:1703
 #: ui/templates/ui/car_detail.html:1958 ui/templates/ui/car_detail.html:2010
 msgid "Error searching locations"
-msgstr ""
+msgstr "Fout bij zoeken naar locaties"
 
 #: ui/templates/ui/car_detail.html:1697 ui/templates/ui/car_detail.html:2004
 msgid "Search did not find any locations"
-msgstr ""
+msgstr "Zoekopdracht heeft geen locaties gevonden"
 
 #: ui/templates/ui/car_detail.html:1722
 msgid "Connection established!"
-msgstr ""
+msgstr "Verbinding tot stand gebracht!"
 
 #: ui/templates/ui/car_detail.html:1727
 msgid "Reconnecting..."
-msgstr ""
+msgstr "Opnieuw verbinden..."
 
 #: ui/templates/ui/car_detail.html:2018
 msgid "Cannot add a new waypoint"
-msgstr ""
+msgstr "Kan geen nieuw tussenpunt toevoegen"
 
 #: ui/templates/ui/car_detail.html:2018
 msgid "Maximum number of waypoints reached"
-msgstr ""
+msgstr "Maximumaantal tussenpunten bereikt"
 
 #: ui/templates/ui/car_detail.html:2051
 msgid "Waypoint"
-msgstr ""
+msgstr "Tussenpunt"
 
 #: ui/templates/ui/car_detail.html:2117 ui/templates/ui/car_detail.html:2126
 #: ui/templates/ui/car_detail.html:2127
 msgid "Error saving the route plan"
-msgstr ""
+msgstr "Fout bij opslaan van het routeplan"
 
 #: ui/templates/ui/car_detail.html:2119
 msgid "Route plan saved!"
-msgstr ""
+msgstr "Routeplan opgeslagen!"
 
 #: ui/templates/ui/car_detail.html:2155
 msgid "Cannot add new route plan"
-msgstr ""
+msgstr "Kan geen nieuw routeplan toevoegen"
 
 #: ui/templates/ui/car_detail.html:2155
 msgid "You have too many route plans, please delete one and try again."
-msgstr ""
+msgstr "Je hebt te veel routeplannen. Verwijder er één en probeer het opnieuw."
 
 #: ui/templates/ui/car_detail.html:2225
 msgid "Are you sure you want to delete this route plan?"
-msgstr ""
+msgstr "Weet je zeker dat je dit routeplan wilt verwijderen?"
 
 #: ui/templates/ui/car_detail.html:2238 ui/templates/ui/car_detail.html:2245
 #: ui/templates/ui/car_detail.html:2246
 msgid "Error deleting the route plan"
-msgstr ""
+msgstr "Fout bij verwijderen van het routeplan"
 
 #: ui/templates/ui/car_detail.html:2240
 msgid "Route plan removed!"
-msgstr ""
+msgstr "Routeplan verwijderd!"
 
 #: ui/templates/ui/car_detail.html:2405 ui/templates/ui/car_detail.html:2413
 #: ui/templates/ui/car_detail.html:2414
 msgid "Error saving CARWINGS settings"
-msgstr ""
+msgstr "Fout bij opslaan van CARWINGS-instellingen"
 
 #: ui/templates/ui/car_detail.html:2407
 msgid "CARWINGS settings saved!"
-msgstr ""
+msgstr "CARWINGS-instellingen opgeslagen!"
 
 #: ui/templates/ui/car_detail.html:2420
 msgid "Add timer"
-msgstr ""
+msgstr "Timer toevoegen"
 
 #: ui/templates/ui/car_detail.html:2571 ui/templates/ui/car_detail.html:2574
 msgid "Missing field"
-msgstr ""
+msgstr "Verplicht veld ontbreekt"
 
 #: ui/templates/ui/car_detail.html:2571
 msgid "Please enter valid date for the timer"
-msgstr ""
+msgstr "Voer een geldige datum in voor de timer"
 
 #: ui/templates/ui/car_detail.html:2574
 msgid "Please select at least one weekday"
-msgstr ""
+msgstr "Selecteer ten minste één weekdag"
 
 #: ui/templates/ui/car_detail.html:2595 ui/templates/ui/car_detail.html:2603
 #: ui/templates/ui/car_detail.html:2604 ui/templates/ui/car_detail.html:2626
 #: ui/templates/ui/car_detail.html:2635 ui/templates/ui/car_detail.html:2636
 msgid "Error saving the timer"
-msgstr ""
+msgstr "Fout bij opslaan van de timer"
 
 #: ui/templates/ui/car_detail.html:2597 ui/templates/ui/car_detail.html:2628
 msgid "Timer saved!"
-msgstr ""
+msgstr "Timer opgeslagen!"
 
 #: ui/templates/ui/car_detail.html:2643
 msgid "Are you sure you want to delete this timer?"
-msgstr ""
+msgstr "Weet je zeker dat je deze timer wilt verwijderen?"
 
 #: ui/templates/ui/car_detail.html:2652
 msgid "Timer removed!"
-msgstr ""
+msgstr "Timer verwijderd!"
 
 #: ui/templates/ui/car_detail.html:2655 ui/templates/ui/car_detail.html:2657
 #: ui/templates/ui/car_detail.html:2661 ui/templates/ui/car_detail.html:2662
 msgid "Error deleting the timer"
-msgstr ""
+msgstr "Fout bij verwijderen van de timer"
 
 #: ui/templates/ui/car_list.html:5 ui/templates/ui/car_list.html:33
 msgid "My cars"
-msgstr ""
+msgstr "Mijn auto's"
 
 #: ui/templates/ui/car_list.html:70
 msgid "No cars added."
-msgstr ""
+msgstr "Geen auto's toegevoegd."
 
 #: ui/templates/ui/car_transfer.html:4 ui/templates/ui/car_transfer.html:8
 #: ui/templates/ui/car_transfer_create.html:5
 #: ui/templates/ui/car_transfer_create.html:9
 msgid "Transfer Ownership"
-msgstr ""
+msgstr "Eigendom overdragen"
 
 #: ui/templates/ui/car_transfer.html:31
 #, python-format
@@ -2701,33 +2777,39 @@ msgid ""
 "<strong>%(from)s</strong> is transferring this car to you. Press Transfer to "
 "become its owner."
 msgstr ""
+"<strong>%(from)s</strong> draagt deze auto aan je over. Klik op Overdragen "
+"om de nieuwe eigenaar te worden."
 
 #: ui/templates/ui/car_transfer.html:40
 #: ui/templates/ui/car_transfer_create.html:38
 msgid "VIN"
-msgstr ""
+msgstr "VIN"
 
 #: ui/templates/ui/car_transfer.html:45
 msgid ""
 "The previous owner's alerts, trips, charges, vehicle data, saved locations, "
 "routes and timers stay on the car."
 msgstr ""
+"De meldingen, ritten, laadsessies, voertuiggegevens, opgeslagen locaties, "
+"routes en timers van de vorige eigenaar blijven bij de auto."
 
 #: ui/templates/ui/car_transfer.html:47
 msgid ""
 "The previous owner's alerts, trips, charges, vehicle data, saved locations, "
 "routes and timers will be deleted."
 msgstr ""
+"De meldingen, ritten, laadsessies, voertuiggegevens, opgeslagen locaties, "
+"routes en timers van de vorige eigenaar worden verwijderd."
 
 #: ui/templates/ui/car_transfer.html:49
 #: ui/templates/ui/car_transfer_create.html:56
 #, python-format
 msgid "This link expires on %(expires)s."
-msgstr ""
+msgstr "Deze link verloopt op %(expires)s."
 
 #: ui/templates/ui/car_transfer.html:54
 msgid "Transfer"
-msgstr ""
+msgstr "Overdragen"
 
 #: ui/templates/ui/car_transfer_create.html:44
 #, python-format
@@ -2735,38 +2817,45 @@ msgid ""
 "This car has a transfer link for <strong>%(email)s</strong>. The car becomes "
 "theirs when they open the link and press Transfer."
 msgstr ""
+"Voor deze auto is een overdrachtslink aangemaakt voor <strong>%(email)s</"
+"strong>. De auto wordt van hen zodra ze de link openen en op Overdragen "
+"klikken."
 
 #: ui/templates/ui/car_transfer_create.html:45
 msgid "Copied"
-msgstr ""
+msgstr "Gekopieerd"
 
 #: ui/templates/ui/car_transfer_create.html:48
 msgid "Copy"
-msgstr ""
+msgstr "Kopiëren"
 
 #: ui/templates/ui/car_transfer_create.html:52
 msgid ""
 "Your alerts, trips, charges, vehicle data, saved locations, routes and "
 "timers stay on the car."
 msgstr ""
+"Je meldingen, ritten, laadsessies, voertuiggegevens, opgeslagen locaties, "
+"routes en timers blijven bij de auto."
 
 #: ui/templates/ui/car_transfer_create.html:54
 msgid ""
 "Your alerts, trips, charges, vehicle data, saved locations, routes and "
 "timers will be deleted when the car is transferred."
 msgstr ""
+"Je meldingen, ritten, laadsessies, voertuiggegevens, opgeslagen locaties, "
+"routes en timers worden verwijderd wanneer de auto wordt overgedragen."
 
 #: ui/templates/ui/car_transfer_create.html:60
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Overdracht annuleren"
 
 #: ui/templates/ui/car_transfer_create.html:63
 msgid "Send a new link"
-msgstr ""
+msgstr "Nieuwe link verzenden"
 
 #: ui/templates/ui/car_transfer_create.html:64
 msgid "A new link replaces the one above."
-msgstr ""
+msgstr "Een nieuwe link vervangt de bovenstaande link."
 
 #: ui/templates/ui/car_transfer_create.html:66
 msgid ""
@@ -2774,46 +2863,53 @@ msgid ""
 "their account when they open it and press Transfer. Until then, the car "
 "stays yours."
 msgstr ""
+"Voer het e-mailadres van de nieuwe eigenaar in. Deze ontvangt een link; de "
+"auto wordt naar diens account overgezet zodra die de link opent en op "
+"Overdragen klikt. Tot die tijd blijft de auto van jou."
 
 #: ui/templates/ui/car_transfer_create.html:72
 msgid "Create transfer link"
-msgstr ""
+msgstr "Overdrachtslink aanmaken"
 
 #: ui/templates/ui/car_transfer_create.html:73
 msgid "Back to car"
-msgstr ""
+msgstr "Terug naar auto"
 
 #: ui/templates/ui/change_carwings_password.html:5
 #: ui/templates/ui/change_carwings_password.html:9
 msgid "Change CARWINGS password"
-msgstr ""
+msgstr "CARWINGS-wachtwoord wijzigen"
 
 #: ui/templates/ui/change_carwings_password.html:10
 msgid ""
 "This password is used for authentication between your cars and this server."
 msgstr ""
+"Dit wachtwoord wordt gebruikt voor authenticatie tussen je auto's en deze "
+"server."
 
 #: ui/templates/ui/change_carwings_password.html:10
 msgid ""
 "Please keep in mind, that connection may be disturbed until you save your "
 "new password in the car."
 msgstr ""
+"Houd er rekening mee dat de verbinding mogelijk wordt verstoord totdat je "
+"het nieuwe wachtwoord in de auto hebt opgeslagen."
 
 #: ui/templates/ui/change_carwings_password.html:36
 #: ui/templates/ui/change_command_pin.html:36
 #: ui/templates/ui/change_password.html:36
 msgid "Change Password"
-msgstr ""
+msgstr "Wachtwoord wijzigen"
 
 #: ui/templates/ui/change_command_pin.html:5
 #: ui/templates/ui/change_command_pin.html:9
 msgid "Change Command Pin"
-msgstr ""
+msgstr "Opdracht-pincode wijzigen"
 
 #: ui/templates/ui/change_command_pin.html:5
 #: ui/templates/ui/change_command_pin.html:9
 msgid "Set Command Pin"
-msgstr ""
+msgstr "Opdracht-pincode instellen"
 
 #: ui/templates/ui/change_command_pin.html:10
 #: ui/templates/ui/snippets/security.html:16
@@ -2821,6 +2917,8 @@ msgid ""
 "This PIN-Code is used for sensitive vehicle commands, like door locking, "
 "find my car, etc."
 msgstr ""
+"Deze pincode wordt gebruikt voor gevoelige voertuigopdrachten, zoals deuren "
+"vergrendelen, mijn auto zoeken, enzovoort."
 
 #: ui/templates/ui/change_password.html:5
 #: ui/templates/ui/change_password.html:10
@@ -2828,46 +2926,48 @@ msgstr ""
 #: ui/templates/ui/reset_password_confirm.html:9
 #: ui/templates/ui/reset_password_confirm.html:61
 msgid "Change password"
-msgstr ""
+msgstr "Wachtwoord wijzigen"
 
 #: ui/templates/ui/enroll_2fa.html:11
 msgid "Enable Two-Factor Authentication"
-msgstr ""
+msgstr "Tweestapsverificatie inschakelen"
 
 #: ui/templates/ui/enroll_2fa.html:12
 msgid ""
 "Scan the QR code below with your authenticator app, then enter the code it "
 "generates to confirm."
 msgstr ""
+"Scan de onderstaande QR-code met je authenticator-app en voer vervolgens de "
+"gegenereerde code in ter bevestiging."
 
 #: ui/templates/ui/enroll_2fa.html:25
 msgid "QR code for authenticator app"
-msgstr ""
+msgstr "QR-code voor authenticator-app"
 
 #: ui/templates/ui/enroll_2fa.html:29
 msgid "Can't scan? Enter this key manually:"
-msgstr ""
+msgstr "Kun je niet scannen? Voer deze sleutel handmatig in:"
 
 #: ui/templates/ui/enroll_2fa.html:31
 msgid "Re-generate key"
-msgstr ""
+msgstr "Sleutel opnieuw genereren"
 
 #: ui/templates/ui/enroll_2fa.html:38 ui/templates/ui/reverify_otp.html:30
 #: ui/templates/ui/signin_otp.html:11
 msgid "Enter the 6-digit code"
-msgstr ""
+msgstr "Voer de 6-cijferige code in"
 
 #: ui/templates/ui/enroll_2fa.html:56
 msgid "Verify & Enable"
-msgstr ""
+msgstr "Controleren en inschakelen"
 
 #: ui/templates/ui/enroll_2fa_re.html:5
 msgid "Save Your Recovery Code"
-msgstr ""
+msgstr "Bewaar je herstelcode"
 
 #: ui/templates/ui/enroll_2fa_re.html:11
 msgid "2FA Enabled"
-msgstr ""
+msgstr "Tweestapsverificatie ingeschakeld"
 
 #: ui/templates/ui/enroll_2fa_re.html:13
 msgid ""
@@ -2875,70 +2975,73 @@ msgid ""
 "authenticator app, it's the only way to get back into your account. It will "
 "not be shown again."
 msgstr ""
+"Bewaar deze herstelcode op een veilige plek. Als je geen toegang meer hebt "
+"tot je authenticator-app, is dit de enige manier om weer toegang tot je "
+"account te krijgen. De code wordt niet opnieuw getoond."
 
 #: ui/templates/ui/enroll_2fa_re.html:23 ui/templates/ui/setup/step0.html:72
 #: ui/templates/ui/snippets/security.html:59
 msgid "Continue"
-msgstr ""
+msgstr "Doorgaan"
 
 #: ui/templates/ui/ficosa/configuration.html:11
 msgid "Select a menu to get started"
-msgstr ""
+msgstr "Selecteer een menu om te beginnen"
 
 #: ui/templates/ui/ficosa/configuration.html:26
 msgid "Request current configuration"
-msgstr ""
+msgstr "Huidige configuratie opvragen"
 
 #: ui/templates/ui/ficosa/configuration.html:40
 msgid "Modify value"
-msgstr ""
+msgstr "Waarde wijzigen"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Unmodified"
-msgstr ""
+msgstr "Ongewijzigd"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Deactivate"
-msgstr ""
+msgstr "Deactiveren"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Activate"
-msgstr ""
+msgstr "Activeren"
 
 #: ui/templates/ui/ficosa/configuration.html:197
 #: ui/templates/ui/ficosa/configuration.html:224
 #: ui/templates/ui/ficosa/configuration.html:361
 msgid "Last value:"
-msgstr ""
+msgstr "Laatste waarde:"
 
 #: ui/templates/ui/ficosa/configuration.html:278
 #: ui/templates/ui/ficosa/configuration.html:294
 #: ui/templates/ui/ficosa/configuration.html:297
 msgid "is more than"
-msgstr ""
+msgstr "is groter dan"
 
 #: ui/templates/ui/ficosa/configuration.html:281
 #: ui/templates/ui/ficosa/configuration.html:300
 msgid "is less than"
-msgstr ""
+msgstr "is kleiner dan"
 
 #: ui/templates/ui/ficosa/configuration.html:294
 #: ui/templates/ui/ficosa/configuration.html:297
 #: ui/templates/ui/ficosa/configuration.html:300
 msgid "character(s)"
-msgstr ""
+msgstr "teken(s)"
 
 #: ui/templates/ui/ficosa/configuration.html:303
 msgid "value only accepts following characters:"
-msgstr ""
+msgstr "waarde accepteert alleen de volgende tekens:"
 
 #: ui/templates/ui/ficosa/configuration.html:306
 msgid "value only accepts following characters"
-msgstr ""
+msgstr "waarde accepteert alleen de volgende tekens"
 
 #: ui/templates/ui/ficosa/configuration.html:314
 msgid "value is out of range"
-msgstr ""
+msgstr "waarde valt buiten het toegestane bereik"
 
 #: ui/templates/ui/ficosa/configuration.html:323
 msgid " has invalid choice"
@@ -2946,435 +3049,446 @@ msgstr ""
 
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "No changes to send!"
-msgstr ""
+msgstr "Geen wijzigingen om te verzenden!"
 
 #: ui/templates/ui/ficosa/veh_health.html:6
 msgid "Vehicle Health"
-msgstr ""
+msgstr "Voertuigstatus"
 
 #: ui/templates/ui/ficosa/veh_health.html:11
 msgid "TPMS Warning"
-msgstr ""
+msgstr "TPMS-waarschuwing"
 
 #: ui/templates/ui/ficosa/veh_health.html:18
 msgid "Maintenance Alert"
-msgstr ""
+msgstr "Onderhoudswaarschuwing"
 
 #: ui/templates/ui/ficosa/veh_health.html:25
 msgid "Mileage"
-msgstr ""
+msgstr "Kilometerstand"
 
 #: ui/templates/ui/ficosa/veh_health.html:39
 #: ui/templates/ui/probeviewer/trip.html:130
 msgid "Tire Pressures (TPMS)"
-msgstr ""
+msgstr "Bandenspanning (TPMS)"
 
 #: ui/templates/ui/ficosa/veh_health.html:47
 #: ui/templates/ui/probeviewer/trip.html:170
 msgid "FL"
-msgstr ""
+msgstr "Linksvoor"
 
 #: ui/templates/ui/ficosa/veh_health.html:52
 #: ui/templates/ui/probeviewer/trip.html:174
 msgid "FR"
-msgstr ""
+msgstr "Rechtsvoor"
 
 #: ui/templates/ui/ficosa/veh_health.html:57
 #: ui/templates/ui/probeviewer/trip.html:178
 msgid "RL"
-msgstr ""
+msgstr "Linksachter"
 
 #: ui/templates/ui/ficosa/veh_health.html:62
 #: ui/templates/ui/probeviewer/trip.html:182
 msgid "RR"
-msgstr ""
+msgstr "Rechtsachter"
 
 #: ui/templates/ui/ficosa/veh_health.html:70
 msgid "Diagnostic Trouble Codes"
-msgstr ""
+msgstr "Diagnostische foutcodes"
 
 #: ui/templates/ui/ficosa/veh_health.html:73
 msgid "Read at"
-msgstr ""
+msgstr "Uitgelezen op"
 
 #: ui/templates/ui/ficosa/veh_health.html:80
 #: ui/templates/ui/probeviewer/main.html:942
 msgid "ECU"
-msgstr ""
+msgstr "ECU"
 
 #: ui/templates/ui/ficosa/veh_health.html:81
 #: ui/templates/ui/probeviewer/main.html:943
 msgid "Code"
-msgstr ""
+msgstr "Code"
 
 #: ui/templates/ui/ficosa/veh_health.html:82
 msgid "Warning Light"
-msgstr ""
+msgstr "Waarschuwingslampje"
 
 #: ui/templates/ui/ficosa/veh_health.html:96
 #: ui/templates/ui/probeviewer/main.html:953
 msgid "No long trouble codes reported"
-msgstr ""
+msgstr "Geen lange foutcodes gemeld"
 
 #: ui/templates/ui/ficosa/veh_health.html:108
 msgid "No short trouble codes reported"
-msgstr ""
+msgstr "Geen korte foutcodes gemeld"
 
 #: ui/templates/ui/ficosa/veh_health.html:160
 msgid "yes"
-msgstr ""
+msgstr "ja"
 
 #: ui/templates/ui/ficosa/veh_health.html:160
 msgid "no"
-msgstr ""
+msgstr "nee"
 
 #: ui/templates/ui/ficosa/veh_health.html:165
 msgid "No trouble codes reported"
-msgstr ""
+msgstr "Geen foutcodes gemeld"
 
 #: ui/templates/ui/landing.html:5
 msgid "CARWINGS reborn"
-msgstr ""
+msgstr "CARWINGS herboren"
 
 #: ui/templates/ui/landing.html:32
 msgid "Enter your username"
-msgstr ""
+msgstr "Voer je gebruikersnaam in"
 
 #: ui/templates/ui/landing.html:41
 msgid "Enter your password"
-msgstr ""
+msgstr "Voer je wachtwoord in"
 
 #: ui/templates/ui/landing.html:52 ui/templates/ui/signin.html:19
 msgid "Forgot password?"
-msgstr ""
+msgstr "Wachtwoord vergeten?"
 
 #: ui/templates/ui/landing.html:83
 msgid "Make your car hi-tech again!"
-msgstr ""
+msgstr "Geef je auto weer moderne technologie!"
 
 #: ui/templates/ui/landing.html:86
 msgid ""
 "OpenCARWINGS restores original CARWINGS functionality of Nissan vehicles, "
 "bringing smart features back, often way better than the original!"
 msgstr ""
+"OpenCARWINGS herstelt de oorspronkelijke CARWINGS-functionaliteit van Nissan-"
+"auto's en brengt slimme functies terug, vaak veel beter dan het origineel!"
 
 #: ui/templates/ui/landing.html:90
 msgid "Get Started"
-msgstr ""
+msgstr "Aan de slag"
 
 #: ui/templates/ui/probeviewer/main.html:10
 #: ui/templates/ui/probeviewer/main.html:63
 #: ui/templates/ui/probeviewer/trip.html:10
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Vehicle data viewer"
-msgstr ""
+msgstr "Voertuiggegevens bekijken"
 
 #: ui/templates/ui/probeviewer/main.html:57
 #: ui/templates/ui/probeviewer/trip.html:16
 #: ui/templates/ui/signin_otp_re.html:18
 msgid "Back"
-msgstr ""
+msgstr "Terug"
 
 #: ui/templates/ui/probeviewer/main.html:102
 msgid "Latest"
-msgstr ""
+msgstr "Meest recent"
 
 #: ui/templates/ui/probeviewer/main.html:103
 msgid "Lifetime statistics"
-msgstr ""
+msgstr "Statistieken over de gehele gebruiksduur"
 
 #: ui/templates/ui/probeviewer/main.html:104
 msgid "DOT-files"
-msgstr ""
+msgstr "DOT-bestanden"
 
 #: ui/templates/ui/probeviewer/main.html:105
 #: ui/templates/ui/probeviewer/main.html:367
 msgid "Trips"
-msgstr ""
+msgstr "Ritten"
 
 #: ui/templates/ui/probeviewer/main.html:106
 msgid "Monthly statistics"
-msgstr ""
+msgstr "Maandstatistieken"
 
 #: ui/templates/ui/probeviewer/main.html:107
 msgid "Location history"
-msgstr ""
+msgstr "Locatiegeschiedenis"
 
 #: ui/templates/ui/probeviewer/main.html:108
 msgid "Charging history"
-msgstr ""
+msgstr "Laadgeschiedenis"
 
 #: ui/templates/ui/probeviewer/main.html:109
 msgid "Charges"
-msgstr ""
+msgstr "Laadsessies"
 
 #: ui/templates/ui/probeviewer/main.html:110
 msgid "Excessive idling history"
-msgstr ""
+msgstr "Geschiedenis van overmatig stationair draaien"
 
 #: ui/templates/ui/probeviewer/main.html:111
 msgid "Excessive A/C history"
-msgstr ""
+msgstr "Geschiedenis van overmatig gebruik van de airconditioning"
 
 #: ui/templates/ui/probeviewer/main.html:112
 msgid "ABS history"
-msgstr ""
+msgstr "ABS-geschiedenis"
 
 #: ui/templates/ui/probeviewer/main.html:113
 msgid "DTC history"
-msgstr ""
+msgstr "DTC-geschiedenis"
 
 #: ui/templates/ui/probeviewer/main.html:114
 msgid "MSN history"
-msgstr ""
+msgstr "MSN-geschiedenis"
 
 #: ui/templates/ui/probeviewer/main.html:130
 msgid "Phone contacts in memory"
-msgstr ""
+msgstr "Telefooncontacten in geheugen"
 
 #: ui/templates/ui/probeviewer/main.html:131
 msgid "Locations saved in address book"
-msgstr ""
+msgstr "Opgeslagen locaties in adresboek"
 
 #: ui/templates/ui/probeviewer/main.html:135
 #: ui/templates/ui/probeviewer/main.html:169
 msgid "Telemetry configuration"
-msgstr ""
+msgstr "Telemetrieconfiguratie"
 
 #: ui/templates/ui/probeviewer/main.html:137
 msgid "Telemetry Configuration ID"
-msgstr ""
+msgstr "Telemetrieconfiguratie-ID"
 
 #: ui/templates/ui/probeviewer/main.html:139
 msgid "New Telemetry Configuration ID"
-msgstr ""
+msgstr "Nieuwe telemetrieconfiguratie-ID"
 
 #: ui/templates/ui/probeviewer/main.html:142
 msgid "Configuration update status"
-msgstr ""
+msgstr "Status configuratie-update"
 
 #: ui/templates/ui/probeviewer/main.html:145
 msgid ""
 "Please turn on the car for vehicle data auto-update or access a CARWINGS "
 "data channel to perform configuration update."
 msgstr ""
+"Zet de auto aan om voertuiggegevens automatisch bij te werken of open een "
+"CARWINGS-gegevenskanaal om de configuratie bij te werken."
 
 #: ui/templates/ui/probeviewer/main.html:149
 msgid "Cancel update"
-msgstr ""
+msgstr "Update annuleren"
 
 #: ui/templates/ui/probeviewer/main.html:155
 msgid "New Telemetry Configuration"
-msgstr ""
+msgstr "Nieuwe telemetrieconfiguratie"
 
 #: ui/templates/ui/probeviewer/main.html:163
 msgid "Update"
-msgstr ""
+msgstr "Bijwerken"
 
 #: ui/templates/ui/probeviewer/main.html:170
 msgid "Telemetry configuration has moved to 'TCU Configuration' tab!"
 msgstr ""
+"Telemetrieconfiguratie is verplaatst naar het tabblad 'TCU-configuratie'!"
 
 #: ui/templates/ui/probeviewer/main.html:177
 #: ui/templates/ui/probeviewer/main.html:205
 msgid "No vehicle data available"
-msgstr ""
+msgstr "Geen voertuiggegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:190
 #: ui/templates/ui/probeviewer/trip.html:147
 msgid "A/C usage"
-msgstr ""
+msgstr "Gebruik airconditioning"
 
 #: ui/templates/ui/probeviewer/main.html:191
 msgid "Headlights usage"
-msgstr ""
+msgstr "Gebruik koplampen"
 
 #: ui/templates/ui/probeviewer/main.html:192
 #: ui/templates/ui/probeviewer/main.html:366
 #: ui/templates/ui/probeviewer/trip.html:32
 msgid "Average speed"
-msgstr ""
+msgstr "Gemiddelde snelheid"
 
 #: ui/templates/ui/probeviewer/main.html:193
 msgid "Energy regeneration"
-msgstr ""
+msgstr "Energieterugwinning"
 
 #: ui/templates/ui/probeviewer/main.html:194
 #: ui/templates/ui/probeviewer/main.html:198
 msgid "Energy consumption"
-msgstr ""
+msgstr "Energieverbruik"
 
 #: ui/templates/ui/probeviewer/main.html:195
 msgid "Runtime"
-msgstr ""
+msgstr "Gebruiksduur"
 
 #: ui/templates/ui/probeviewer/main.html:196
 msgid "Lifetime data mileage"
-msgstr ""
+msgstr "Kilometerstand over de gehele gebruiksduur"
 
 #: ui/templates/ui/probeviewer/main.html:234
 msgid "Download CSV"
-msgstr ""
+msgstr "CSV downloaden"
 
 #: ui/templates/ui/probeviewer/main.html:279
 msgid "No DOT data available"
-msgstr ""
+msgstr "Geen DOT-gegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:280
 msgid "DOT data comes available on next startup after a trip."
-msgstr ""
+msgstr "DOT-gegevens worden beschikbaar bij de volgende start na een rit."
 
 #: ui/templates/ui/probeviewer/main.html:341
 msgid "No trip data available"
-msgstr ""
+msgstr "Geen ritgegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:364
 msgid "Driving distance"
-msgstr ""
+msgstr "Afgelegde afstand"
 
 #: ui/templates/ui/probeviewer/main.html:365
 msgid "Driving time"
-msgstr ""
+msgstr "Rijtijd"
 
 #: ui/templates/ui/probeviewer/main.html:368
 #: ui/templates/ui/probeviewer/trip.html:195
 msgid "Regenerated energy"
-msgstr ""
+msgstr "Teruggewonnen energie"
 
 #: ui/templates/ui/probeviewer/main.html:369
 msgid "Consumed energy"
-msgstr ""
+msgstr "Verbruikte energie"
 
 #: ui/templates/ui/probeviewer/main.html:372
 #: ui/templates/ui/probeviewer/trip.html:83
 #: ui/templates/ui/probeviewer/trip.html:89
 msgid "Average consumption"
-msgstr ""
+msgstr "Gemiddeld verbruik"
 
 #: ui/templates/ui/probeviewer/main.html:379
 #: ui/templates/ui/probeviewer/trip.html:153
 msgid "Average acceleration"
-msgstr ""
+msgstr "Gemiddelde acceleratie"
 
 #: ui/templates/ui/probeviewer/main.html:418
 msgid "No monthly analytics available"
-msgstr ""
+msgstr "Geen maandstatistieken beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:419
 msgid "Monthly analytics information comes available at the end of the month."
-msgstr ""
+msgstr "Maandstatistieken worden aan het einde van de maand beschikbaar."
 
 #: ui/templates/ui/probeviewer/main.html:437
 msgid "Single Day"
-msgstr ""
+msgstr "Eén dag"
 
 #: ui/templates/ui/probeviewer/main.html:441
 msgid "Single Week"
-msgstr ""
+msgstr "Eén week"
 
 #: ui/templates/ui/probeviewer/main.html:445
 msgid "Single Month"
-msgstr ""
+msgstr "Eén maand"
 
 #: ui/templates/ui/probeviewer/main.html:473
 msgid "Export to GPX"
-msgstr ""
+msgstr "Exporteren naar GPX"
 
 #: ui/templates/ui/probeviewer/main.html:480
 msgid "No location available"
-msgstr ""
+msgstr "Geen locatie beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:481
 msgid ""
 "Location information comes available on next startup, if your current "
 "configuration allows it."
 msgstr ""
+"Locatiegegevens worden beschikbaar bij de volgende start, als je huidige "
+"configuratie dit toestaat."
 
 #: ui/templates/ui/probeviewer/main.html:507
 msgid "State at start"
-msgstr ""
+msgstr "Status bij vertrek"
 
 #: ui/templates/ui/probeviewer/main.html:508
 msgid "State at end"
-msgstr ""
+msgstr "Status bij aankomst"
 
 #: ui/templates/ui/probeviewer/main.html:509
 #: ui/templates/ui/probeviewer/main.html:582
 msgid "Charging type"
-msgstr ""
+msgstr "Laadtype"
 
 #: ui/templates/ui/probeviewer/main.html:510
 msgid "Charged energy"
-msgstr ""
+msgstr "Geladen energie"
 
 #: ui/templates/ui/probeviewer/main.html:511
 msgid "Cell temp. (start)"
-msgstr ""
+msgstr "Celtemperatuur (begin)"
 
 #: ui/templates/ui/probeviewer/main.html:511
 #: ui/templates/ui/probeviewer/main.html:512
 #: ui/templates/ui/probeviewer/main.html:513
 msgid "avg/max/min"
-msgstr ""
+msgstr "gemiddeld/maximaal/minimaal"
 
 #: ui/templates/ui/probeviewer/main.html:512
 msgid "Cell temp. (end)"
-msgstr ""
+msgstr "Celtemperatuur (einde)"
 
 #: ui/templates/ui/probeviewer/main.html:513
 msgid "Cell volt. (start)"
-msgstr ""
+msgstr "Celspanning (begin)"
 
 #: ui/templates/ui/probeviewer/main.html:514
 msgid "Charges while ign. off"
-msgstr ""
+msgstr "Laadsessies met contact uit"
 
 #: ui/templates/ui/probeviewer/main.html:554
 msgid "No charging history available"
-msgstr ""
+msgstr "Geen laadgeschiedenis beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:555
 msgid ""
 "Charging history may become available on next startup after the charging."
 msgstr ""
+"Laadgeschiedenis kan beschikbaar komen bij de volgende start na het laden."
 
 #: ui/templates/ui/probeviewer/main.html:581
 msgid "Charge count"
-msgstr ""
+msgstr "Aantal laadsessies"
 
 #: ui/templates/ui/probeviewer/main.html:622
 msgid "No charge data available"
-msgstr ""
+msgstr "Geen laadgegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:623
 msgid "Charging data may become available on next startup after the charging."
 msgstr ""
+"Laadgegevens kunnen beschikbaar komen bij de volgende start na het laden."
 
 #: ui/templates/ui/probeviewer/main.html:646
 msgid "Operation time"
-msgstr ""
+msgstr "Bedrijfsduur"
 
 #: ui/templates/ui/probeviewer/main.html:647
 msgid "Vehicle speed at start"
-msgstr ""
+msgstr "Voertuigsnelheid bij vertrek"
 
 #: ui/templates/ui/probeviewer/main.html:648
 msgid "Vehicle speed at end"
-msgstr ""
+msgstr "Voertuigsnelheid bij aankomst"
 
 #: ui/templates/ui/probeviewer/main.html:649
 msgid "Road type"
-msgstr ""
+msgstr "Wegtype"
 
 #: ui/templates/ui/probeviewer/main.html:689
 msgid "No ABS data available"
-msgstr ""
+msgstr "Geen ABS-gegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:690
 msgid ""
 "ABS data may become available on next startup if your vehicle configuration "
 "allows it."
 msgstr ""
+"ABS-gegevens kunnen beschikbaar komen bij de volgende start als de "
+"configuratie van je voertuig dit toestaat."
 
 #: ui/templates/ui/probeviewer/main.html:707
 #: ui/templates/ui/probeviewer/main.html:779
@@ -3382,19 +3496,19 @@ msgstr ""
 #: ui/templates/ui/probeviewer/main.html:923
 #: ui/templates/ui/probeviewer/main.html:1016
 msgid "Date and time"
-msgstr ""
+msgstr "Datum en tijd"
 
 #: ui/templates/ui/probeviewer/main.html:710
 #: ui/templates/ui/probeviewer/main.html:854
 #: ui/templates/ui/probeviewer/trip.html:45
 msgid "Duration"
-msgstr ""
+msgstr "Duur"
 
 #: ui/templates/ui/probeviewer/main.html:762
 #: ui/templates/ui/probeviewer/main.html:834
 #: ui/templates/ui/probeviewer/main.html:906
 msgid "No idling data available"
-msgstr ""
+msgstr "Geen gegevens over stationair draaien beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:763
 #: ui/templates/ui/probeviewer/main.html:835
@@ -3403,60 +3517,66 @@ msgid ""
 "Idling data may become available on next startup if your vehicle "
 "configuration allows it."
 msgstr ""
+"Gegevens over stationair draaien kunnen beschikbaar komen bij de volgende "
+"start als de configuratie van je voertuig dit toestaat."
 
 #: ui/templates/ui/probeviewer/main.html:782
 msgid "Consumption"
-msgstr ""
+msgstr "Verbruik"
 
 #: ui/templates/ui/probeviewer/main.html:926
 #: ui/templates/ui/probeviewer/main.html:1019
 msgid "Data"
-msgstr ""
+msgstr "Gegevens"
 
 #: ui/templates/ui/probeviewer/main.html:999
 msgid "No DTC data available"
-msgstr ""
+msgstr "Geen DTC-gegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:1000
 msgid ""
 "DTC data may become available on next startup if your vehicle has active DTC "
 "trouble code."
 msgstr ""
+"DTC-gegevens kunnen beschikbaar komen bij de volgende start als je voertuig "
+"een actieve DTC-foutcode heeft."
 
 #: ui/templates/ui/probeviewer/main.html:1071
 msgid "No MSN data available"
-msgstr ""
+msgstr "Geen MSN-gegevens beschikbaar"
 
 #: ui/templates/ui/probeviewer/main.html:1072
 msgid "MSN data may become available on next startup."
-msgstr ""
+msgstr "MSN-gegevens kunnen beschikbaar komen bij de volgende start."
 
 #: ui/templates/ui/probeviewer/main.html:1280
 #: ui/templates/ui/probeviewer/main.html:1281
 #: ui/templates/ui/probeviewer/main.html:1353
 msgid "Error loading DOT file"
-msgstr ""
+msgstr "Fout bij laden van DOT-bestand"
 
 #: ui/templates/ui/probeviewer/main.html:1353
 msgid "No usable GPS points found in this file."
-msgstr ""
+msgstr "Geen bruikbare GPS-punten gevonden in dit bestand."
 
 #: ui/templates/ui/probeviewer/main.html:1483
 #: ui/templates/ui/probeviewer/main.html:1487
 #: ui/templates/ui/probeviewer/main.html:1488
 msgid "Error loading location history"
-msgstr ""
+msgstr "Fout bij laden van locatiegeschiedenis"
 
 #: ui/templates/ui/probeviewer/nodata.html:2
 msgid ""
 "In order to receive data, CARWINGS navigation unit must have correct "
 "connection settings."
 msgstr ""
+"Om gegevens te ontvangen, moet het CARWINGS-navigatiesysteem over de juiste "
+"verbindingsinstellingen beschikken."
 
 #: ui/templates/ui/probeviewer/nodata.html:3
 #: ui/templates/ui/setup/step5.html:10
 msgid "Learn more"
-msgstr ""
+msgstr "Meer informatie"
 
 #: ui/templates/ui/probeviewer/nodata_ficosa.html:2
 msgid ""
@@ -3464,239 +3584,244 @@ msgid ""
 "navigation boot. However, depending on TCU data collection settings, all "
 "information may not be transmitted."
 msgstr ""
+"Om voertuiggegevens te ontvangen, moet je het privacyscherm accepteren "
+"wanneer het navigatiesysteem opstart. Afhankelijk van de instellingen voor "
+"gegevensverzameling van de TCU wordt mogelijk niet alle informatie verzonden."
 
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Trip"
-msgstr ""
+msgstr "Rit"
 
 #: ui/templates/ui/probeviewer/trip.html:28
 msgid "Distance"
-msgstr ""
+msgstr "Afstand"
 
 #: ui/templates/ui/probeviewer/trip.html:36
 msgid "Energy consumed"
-msgstr ""
+msgstr "Verbruikte energie"
 
 #: ui/templates/ui/probeviewer/trip.html:73
 msgid "Eco-trees"
-msgstr ""
+msgstr "Ecobomen"
 
 #: ui/templates/ui/probeviewer/trip.html:78
 msgid "Regenerated"
-msgstr ""
+msgstr "Teruggewonnen"
 
 #: ui/templates/ui/probeviewer/trip.html:125
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: ui/templates/ui/probeviewer/trip.html:127
 msgid "Map"
-msgstr ""
+msgstr "Kaart"
 
 #: ui/templates/ui/probeviewer/trip.html:132
 msgid "Energy"
-msgstr ""
+msgstr "Energie"
 
 #: ui/templates/ui/probeviewer/trip.html:133
 msgid "HV Battery"
-msgstr ""
+msgstr "Hoogspanningsaccu"
 
 #: ui/templates/ui/probeviewer/trip.html:140
 msgid "Trip end date"
-msgstr ""
+msgstr "Einddatum rit"
 
 #: ui/templates/ui/probeviewer/trip.html:141
 msgid "Outside temperature at start"
-msgstr ""
+msgstr "Buitentemperatuur bij vertrek"
 
 #: ui/templates/ui/probeviewer/trip.html:142
 msgid "Outside temperature at finish"
-msgstr ""
+msgstr "Buitentemperatuur bij aankomst"
 
 #: ui/templates/ui/probeviewer/trip.html:143
 msgid "Max speed"
-msgstr ""
+msgstr "Maximumsnelheid"
 
 #: ui/templates/ui/probeviewer/trip.html:144
 msgid "Cabin preconditioning before trip"
-msgstr ""
+msgstr "Voorverwarmen/voorkoelen van het interieur vóór de rit"
 
 #: ui/templates/ui/probeviewer/trip.html:145
 msgid "Highway driving time"
-msgstr ""
+msgstr "Rijtijd op de snelweg"
 
 #: ui/templates/ui/probeviewer/trip.html:146
 msgid "Optimal highway driving time"
-msgstr ""
+msgstr "Optimale rijtijd op de snelweg"
 
 #: ui/templates/ui/probeviewer/trip.html:148
 msgid "Idling time"
-msgstr ""
+msgstr "Tijd stationair"
 
 #: ui/templates/ui/probeviewer/trip.html:149
 msgid "Headlights usage time"
-msgstr ""
+msgstr "Gebruiksduur koplampen"
 
 #: ui/templates/ui/probeviewer/trip.html:150
 msgid "Sudden accelerations"
-msgstr ""
+msgstr "Plotselinge acceleraties"
 
 #: ui/templates/ui/probeviewer/trip.html:151
 msgid "Sudden decelerations"
-msgstr ""
+msgstr "Plotselinge vertragingen"
 
 #: ui/templates/ui/probeviewer/trip.html:152
 msgid "Odometer at start"
-msgstr ""
+msgstr "Kilometerstand bij vertrek"
 
 #: ui/templates/ui/probeviewer/trip.html:191
 msgid "A/C consumption"
-msgstr ""
+msgstr "Verbruik airconditioning"
 
 #: ui/templates/ui/probeviewer/trip.html:192
 msgid "Auxiliary consumption"
-msgstr ""
+msgstr "Verbruik hulpapparatuur"
 
 #: ui/templates/ui/probeviewer/trip.html:193
 msgid "Motor consumption"
-msgstr ""
+msgstr "Motorverbruik"
 
 #: ui/templates/ui/probeviewer/trip.html:194
 msgid "Idle consumption"
-msgstr ""
+msgstr "Verbruik bij stationair draaien"
 
 #: ui/templates/ui/probeviewer/trip.html:196
 msgid "Sudden acceleration consumption"
-msgstr ""
+msgstr "Verbruik door plotseling accelereren"
 
 #: ui/templates/ui/probeviewer/trip.html:197
 msgid "Sudden acceleration time"
-msgstr ""
+msgstr "Tijd besteed aan plotseling accelereren"
 
 #: ui/templates/ui/probeviewer/trip.html:198
 msgid "Non-eco deceleration consumption"
-msgstr ""
+msgstr "Verbruik door niet-zuinig afremmen"
 
 #: ui/templates/ui/probeviewer/trip.html:199
 msgid "Non-eco deceleration time"
-msgstr ""
+msgstr "Tijd besteed aan niet-zuinig afremmen"
 
 #: ui/templates/ui/probeviewer/trip.html:200
 msgid "Sudden start consumption"
-msgstr ""
+msgstr "Verbruik door plotseling optrekken"
 
 #: ui/templates/ui/probeviewer/trip.html:201
 msgid "Sudden start time"
-msgstr ""
+msgstr "Tijd besteed aan plotseling optrekken"
 
 #: ui/templates/ui/probeviewer/trip.html:207
 msgid "Trip start"
-msgstr ""
+msgstr "Start van de rit"
 
 #: ui/templates/ui/probeviewer/trip.html:209
 #: ui/templates/ui/probeviewer/trip.html:226
 msgid "Battery pack temperature"
-msgstr ""
+msgstr "Temperatuur accupakket"
 
 #: ui/templates/ui/probeviewer/trip.html:211
 #: ui/templates/ui/probeviewer/trip.html:212
 #: ui/templates/ui/probeviewer/trip.html:228
 #: ui/templates/ui/probeviewer/trip.html:229
 msgid "Energy content"
-msgstr ""
+msgstr "Energie-inhoud"
 
 #: ui/templates/ui/probeviewer/trip.html:213
 #: ui/templates/ui/probeviewer/trip.html:230
 msgid "Average cell temperature"
-msgstr ""
+msgstr "Gemiddelde celtemperatuur"
 
 #: ui/templates/ui/probeviewer/trip.html:214
 #: ui/templates/ui/probeviewer/trip.html:231
 msgid "Max cell temperature"
-msgstr ""
+msgstr "Maximale celtemperatuur"
 
 #: ui/templates/ui/probeviewer/trip.html:215
 #: ui/templates/ui/probeviewer/trip.html:232
 msgid "Min cell temperature"
-msgstr ""
+msgstr "Minimale celtemperatuur"
 
 #: ui/templates/ui/probeviewer/trip.html:216
 msgid "Average cell voltage"
-msgstr ""
+msgstr "Gemiddelde celspanning"
 
 #: ui/templates/ui/probeviewer/trip.html:217
 msgid "Max cell voltage"
-msgstr ""
+msgstr "Maximale celspanning"
 
 #: ui/templates/ui/probeviewer/trip.html:218
 msgid "Min cell voltage"
-msgstr ""
+msgstr "Minimale celspanning"
 
 #: ui/templates/ui/probeviewer/trip.html:219
 msgid "AC charges (total?)"
-msgstr ""
+msgstr "AC-laadsessies (totaal?)"
 
 #: ui/templates/ui/probeviewer/trip.html:220
 msgid "QC charges (total?)"
-msgstr ""
+msgstr "Snellaadsessies (totaal?)"
 
 #: ui/templates/ui/probeviewer/trip.html:224
 msgid "Trip end"
-msgstr ""
+msgstr "Einde van de rit"
 
 #: ui/templates/ui/probeviewer/trip.html:233
 msgid "Accumulated current"
-msgstr ""
+msgstr "Opgetelde stroom"
 
 #: ui/templates/ui/probeviewer/trip.html:234
 #: ui/templates/ui/probeviewer/trip.html:238
 msgid "SOH"
-msgstr ""
+msgstr "Accugezondheid (SoH)"
 
 #: ui/templates/ui/probeviewer/trip.html:235
 msgid "Pack resistance"
-msgstr ""
+msgstr "Weerstand accupakket"
 
 #: ui/templates/ui/probeviewer/trip.html:239
 msgid "New battery degradation analysis program"
-msgstr ""
+msgstr "Nieuw programma voor analyse van accudegradatie"
 
 #: ui/templates/ui/reset_password.html:3 ui/templates/ui/reset_password.html:9
 #: ui/templates/ui/reset_password_complete.html:3
 msgid "Reset password"
-msgstr ""
+msgstr "Wachtwoord opnieuw instellen"
 
 #: ui/templates/ui/reset_password.html:27
 msgid "Enter email"
-msgstr ""
+msgstr "E-mailadres invoeren"
 
 #: ui/templates/ui/reset_password.html:29
 msgid "Reset"
-msgstr ""
+msgstr "Opnieuw instellen"
 
 #: ui/templates/ui/reset_password.html:31
 #: ui/templates/ui/reset_password_confirm.html:69
 msgid "Back to sign-in"
-msgstr ""
+msgstr "Terug naar aanmelden"
 
 #: ui/templates/ui/reset_password_complete.html:12
 msgid ""
 "Your password has been reset. You can now <a href=\"/signin\" "
 "class=\"underline\">sign in here</a>"
 msgstr ""
+"Je wachtwoord is opnieuw ingesteld. Je kunt je nu <a href=\"/signin\" "
+"class=\"underline\">hier aanmelden</a>"
 
 #: ui/templates/ui/reset_password_confirm.html:54
 msgid "New password"
-msgstr ""
+msgstr "Nieuw wachtwoord"
 
 #: ui/templates/ui/reset_password_confirm.html:55
 #: ui/templates/ui/reset_password_confirm.html:59
 msgid "Enter new password"
-msgstr ""
+msgstr "Nieuw wachtwoord invoeren"
 
 #: ui/templates/ui/reset_password_confirm.html:58
 msgid "Confirm new password"
-msgstr ""
+msgstr "Nieuw wachtwoord bevestigen"
 
 #: ui/templates/ui/reset_password_confirm.html:65
 msgid ""
@@ -3707,71 +3832,75 @@ msgstr ""
 
 #: ui/templates/ui/reverify_otp.html:5 ui/templates/ui/reverify_otp.html:11
 msgid "Confirm It's You"
-msgstr ""
+msgstr "Bevestig dat jij het bent"
 
 #: ui/templates/ui/reverify_otp.html:12
 msgid "For your security, please re-enter your 2FA code to continue."
-msgstr ""
+msgstr "Voer voor je veiligheid je 2FA-code opnieuw in om door te gaan."
 
 #: ui/templates/ui/reverify_otp.html:48 ui/templates/ui/reverify_otp.html:69
 #: ui/templates/ui/signin_otp.html:30
 msgid "Verify"
-msgstr ""
+msgstr "Verifiëren"
 
 #: ui/templates/ui/reverify_otp.html:57
 msgid "Recovery code"
-msgstr ""
+msgstr "Herstelcode"
 
 #: ui/templates/ui/reverify_otp.html:64
 msgid "Enter recovery code"
-msgstr ""
+msgstr "Herstelcode invoeren"
 
 #: ui/templates/ui/reverify_otp.html:66
 msgid ""
 "Using a recovery code will reset your 2FA. You'll need to set it up again "
 "afterward."
 msgstr ""
+"Als je een herstelcode gebruikt, wordt je tweestapsverificatie opnieuw "
+"ingesteld. Je moet deze daarna opnieuw configureren."
 
 #: ui/templates/ui/reverify_otp.html:73 ui/templates/ui/reverify_otp.html:95
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "In plaats daarvan een herstelcode gebruiken"
 
 #: ui/templates/ui/reverify_otp.html:94
 msgid "Use your 2FA code instead"
-msgstr ""
+msgstr "In plaats daarvan je 2FA-code gebruiken"
 
 #: ui/templates/ui/setup/step0.html:4
 msgid "Select your car"
-msgstr ""
+msgstr "Selecteer je auto"
 
 #: ui/templates/ui/setup/step0.html:10
 msgid "Please select your car model"
-msgstr ""
+msgstr "Selecteer het model van je auto"
 
 #: ui/templates/ui/setup/step0.html:11
 msgid ""
 "Choose the model that matches your vehicle. This determines which TCU "
 "configuration will be used."
 msgstr ""
+"Kies het model dat overeenkomt met je voertuig. Dit bepaalt welke TCU-"
+"configuratie wordt gebruikt."
 
 #: ui/templates/ui/setup/step0.html:49
 msgid "TCU device"
-msgstr ""
+msgstr "TCU-apparaat"
 
 #: ui/templates/ui/setup/step0.html:65
 msgid "No car models available."
-msgstr ""
+msgstr "Geen automodellen beschikbaar."
 
 #: ui/templates/ui/setup/step1.html:4 ui/templates/ui/setup/step2.html:4
 #: ui/templates/ui/setup/step3.html:4 ui/templates/ui/setup/step4.html:4
 #: ui/templates/ui/setup/step5.html:4 ui/templates/ui/setup/stepbase.html:4
 #: ui/templates/ui/setup/stepbase.html:8
 msgid "Add new car"
-msgstr ""
+msgstr "Nieuwe auto toevoegen"
 
 #: ui/templates/ui/setup/step1.html:10
 msgid "Telematics Unit in your car"
-msgstr ""
+msgstr "Telematica-eenheid in je auto"
 
 #: ui/templates/ui/setup/step1.html:11
 msgid ""
@@ -3779,18 +3908,21 @@ msgid ""
 "Unit) unit's SIM card needs to be replaced and its settings programmed. Have "
 "you done that?"
 msgstr ""
+"Om verbinding te maken met je LEAF moet de simkaart van de TCU (Telematic "
+"Control Unit) worden vervangen en moeten de instellingen worden "
+"geprogrammeerd. Heb je dit gedaan?"
 
 #: ui/templates/ui/setup/step1.html:17 ui/templates/ui/setup/step1.html:26
 msgid "No, how can I do that?"
-msgstr ""
+msgstr "Nee, hoe doe ik dat?"
 
 #: ui/templates/ui/setup/step1.html:18 ui/templates/ui/setup/step1.html:27
 msgid "Yes, continue"
-msgstr ""
+msgstr "Ja, doorgaan"
 
 #: ui/templates/ui/setup/step2.html:29
 msgid "Let's gather information about your TCU Unit"
-msgstr ""
+msgstr "Laten we de gegevens van je TCU verzamelen"
 
 #: ui/templates/ui/setup/step2.html:30
 msgid ""
@@ -3798,39 +3930,47 @@ msgid ""
 "car. Start your car and follow steps to get identifiers from navigation "
 "system:"
 msgstr ""
+"Tijd om in je LEAF te stappen en de unieke identificatiegegevens van je auto "
+"op te zoeken. Start de auto en volg deze stappen om de gegevens uit het "
+"navigatiesysteem te halen:"
 
 #: ui/templates/ui/setup/step2.html:33
 msgid "1. Press the hard button labeled Menu"
-msgstr ""
+msgstr "1. Druk op de fysieke knop met het opschrift Menu"
 
 #: ui/templates/ui/setup/step2.html:34
 msgid "2. Press the “CARWINGS” soft button on the center display screen."
-msgstr ""
+msgstr "2. Druk op de schermknop \"CARWINGS\" op het middendisplay."
 
 #: ui/templates/ui/setup/step2.html:35
 msgid ""
 "3. Press the “CARWINGS Settings” soft button on the center display screen."
 msgstr ""
+"3. Druk op de schermknop \"CARWINGS-instellingen\" op het middendisplay."
 
 #: ui/templates/ui/setup/step2.html:36
 msgid ""
 "4. Scroll down if necessary and press “Unit ID information” soft button on "
 "the center display screen."
 msgstr ""
+"4. Scroll indien nodig omlaag en druk op de schermknop \"Unit ID "
+"information\" op het middendisplay."
 
 #: ui/templates/ui/setup/step2.html:37
 msgid ""
 "5. Write down identifiers Unit ID, TCU ID, SIM ID and VIN. Then enter them "
 "to the form below"
 msgstr ""
+"5. Noteer de identificatiegegevens Unit ID, TCU ID, SIM ID en VIN. Vul deze "
+"vervolgens in het onderstaande formulier in."
 
 #: ui/templates/ui/setup/step3.html:29
 msgid "Back to basics"
-msgstr ""
+msgstr "Terug naar de basis"
 
 #: ui/templates/ui/setup/step3.html:32
 msgid "Nickname for your vehicle"
-msgstr ""
+msgstr "Bijnaam voor je auto"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid ""
@@ -3838,211 +3978,229 @@ msgid ""
 "server. To deliver the SMS, you have several options regarding which service "
 "will be used for this task."
 msgstr ""
+"De LEAF-TCU verwacht een sms-opdracht om verbinding met de server tot stand "
+"te brengen. Je hebt verschillende mogelijkheden om de sms te verzenden; je "
+"kunt kiezen welke dienst hiervoor wordt gebruikt."
 
 #: ui/templates/ui/setup/step4.html:30
 msgid "We recommend using"
-msgstr ""
+msgstr "We raden aan om te gebruiken"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid "viaaq mobile"
-msgstr ""
+msgstr "viaaq mobile"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid ""
 "in your TCU, because it offers free SMS messages to the device. Other "
 "services may require cost per SMS."
 msgstr ""
+"in je TCU, omdat je daarmee gratis sms-berichten naar het apparaat kunt "
+"verzenden. Bij andere diensten kunnen kosten per sms in rekening worden "
+"gebracht."
 
 #: ui/templates/ui/setup/step5.html:8
 msgid "All done!"
-msgstr ""
+msgstr "Helemaal klaar!"
 
 #: ui/templates/ui/setup/step5.html:9
 msgid ""
 "You're done with providing necessary information to establish connection "
 "with your LEAF."
 msgstr ""
+"Je hebt alle benodigde gegevens verstrekt om verbinding met je LEAF tot "
+"stand te brengen."
 
 #: ui/templates/ui/setup/step5.html:9
 msgid "You can now use TCU services."
-msgstr ""
+msgstr "Je kunt nu de TCU-diensten gebruiken."
 
 #: ui/templates/ui/setup/step5.html:10
 msgid ""
 "Did you know? If you also change connection settings on your navigation "
 "unit, you will get detailed vehicle statistic informations."
 msgstr ""
+"Wist je dat? Als je ook de verbindingsinstellingen in je navigatiesysteem "
+"wijzigt, krijg je gedetailleerde statistieken over je voertuig."
 
 #: ui/templates/ui/setup/step5.html:14
 msgid "Finish"
-msgstr ""
+msgstr "Voltooien"
 
 #: ui/templates/ui/signin.html:10
 msgid "Enter username"
-msgstr ""
+msgstr "Gebruikersnaam invoeren"
 
 #: ui/templates/ui/signin.html:14
 msgid "Enter password"
-msgstr ""
+msgstr "Wachtwoord invoeren"
 
 #: ui/templates/ui/signin.html:18 ui/templates/ui/signup.html:3
 #: ui/templates/ui/signup.html:19 ui/templates/ui/signup.html:25
 msgid "Sign Up"
-msgstr ""
+msgstr "Registreren"
 
 #: ui/templates/ui/signin_otp.html:3 ui/templates/ui/signin_otp_re.html:3
 msgid "Enter 2FA Code"
-msgstr ""
+msgstr "2FA-code invoeren"
 
 #: ui/templates/ui/signin_otp.html:33
 msgid "Use recovery code instead"
-msgstr ""
+msgstr "In plaats daarvan een herstelcode gebruiken"
 
 #: ui/templates/ui/signin_otp_re.html:11
 msgid "Recovery Code"
-msgstr ""
+msgstr "Herstelcode"
 
 #: ui/templates/ui/signin_otp_re.html:15
 msgid "Reset 2FA"
-msgstr ""
+msgstr "2FA opnieuw instellen"
 
 #: ui/templates/ui/signup.html:27
 msgid "Already have an account?"
-msgstr ""
+msgstr "Heb je al een account?"
 
 #: ui/templates/ui/signup.html:27
 msgid "Sign in"
-msgstr ""
+msgstr "Aanmelden"
 
 #: ui/templates/ui/snippets/security.html:15
 #: ui/templates/ui/snippets/security.html:146
 msgid "Set PIN"
-msgstr ""
+msgstr "Pincode instellen"
 
 #: ui/templates/ui/snippets/security.html:20
 msgid "Enter a new 4-digit PIN"
-msgstr ""
+msgstr "Voer een nieuwe pincode van 4 cijfers in"
 
 #: ui/templates/ui/snippets/security.html:23
 msgid "Confirm your new PIN"
-msgstr ""
+msgstr "Bevestig je nieuwe pincode"
 
 #: ui/templates/ui/snippets/security.html:28
 msgid "Enter your 2FA code to confirm"
-msgstr ""
+msgstr "Voer je 2FA-code in ter bevestiging"
 
 #: ui/templates/ui/snippets/security.html:52
 msgid "Enter PIN"
-msgstr ""
+msgstr "Pincode invoeren"
 
 #: ui/templates/ui/snippets/security.html:146
 msgid "Change PIN"
-msgstr ""
+msgstr "Pincode wijzigen"
 
 #: ui/templates/ui/snippets/security.html:176
 msgid "Please enter a 4-digit PIN."
-msgstr ""
+msgstr "Voer een pincode van 4 cijfers in."
 
 #: ui/templates/ui/snippets/security.html:183
 msgid "Please confirm your PIN."
-msgstr ""
+msgstr "Bevestig je pincode."
 
 #: ui/templates/ui/snippets/security.html:190
 msgid "PINs do not match, please try again."
-msgstr ""
+msgstr "De pincodes komen niet overeen. Probeer het opnieuw."
 
 #: ui/templates/ui/snippets/security.html:202
 msgid "Please enter your 6-digit 2FA code."
-msgstr ""
+msgstr "Voer je 2FA-code van 6 cijfers in."
 
 #: ui/templates/ui/snippets/security.html:220
 #: ui/templates/ui/snippets/security.html:231
 #: ui/templates/ui/snippets/security.html:232
 msgid "Error setting PIN"
-msgstr ""
+msgstr "Fout bij instellen van pincode"
 
 #: ui/templates/ui/snippets/security.html:265
 msgid "Please enter your 4-digit PIN."
-msgstr ""
+msgstr "Voer je pincode van 4 cijfers in."
 
 #: ui/templates/ui/vflash_editor.html:9
 msgid "Connection Profile Editor"
-msgstr ""
+msgstr "Verbindingsprofieleditor"
 
 #: ui/templates/ui/vflash_editor.html:18
 msgid "Choose or drag&drop vflash dump to get started"
-msgstr ""
+msgstr "Kies een VFlash-dumpbestand of sleep het hierheen om te beginnen"
 
 #: ui/templates/ui/vflash_editor.html:19
 msgid ""
 "Choose or drag&drop CWS_SYS file from hidden SD partition to get started"
 msgstr ""
+"Kies het CWS_SYS-bestand uit de verborgen SD-partitie of sleep het hierheen "
+"om te beginnen"
 
 #: ui/templates/ui/vflash_editor.html:19
 msgid "make hidden partition visible using"
-msgstr ""
+msgstr "maak de verborgen partitie zichtbaar met behulp van"
 
 #: ui/templates/ui/vflash_editor.html:37
 msgid "Add New Connection Profile"
-msgstr ""
+msgstr "Nieuw verbindingsprofiel toevoegen"
 
 #: ui/templates/ui/vflash_editor.html:39
 msgid "Export"
-msgstr ""
+msgstr "Exporteren"
 
 #: ui/templatetags/probeconfig.py:12
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 #: ui/views.py:58
 msgid "TCU setup"
-msgstr ""
+msgstr "TCU-installatie"
 
 #: ui/views.py:59
 msgid "TCU identifiers"
-msgstr ""
+msgstr "TCU-identificatiegegevens"
 
 #: ui/views.py:60
 msgid "Basic information"
-msgstr ""
+msgstr "Basisinformatie"
 
 #: ui/views.py:61
 msgid "SMS configuration"
-msgstr ""
+msgstr "Sms-configuratie"
 
 #: ui/views.py:62
 msgid "Car added"
-msgstr ""
+msgstr "Auto toegevoegd"
 
 #: ui/views.py:131 ui/views.py:258
 msgid ""
 "It is recommended to enable 2FA for enhanced security. Please do so by "
 "clicking your username, on top right corner."
 msgstr ""
+"Het wordt aanbevolen om 2FA in te schakelen voor extra beveiliging. Klik "
+"hiervoor rechtsboven op je gebruikersnaam."
 
 #: ui/views.py:147
 msgid "Account successfully updated!"
-msgstr ""
+msgstr "Account succesvol bijgewerkt!"
 
 #: ui/views.py:150 ui/views.py:833
 msgid "Please fill the form correctly and try again."
-msgstr ""
+msgstr "Vul het formulier correct in en probeer het opnieuw."
 
 #: ui/views.py:226
 msgid "Command Pin successfully changed"
-msgstr ""
+msgstr "Opdracht-pincode succesvol gewijzigd"
 
 #: ui/views.py:271
 msgid ""
 "Transfer link not found! It may have expired, or the transfer is already "
 "completed."
 msgstr ""
+"Overdrachtslink niet gevonden! Mogelijk is deze verlopen of is de overdracht "
+"al voltooid."
 
 #: ui/views.py:275
 msgid ""
 "This link was sent to a different email address. Sign in with the account "
 "that uses that address."
 msgstr ""
+"Deze link is naar een ander e-mailadres verzonden. Meld je aan met het "
+"account dat bij dat adres hoort."
 
 #: ui/views.py:282
 #, python-format
@@ -4050,270 +4208,290 @@ msgid ""
 "You now own %(car)s. To let the car connect, sign in on its navigation unit "
 "with your CARWINGS username and password."
 msgstr ""
+"Je bent nu eigenaar van %(car)s. Om de auto verbinding te laten maken, meld "
+"je je op het navigatiesysteem aan met je CARWINGS-gebruikersnaam en -"
+"wachtwoord."
 
 #: ui/views.py:284
 #, python-format
 msgid "You now own %(car)s."
-msgstr ""
+msgstr "Je bent nu eigenaar van %(car)s."
 
 #: ui/views.py:305
 msgid "The transfer link was cancelled."
-msgstr ""
+msgstr "De overdrachtslink is geannuleerd."
 
 #: ui/views.py:311
 msgid "This is your own email address. Enter the new owner's address."
-msgstr ""
+msgstr "Dit is je eigen e-mailadres. Voer het adres van de nieuwe eigenaar in."
 
 #: ui/views.py:317
 #, python-format
 msgid "Transfer link created for %(email)s."
-msgstr ""
+msgstr "Overdrachtslink aangemaakt voor %(email)s."
 
 #: ui/views.py:374
 msgid "Successfully saved settings."
-msgstr ""
+msgstr "Instellingen succesvol opgeslagen."
 
 #: ui/views.py:376 ui/views.py:707 ui/views.py:727
 msgid "Please fill the form correctly"
-msgstr ""
+msgstr "Vul het formulier correct in"
 
 #: ui/views.py:379 ui/views.py:763
 msgid "Please fill all necessary fields and try again."
-msgstr ""
+msgstr "Vul alle verplichte velden in en probeer het opnieuw."
 
 #: ui/views.py:383
 msgid "Waiting for first connection.."
-msgstr ""
+msgstr "Wachten op de eerste verbinding..."
 
 #: ui/views.py:433
 msgid "Sign-up is not enabled on this instance"
-msgstr ""
+msgstr "Registratie is op deze server niet ingeschakeld"
 
 #: ui/views.py:453
 msgid ""
 "Your current timezone is UTC. Please set your local timezone in account "
 "settings."
 msgstr ""
+"Je huidige tijdzone is UTC. Stel je lokale tijdzone in bij de "
+"accountinstellingen."
 
 #: ui/views.py:479
 msgid "Invalid username or password."
-msgstr ""
+msgstr "Ongeldige gebruikersnaam of wachtwoord."
 
 #: ui/views.py:497 ui/views.py:523
 msgid "2FA Authentication is not enabled!"
-msgstr ""
+msgstr "2FA-authenticatie is niet ingeschakeld!"
 
 #: ui/views.py:529
 msgid "2FA was reset, please setup again in account settings."
 msgstr ""
+"2FA is opnieuw ingesteld. Configureer deze opnieuw bij de "
+"accountinstellingen."
 
 #: ui/views.py:540
 msgid "2FA is already enabled."
-msgstr ""
+msgstr "2FA is al ingeschakeld."
 
 #: ui/views.py:594
 msgid "2FA was disabled successfully!"
-msgstr ""
+msgstr "2FA is succesvol uitgeschakeld!"
 
 #: ui/views.py:602
 msgid "Command PIN is strictly enforced on this server, it cannot be disabled."
 msgstr ""
+"Een opdracht-pincode is op deze server verplicht en kan niet worden "
+"uitgeschakeld."
 
 #: ui/views.py:606
 msgid "Command PIN was disabled successfully!"
-msgstr ""
+msgstr "Opdracht-pincode is succesvol uitgeschakeld!"
 
 #: ui/views.py:694
 msgid "Car is already added. Please remove and try again."
-msgstr ""
+msgstr "Auto is al toegevoegd. Verwijder deze en probeer het opnieuw."
 
 #: ui/views.py:744
 msgid "Please select a provider for SMS."
-msgstr ""
+msgstr "Selecteer een sms-provider."
 
 #: ui/views.py:816
 msgid "This function is not available for TCU Model"
-msgstr ""
+msgstr "Deze functie is niet beschikbaar voor dit TCU-model"
 
 #: ui/views.py:825
 msgid "Update requested! Update will occur on next boot."
-msgstr ""
+msgstr "Update aangevraagd! De update wordt uitgevoerd bij de volgende start."
 
 #: ui/views.py:831
 msgid "Update request cancelled!"
-msgstr ""
+msgstr "Updateverzoek geannuleerd!"
 
 msgid "Tools"
-msgstr ""
+msgstr "Hulpmiddelen"
 
 msgid ""
 "You've been shared with car transfer link. The car in question is shown "
 "below. By hitting 'Transfer', you will become its new owner."
 msgstr ""
+"Er is een autoverdrachtslink met je gedeeld. De betreffende auto wordt "
+"hieronder weergegeven. Klik op 'Overdragen' om de nieuwe eigenaar te worden."
 
 msgid "Hologram IoT SIM Card"
-msgstr ""
+msgstr "Hologram IoT-simkaart"
 
 msgid ""
 "In order to receive vehicle data, CARWINGS navigation unit must have correct "
 "connection settings."
 msgstr ""
+"Om voertuiggegevens te ontvangen, moet het CARWINGS-navigatiesysteem over de "
+"juiste verbindingsinstellingen beschikken."
 
 msgid "Trip information comes available on next startup after the trip."
-msgstr ""
+msgstr "Ritinformatie wordt beschikbaar bij de volgende start na de rit."
 
 msgid "A/C precondition notice"
-msgstr ""
+msgstr "Melding voorverwarmen/voorkoelen"
 
 #, python-brace-format
 msgid "Account created for {username}! Please sign in."
-msgstr ""
+msgstr "Account aangemaakt voor {username}! Meld je aan."
 
 msgid "Export VFlash"
-msgstr ""
+msgstr "VFlash exporteren"
 
 msgid "Take Back Control of Your Nissan LEAF"
-msgstr ""
+msgstr "Neem de controle over je Nissan LEAF terug"
 
 msgid ""
 "The iconic Nissan LEAF deserves more than abandonment. With the "
 "manufacturer's support fading, the community steps up. Sign up now to bring "
 "your LEAF back to life!"
 msgstr ""
+"De iconische Nissan LEAF verdient beter dan verwaarlozing. Nu de "
+"ondersteuning van de fabrikant afneemt, komt de community in actie. "
+"Registreer je om je LEAF nieuw leven in te blazen!"
 
 msgid "Charge position"
-msgstr ""
+msgstr "Laadpositie"
 
 msgid "Direction"
-msgstr ""
+msgstr "Richting"
 
 msgid "Result"
-msgstr ""
+msgstr "Resultaat"
 
 msgid "Version"
-msgstr ""
+msgstr "Versie"
 
 msgid "OpenCARWINGS"
-msgstr ""
+msgstr "OpenCARWINGS"
 
 msgid "Route Planning & Navigation"
-msgstr ""
+msgstr "Routeplanning en navigatie"
 
 msgid "Online Services"
-msgstr ""
+msgstr "Onlinediensten"
 
 msgid "Any new announcements or features can be shown here"
-msgstr ""
+msgstr "Nieuwe aankondigingen of functies worden hier weergegeven"
 
 msgid "Energy Economy"
-msgstr ""
+msgstr "Energieverbruik"
 
 msgid "Get latest energy economy information"
-msgstr ""
+msgstr "Bekijk de meest recente informatie over je energieverbruik"
 
 msgid "Eco Trees"
-msgstr ""
+msgstr "Ecobomen"
 
 msgid "Get latest eco tree information"
-msgstr ""
+msgstr "Bekijk de meest recente informatie over ecobomen"
 
 msgid "Weather Forecast"
-msgstr ""
+msgstr "Weersverwachting"
 
 msgid "Download Weather Forecast for your area"
-msgstr ""
+msgstr "Download de weersverwachting voor jouw omgeving"
 
 msgid "mainly clear"
-msgstr ""
+msgstr "overwegend helder"
 
 msgid "partly cloudy"
-msgstr ""
+msgstr "gedeeltelijk bewolkt"
 
 msgid "cloudy"
-msgstr ""
+msgstr "bewolkt"
 
 msgid "foggy"
-msgstr ""
+msgstr "mistig"
 
 msgid "foggy with rime ice"
-msgstr ""
+msgstr "mistig met rijp"
 
 msgid "drizzling lightly"
-msgstr ""
+msgstr "lichte motregen"
 
 msgid "drizzling moderately"
-msgstr ""
+msgstr "matige motregen"
 
 msgid "heavy drizzling"
-msgstr ""
+msgstr "zware motregen"
 
 msgid "drizzling lightly freezed"
-msgstr ""
+msgstr "lichte aanvriezende motregen"
 
 msgid "drizzling moderately freezed"
-msgstr ""
+msgstr "matige aanvriezende motregen"
 
 msgid "raining slightly"
-msgstr ""
+msgstr "lichte regen"
 
 msgid "raining moderately"
-msgstr ""
+msgstr "matige regen"
 
 msgid "raining heavily"
-msgstr ""
+msgstr "zware regen"
 
 msgid "freeze raining lightly"
-msgstr ""
+msgstr "lichte ijzel"
 
 msgid "freeze raining moderately"
-msgstr ""
+msgstr "matige ijzel"
 
 msgid "snowing slightly"
-msgstr ""
+msgstr "lichte sneeuwval"
 
 msgid "moderate snowing"
-msgstr ""
+msgstr "matige sneeuwval"
 
 msgid "snowing heavily"
-msgstr ""
+msgstr "zware sneeuwval"
 
 msgid "snowing grain"
-msgstr ""
+msgstr "korrelige sneeuw"
 
 msgid "slight rain shower"
-msgstr ""
+msgstr "lichte regenbui"
 
 msgid "moderate rain shower"
-msgstr ""
+msgstr "matige regenbui"
 
 msgid "violent rain shower"
-msgstr ""
+msgstr "hevige regenbui"
 
 msgid "slight snow shower"
-msgstr ""
+msgstr "lichte sneeuwbui"
 
 msgid "heavy snow shower"
-msgstr ""
+msgstr "zware sneeuwbui"
 
 msgid "thunderstorm"
-msgstr ""
+msgstr "onweersbui"
 
 msgid "This channel does not exist and cannot be added to favorites list"
 msgstr ""
+"Dit kanaal bestaat niet en kan niet aan de lijst met favorieten worden "
+"toegevoegd"
 
 msgid ""
 "You may sign in with your username and CARWINGS password in navigation unit "
 "like showed below."
 msgstr ""
+"Je kunt je in het navigatiesysteem aanmelden met je gebruikersnaam en "
+"CARWINGS-wachtwoord, zoals hieronder wordt getoond."
 
 msgid "Latitude"
-msgstr ""
+msgstr "Breedtegraad"
 
 msgid "Longitude"
-msgstr ""
+msgstr "Lengtegraad"
 
 msgid "VFlash editor"
-msgstr ""
+msgstr "VFlash-editor"
 
 msgid "GIDs remaining (relative)"
-msgstr ""
+msgstr "Resterende GIDs (relatief)"

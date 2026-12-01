@@ -248,6 +248,9 @@ class CarSerializerMinimal(serializers.ModelSerializer):
     timer_commands = serializers.ListSerializer(default=list, read_only=True, child=CommandTimerSettingSerializer(many=True), source='get_timer_commands')
     sms_config = serializers.JSONField(read_only=True, default=dict, source='get_sms_config')
     last_connection = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
+    command_type_display = serializers.CharField(source='get_command_type_display')
+    command_result_display = serializers.CharField(source='get_command_result_display')
+    command_request_time = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
 
     def get_timer_commands(self, _):
         return []
@@ -258,7 +261,9 @@ class CarSerializerMinimal(serializers.ModelSerializer):
     class Meta:
         model = Car
         fields = ('id', 'vin', 'last_connection', 'nickname', 'tcu_configuration', 'location', 'ev_info',
-                  'send_to_car_location_all', 'route_plans', 'timer_commands', 'owner', 'carrier', 'signal_level', 'tcu_type', 'sms_config')
+                  'send_to_car_location_all', 'route_plans', 'timer_commands', 'owner', 'carrier', 'signal_level',
+                  'tcu_type', 'sms_config', 'command_requested', 'command_request_time', 'command_result',
+                  'command_result_display', 'command_type', 'command_type_display', 'command_id', 'command_payload')
 
 class CarSerializer(serializers.ModelSerializer):
     tcu_configuration = TCUConfigurationSerializer()

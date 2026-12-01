@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from uuid import uuid4
 
 from aioapns import NotificationRequest, PushType, APNs
@@ -8,10 +9,12 @@ from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.utils import translation
 from pyfcm import FCMNotification
-
+from tculink.utils.permissions import get_shared_access_users
 from api.models import TokenMetadata
+from db.models import User
 
 APNS_KEY_CONTENT = None
+logger = logging.getLogger('notifications')
 
 if settings.APNS_KEY:
     with open(settings.APNS_KEY, 'r') as key_file:
@@ -28,6 +31,14 @@ def get_location(car):
 @sync_to_async
 def get_car_owner_info(car):
     return car.owner
+
+@sync_to_async
+def get_shared_users(car,):
+    ids = [
+        user_id for user_id, _share_pk in get_shared_access_users(car, [])
+        if user_id != car.owner_id
+    ]
+    return list(User.objects.filter(pk__in=ids))
 
 @sync_to_async
 def get_push_tokens(user):
@@ -51,20 +62,35 @@ def translate_msg(lang, msg):
     with translation.override(lang):
         return translation.gettext(msg)
 
+async def notify_user(car, user, ev_info, location, alert_message, subject):
+    try:
+        await send_email_for_user(car, user, ev_info, location, alert_message, subject)
+        await send_push_notification_for_user(car, user, alert_message, subject)
+    except Exception as e:
+        logger.exception("Alert notification failed for user %s", user.pk)
+        logger.exception(e)
+
 async def send_vehicle_alert_notification(car, alert_message, subject):
     car_owner = await get_car_owner_info(car)
     ev_info = await get_evinfo(car)
     location = await get_location(car)
+    # first owner
+    await notify_user(car, car_owner, ev_info, location, alert_message, subject)
 
-    await send_email_for_user(car, car_owner, ev_info, location, alert_message, subject)
-    await send_push_notification_for_user(car, car_owner, alert_message, subject)
+    # then shared users
+    shared_users = await get_shared_users(car)
+    if shared_users:
+        await asyncio.gather(*(
+            notify_user(car, u, ev_info, location, alert_message, subject)
+            for u in shared_users
+        ))
 
 @async_to_sync
 async def send_vehicle_alert_notification_sync(car, alert_message, subject):
     await send_vehicle_alert_notification(car, alert_message, subject)
 
-async def send_email_for_user(car, car_owner, ev_info, location, alert_message, subject):
-    if not car_owner.email_notifications:
+async def send_email_for_user(car, user, ev_info, location, alert_message, subject):
+    if not user.email_notifications:
         return
 
     text_content = render_to_string(
@@ -77,7 +103,7 @@ async def send_email_for_user(car, car_owner, ev_info, location, alert_message, 
             "soc": ev_info.soc,
             "pluggedin": "yes" if ev_info.plugged_in else "no",
             "athome": "yes" if location.home else "no",
-            "imperial": car_owner.units_imperial
+            "imperial": user.units_imperial
         },
     )
 
@@ -85,7 +111,7 @@ async def send_email_for_user(car, car_owner, ev_info, location, alert_message, 
         f"{subject} - OpenCARWINGS",
         text_content,
         settings.DEFAULT_FROM_EMAIL,
-        [car_owner.email],
+        [user.email],
         fail_silently=True
     )
 
@@ -94,8 +120,8 @@ async def send_email_for_user(car, car_owner, ev_info, location, alert_message, 
 """
 Send Push notification messages via Apple APNS and other possible channels
 """
-async def send_push_notification_for_user(car, car_owner, message, subject):
-    tokens = await get_push_tokens(car_owner)
+async def send_push_notification_for_user(car, user, message, subject):
+    tokens = await get_push_tokens(user)
     apns_client = None
     fcm_client = None
 
@@ -137,14 +163,14 @@ async def send_push_notification_for_user(car, car_owner, message, subject):
                 )
                 asyncio.get_running_loop().create_task(apns_client.send_notification(request))
             except Exception as e:
-                print("Failed to send APNS notification:", e)
+                logger.exception(e)
 
     if fcm_client is not None:
         for fcm_token, lang in tokens["fcm"].items():
             try:
-                result = fcm_client.notify(fcm_token=fcm_token, notification_title= f"{car.nickname}: {translate_msg(fcm_token[1], subject)}",
+                result = fcm_client.notify(fcm_token=fcm_token, notification_title= f"{car.nickname}: {translate_msg(lang, subject)}",
                                     notification_body=translate_msg(lang, message))
-                print(result)
+                logger.debug(result)
             except Exception as e:
-                print("Failed to send FCM notification:", e)
+                logger.exception(e)
 

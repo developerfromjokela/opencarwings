@@ -1,7 +1,25 @@
+from django.db.models import Q
 from django.utils import timezone
 
 from db.models import Car, User, SharedAccess
 from tculink.coordinators import get_permissions, get_supported_commands
+
+def get_shared_access_users(car: Car, permissions: list[str]) -> list[tuple[int, int]]:
+    now = timezone.now()
+    required = set(permissions)
+
+    shares = (
+        SharedAccess.objects
+        .filter(car=car, user__isnull=False, access_start__lte=now)
+        .filter(Q(access_end__isnull=True) | Q(access_end__gt=now))
+        .values_list("user_id", "pk", "admin_access", "permissions")
+    )
+
+    return [
+        (user_id, share_pk)
+        for user_id, share_pk, admin_access, perms in shares
+        if admin_access or required.issubset(perms or [])
+    ]
 
 def _get_base_access(vin_or_car: Car | str, user:User) -> tuple[Car|SharedAccess|None, bool]:
     try:

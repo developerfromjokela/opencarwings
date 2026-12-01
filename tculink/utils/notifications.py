@@ -8,7 +8,7 @@ from django.conf import settings
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.utils import translation
-from pyfcm import FCMNotification
+from pyfcm import FCMNotification, errors
 from tculink.utils.permissions import get_shared_access_users
 from api.models import TokenMetadata
 from db.models import User
@@ -171,6 +171,8 @@ async def send_push_notification_for_user(car, user, message, subject):
                 result = fcm_client.notify(fcm_token=fcm_token, notification_title= f"{car.nickname}: {translate_msg(lang, subject)}",
                                     notification_body=translate_msg(lang, message))
                 logger.debug(result)
+            except errors.FCMNotRegisteredError:
+                pass
             except Exception as e:
                 logger.exception(e)
 

@@ -239,6 +239,26 @@ class SharedAccessModifySerializer(SharedAccessOwnerSerializer):
     class Meta(SharedAccessOwnerSerializer.Meta):
         fields = SharedAccessOwnerSerializer.Meta.fields + ('otp_code',)
 
+class CarSerializerMinimal(serializers.ModelSerializer):
+    tcu_configuration = TCUConfigurationSerializer()
+    location = LocationInfoSerializer()
+    ev_info = EVInfoSerializer()
+    send_to_car_location_all = SendToCarLocationSerializer(many=True, source='send_to_car_location')
+    route_plans = RoutePlanSerializer(many=True)
+    timer_commands = serializers.ListSerializer(default=list, read_only=True, child=CommandTimerSettingSerializer(many=True), source='get_timer_commands')
+    sms_config = serializers.JSONField(read_only=True, default=dict, source='get_sms_config')
+    last_connection = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
+
+    def get_timer_commands(self, _):
+        return []
+
+    def get_sms_config(self, _):
+        return {}
+
+    class Meta:
+        model = Car
+        fields = ('id', 'vin', 'last_connection', 'nickname', 'tcu_configuration', 'location', 'ev_info',
+                  'send_to_car_location_all', 'route_plans', 'timer_commands', 'owner', 'carrier', 'signal_level', 'tcu_type', 'sms_config')
 
 class CarSerializer(serializers.ModelSerializer):
     tcu_configuration = TCUConfigurationSerializer()
@@ -399,7 +419,7 @@ class StatusSerializer(serializers.Serializer):
 
 class AlertHistoryFullSerializer(serializers.ModelSerializer):
     type_display = serializers.CharField(source='get_type_display')
-    car = CarSerializerList(required=False)
+    car = CarSerializerMinimal(required=False)
     timestamp = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
 
     class Meta:

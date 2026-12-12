@@ -13,6 +13,7 @@ from django.utils.translation import gettext_lazy as _
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status, permissions
+from rest_framework.authtoken.models import Token as APIKeyToken
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import APIException
 from rest_framework.generics import get_object_or_404, RetrieveAPIView, UpdateAPIView, DestroyAPIView, CreateAPIView, \
@@ -27,7 +28,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from api.models import TokenMetadata
 from api.serializers import JWTTokenObtainPairSerializer, TokenMetadataUpdateSerializer, TokenMetadataSerializer, \
-    JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer, SharedAccessClaimSerializer
+    JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer, \
+    SharedAccessClaimSerializer
 from db import CommandPinError
 from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS, SharedAccess
 from tculink.coordinators import TCUCoordinatorError, CommandArgumentError, SMSProviderError, Command, get_permissions, \
@@ -36,10 +38,9 @@ from tculink.coordinators.stub import send_command_using_provider
 from tculink.utils import permissions as ocw_permissions
 from ui.serializers import CarSerializer, CarSerializerList, AlertHistorySerializer, \
     CommandResponseSerializer, CommandErrorSerializer, CarUpdatingSerializer, CRMDistanceRecordSerializer, \
-    CommandTimerSettingSerializer, TCUPermissionSerializer, SharedAccessSerializer, SharedAccessOwnerSerializer, \
+    CommandTimerSettingSerializer, TCUPermissionSerializer, SharedAccessOwnerSerializer, \
     SharedAccessModifySerializer
 from ui.utils import get_permissible_car_or_404, get_permission_car_or_404
-from rest_framework.authtoken.models import Token as APIKeyToken
 
 logger = logging.getLogger("api")
 
@@ -210,17 +211,17 @@ class CommandTimerApiView(ListAPIView, CreateAPIView):
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['shared access'],
-    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+    responses={status.HTTP_200_OK: SharedAccessOwnerSerializer()}
 ))
 @method_decorator(name='put', decorator=swagger_auto_schema(
     tags=['shared access'],
     request_body=SharedAccessModifySerializer(),
-    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+    responses={status.HTTP_200_OK: SharedAccessOwnerSerializer()}
 ))
 @method_decorator(name='patch', decorator=swagger_auto_schema(
     tags=['shared access'],
     request_body=SharedAccessModifySerializer(),
-    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+    responses={status.HTTP_200_OK: SharedAccessOwnerSerializer()}
 ))
 @method_decorator(name='delete', decorator=swagger_auto_schema(
     tags=['shared access'],
@@ -247,13 +248,13 @@ class SharedAccessRetrieveApiView(RetrieveUpdateDestroyAPIView):
 
 @method_decorator(name='get', decorator=swagger_auto_schema(
     tags=['shared access'],
-    responses={status.HTTP_200_OK: SharedAccessSerializer(many=True)}
+    responses={status.HTTP_200_OK: SharedAccessOwnerSerializer(many=True)}
 ))
 @method_decorator(name='post', decorator=swagger_auto_schema(
     tags=['shared access'],
     operation_description='Create new shared access invite (requires 2FA code if enabled)',
     request_body=SharedAccessModifySerializer(),
-    responses={status.HTTP_200_OK: SharedAccessSerializer()}
+    responses={status.HTTP_200_OK: SharedAccessOwnerSerializer()}
 ))
 class SharedAccessListCreateApiView(ListCreateAPIView):
     permission_classes = [IsAuthenticated, DenyAPIKey]

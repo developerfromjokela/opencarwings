@@ -244,6 +244,8 @@ class SharedAccessRetrieveApiView(RetrieveUpdateDestroyAPIView):
     def get_queryset(self):
         car_vin = self.kwargs['vin']
         user = self.request.user
+        if self.request.method == 'DELETE':
+            return SharedAccess.objects.filter(Q(car__vin=car_vin), Q(car__owner=user) | Q(user=user))
         return SharedAccess.objects.filter(car__vin=car_vin, car__owner=user)
 
 @method_decorator(name='get', decorator=swagger_auto_schema(

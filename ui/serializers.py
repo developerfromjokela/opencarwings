@@ -10,7 +10,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import APIException
 
 from db.models import Car, TCUConfiguration, LocationInfo, EVInfo, AlertHistory, SendToCarLocation, RoutePlan, \
-    CRMDistanceRecord, CommandTimerSetting, VehicleHealthInfo, SENSITIVE_COMMANDS, SharedAccess, User
+    CRMDistanceRecord, CommandTimerSetting, VehicleHealthInfo, SENSITIVE_COMMANDS, SharedAccess, User, COMMAND_TYPES
 from tculink.carwings_proto.autodj import ICONS
 from tculink.carwings_proto.autodj.channels import get_info_channel_data
 from tculink.coordinators import get_supported_commands, CommonPermissions, get_permissions
@@ -160,7 +160,7 @@ class CommandTimerSettingSerializer(serializers.ModelSerializer):
 class SharedAccessSerializer(serializers.ModelSerializer):
     class Meta:
         model = SharedAccess
-        fields = ('access_start', 'access_end', 'admin_access', 'permissions')
+        fields = ('id', 'access_start', 'access_end', 'admin_access', 'permissions')
 
     def validate(self, attrs):
         raise Exception('Serializer does not support validation!')
@@ -265,6 +265,9 @@ class CarSerializerMinimal(serializers.ModelSerializer):
                   'tcu_type', 'sms_config', 'command_requested', 'command_request_time', 'command_result',
                   'command_result_display', 'command_type', 'command_type_display', 'command_id', 'command_payload')
 
+def _choices_help(choices):
+    return ', '.join(f'{value} = {label}' for value, label in choices)
+
 class CarSerializer(serializers.ModelSerializer):
     tcu_configuration = TCUConfigurationSerializer()
     location = LocationInfoSerializer()
@@ -278,8 +281,8 @@ class CarSerializer(serializers.ModelSerializer):
     timer_commands = CommandTimerSettingSerializer(many=True)
     command_request_time = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
     last_connection = serializers.DateTimeField(read_only=True, default_timezone=pytz.utc)
-    supported_commands = serializers.ListField(child=serializers.IntegerField(), required=False, read_only=True)
-    sensitive_commands = serializers.ListField(child=serializers.IntegerField(), required=False, read_only=True)
+    supported_commands = serializers.ListField(child=serializers.ChoiceField(choices=COMMAND_TYPES), required=False, read_only=True, help_text=_choices_help(COMMAND_TYPES))
+    sensitive_commands = serializers.ListField(child=serializers.ChoiceField(choices=COMMAND_TYPES), required=False, read_only=True, help_text=_choices_help(COMMAND_TYPES))
     command_pin_enforced = serializers.BooleanField(required=False, read_only=True)
     shared_access = SharedAccessSerializer(read_only=True, required=False)
     abrp_token = serializers.CharField(read_only=True, required=False)

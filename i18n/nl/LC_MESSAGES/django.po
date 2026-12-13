@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-21 22:38+0000\n"
-"PO-Revision-Date: 2026-11-30 22:36+0000\n"
+"PO-Revision-Date: 2026-12-02 19:04+0000\n"
 "Last-Translator: Axel Albrecht <axelalbrecht@gmx.net>\n"
 "Language-Team: Dutch <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/nl/>\n"
@@ -763,7 +763,7 @@ msgstr "Totaal:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:896
 msgid "World's Eco Forest"
-msgstr ""
+msgstr "Wereldwijd ecobos"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:905
 msgid "tonnes"
@@ -1665,6 +1665,9 @@ msgid ""
 "been installed, write values shown in the app to their respective fields. "
 "More information: "
 msgstr ""
+"Gebruik je oude smartphone of USB-modem als gateway om sms-berichten te "
+"verzenden. Nadat de app is geïnstalleerd, vul je de waarden die in de app "
+"worden weergegeven in de bijbehorende velden in. Meer informatie.: "
 
 #: tculink/sms/viaaqmobile.py:14
 msgid ""
@@ -3045,7 +3048,7 @@ msgstr "waarde valt buiten het toegestane bereik"
 
 #: ui/templates/ui/ficosa/configuration.html:323
 msgid " has invalid choice"
-msgstr ""
+msgstr " heeft een ongeldige keuze"
 
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "No changes to send!"
@@ -3829,6 +3832,10 @@ msgid ""
 "used.\n"
 "                        Please request a new password reset."
 msgstr ""
+"De link om je wachtwoord opnieuw in te stellen is ongeldig, mogelijk omdat "
+"deze al is gebruikt.\n"
+"                        Vraag een nieuwe link aan om je wachtwoord opnieuw "
+"in te stellen."
 
 #: ui/templates/ui/reverify_otp.html:5 ui/templates/ui/reverify_otp.html:11
 msgid "Confirm It's You"

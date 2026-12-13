@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.db.models import Q
 from django.conf import settings
 from django.core.management.base import BaseCommand
@@ -19,8 +21,9 @@ AC_ASSUME_OFF_TIMEOUT_UNPLUGGED = 16   # 15 min + threshold when unplugged
 AC_ASSUME_OFF_TIMEOUT_PLUGGED = 46     # 45 min + threshold while plugged
 
 TIMER_MAX_RETRIES = 3
+TIMER_RETRY_DELAY = timedelta(minutes=settings.LEAF_COMMAND_TIMEOUT)
 # max time to scan for timed out timers, determined by command timeout time and max retries
-TIMER_TIMEOUT_WINDOW = datetime.timedelta(settings.LEAF_COMMAND_TIMEOUT * (TIMER_MAX_RETRIES + 1))
+TIMER_TIMEOUT_WINDOW = datetime.timedelta(minutes=settings.LEAF_COMMAND_TIMEOUT * (TIMER_MAX_RETRIES + 1))
 
 
 def _dispatch_timer(car: Car, timer: CommandTimerSetting):
@@ -95,41 +98,54 @@ class Command(BaseCommand):
         Sometimes command times out and for 'critical' functions like starting a charge,
         it's worth it to try again.
         """
-        window_start = timezone.now() - TIMER_TIMEOUT_WINDOW
-        # this query filters out user initiated commands after timer command timeouts,
-        # if user sends the command himself, command_payload will not contain "timer".
-        cars = Car.objects.filter(
-                command_request_time__gte=window_start,
-                command_result=2,
-                command_payload__timer__isnull=False,
+        now = timezone.now()
+        utc = datetime.timezone.utc
+
+        timers = CommandTimerSetting.objects.filter(
+            enabled=True,
+            last_command_result=2,
+            last_command_execution__isnull=False
         )
 
-        if cars.count() == 0:
-            self.stdout.write(
-                self.style.NOTICE("No timer retries to perform")
-            )
-            return
-
         to_disable = []
-        for car in cars:
-            timed_out_timers = car.timer_commands.filter(last_command_result=2, last_command_execution__gte=window_start, enabled=True)
-            for timer in timed_out_timers:
-                recent_timeouts_count = AlertHistory.objects.filter(type=98, command_id=timer.pk, timestamp__gte=window_start, car=car).count()
-                if recent_timeouts_count <= TIMER_MAX_RETRIES:
-                    _dispatch_timer(car, timer)
-                    self.stdout.write(self.style.WARNING(
-                        f"Timer {timer.id} ({timer.name}) on car {car} "
-                        f"retrying after {recent_timeouts_count} timeouts"
-                    ))
-                else:
-                    to_disable.append(timer.id)
-                    self.stdout.write(self.style.WARNING(
-                        f"Timer {timer.id} ({timer.name}) on car {car} "
-                        f"disabled after {recent_timeouts_count} timeouts"
-                    ))
+        for timer in timers:
+            anchor = datetime.datetime.combine(now.date(), timer.time, tzinfo=utc) \
+                     - datetime.timedelta(minutes=1)
 
-        if to_disable:
+            # Initial checks
+            if anchor > now:
+                anchor -= datetime.timedelta(days=1)
+            if timer.last_command_execution < anchor:
+                continue
+
+            if now - anchor > TIMER_TIMEOUT_WINDOW:
+                to_disable.append(timer.id)
+                self.stdout.write(self.style.WARNING(
+                    f"Timer {timer.id} ({timer.name}) disabled, still timing out after "
+                    f"{TIMER_TIMEOUT_WINDOW}"
+                ))
+                continue
+
+            # minimum delay between attempts
+            if now - timer.last_command_execution <= TIMER_RETRY_DELAY:
+                continue
+
+            try:
+                car = Car.objects.get(
+                    timer_commands=timer,
+                    command_requested=False
+                )
+                _dispatch_timer(car, timer)
+                self.stdout.write(self.style.WARNING(
+                    f"Timer {timer.id} on car {car.pk} retrying after timeout"
+                ))
+            except Car.DoesNotExist:
+                continue
+
+        if to_disable: # disabling failed timers
             CommandTimerSetting.objects.filter(pk__in=to_disable, enabled=True).update(enabled=False)
+
+
 
     def handle_timeouts(self):
         # Get current time

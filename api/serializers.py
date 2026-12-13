@@ -7,7 +7,7 @@ from rest_framework import serializers, exceptions
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
 from rest_framework_simplejwt.settings import api_settings
 from api.models import TokenMetadata
-from db.models import User
+from db.models import User, CarTransferRequest
 from ui.serializers import SharedAccessSerializer
 
 class AccountDetailSerializer(serializers.ModelSerializer):
@@ -129,6 +129,21 @@ class SharedAccessClaimSerializer(SharedAccessSerializer):
     car_id = serializers.IntegerField(source='car.id', read_only=True)
     car_vin = serializers.CharField(source='car.vin', read_only=True)
     car_nickname = serializers.CharField(source='car.nickname', read_only=True)
+    car_color = serializers.CharField(source='car.color', read_only=True)
 
     class Meta(SharedAccessSerializer.Meta):
-        fields = SharedAccessSerializer.Meta.fields + ('car_id', 'car_vin', 'car_nickname')
+        fields = SharedAccessSerializer.Meta.fields + ('car_id', 'car_vin', 'car_nickname', 'car_color')
+
+class CarTransferRequestSerializer(serializers.ModelSerializer):
+    car_id = serializers.IntegerField(source='car.id', read_only=True)
+    car_vin = serializers.CharField(source='car.vin', read_only=True)
+    car_nickname = serializers.CharField(source='car.nickname', read_only=True)
+    car_color = serializers.CharField(source='car.color', read_only=True)
+    owner_username = serializers.CharField(source='car.owner.username', read_only=True)
+
+    class Meta:
+        model = CarTransferRequest
+        fields = ('keep_history', 'expiration_time', 'car_id', 'car_vin', 'car_nickname', 'car_color', 'owner_username')
+
+class CarTransferRequestResultSerializer(serializers.Serializer):
+    message = serializers.CharField(read_only=True, required=False, allow_null=True)

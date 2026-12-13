@@ -29,9 +29,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from api.models import TokenMetadata
 from api.serializers import JWTTokenObtainPairSerializer, TokenMetadataUpdateSerializer, TokenMetadataSerializer, \
     JWTTokenLoginSerializer, PinChangeSerializer, AccountDetailSerializer, APIErrorSerializer, \
-    SharedAccessClaimSerializer
+    SharedAccessClaimSerializer, CarTransferRequestSerializer, CarTransferRequestResultSerializer
 from db import CommandPinError
-from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS, SharedAccess
+from db.models import Car, AlertHistory, COMMAND_TYPES, CRMDistanceRecord, SENSITIVE_COMMANDS, SharedAccess, \
+    CarTransferRequest
 from tculink.coordinators import TCUCoordinatorError, CommandArgumentError, SMSProviderError, Command, get_permissions, \
     CommonPermissions
 from tculink.coordinators.stub import send_command_using_provider
@@ -535,6 +536,53 @@ def shared_access_invite(request, code):
             return Response(status=status.HTTP_204_NO_CONTENT)
         raise APIException(_("Access cannot be granted."))
     serializer = SharedAccessClaimSerializer(shared_access)
+    return Response(serializer.data)
+
+@swagger_auto_schema(
+    operation_description="Get transfer request info",
+    method='get',
+    tags=['transfer'],
+    responses={
+        200: CarTransferRequestSerializer(),
+        409: 'This invite was sent to a different email address. Sign in with the account that uses that address.',
+        401: 'Not authorized',
+        404: 'Transfer request not found',
+    }
+)
+@swagger_auto_schema(
+    operation_description="Accept transfer request and become new owner",
+    method='post',
+    tags=['transfer'],
+    responses={
+        200: CarTransferRequestResultSerializer(),
+        409: 'This invite was sent to a different email address. Sign in with the account that uses that address.',
+        401: 'Not authorized',
+        404: 'Transfer request not found',
+    }
+)
+@api_view(['GET', 'POST'])
+def transfer_invite(request, code):
+    if not request.user.is_authenticated:
+        return Response(status=status.HTTP_401_UNAUTHORIZED)
+    transfer_request = get_object_or_404(
+        CarTransferRequest.active().select_related('car__owner'),
+        transfer_code=code,
+    )
+    if not transfer_request.can_be_claimed_by(request.user):
+        return Response(status=status.HTTP_409_CONFLICT)
+    if request.method == 'POST':
+        car = transfer_request.car
+        transfer_request.claim(request.user)
+        message = _("You now own %(car)s.") % {'car': car.nickname or car.vin}
+        if car.tcu_type == "continental2012":
+            message = _("You now own %(car)s. To let the car connect, sign in on its navigation unit with your CARWINGS username and password.") % {'car': car.nickname or car.vin}
+        serializer = CarTransferRequestResultSerializer(
+            {
+                "message": message
+            }
+        )
+    else:
+        serializer = CarTransferRequestSerializer(transfer_request)
     return Response(serializer.data)
 
 @swagger_auto_schema(

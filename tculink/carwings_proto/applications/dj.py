@@ -164,6 +164,10 @@ def handle_dj(xml_data, files):
 
         deactivate()
 
+        #car_lang = xml_data['base_info'].get('navigation_settings', {}).get('language', '') or 'use'
+        #for sd in app_elm.iter('send_data'):
+        #    sd.set('lang', 'jpn')
+
         op_inf = ET.SubElement(carwings_xml_root, "op_inf")
         ET.SubElement(op_inf, "timing", {"req": "normal"})
 

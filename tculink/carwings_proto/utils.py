@@ -210,24 +210,25 @@ def xml_coordinate_to_float(crd):
     return xml_dms_to_decimal(crd['latitude']), xml_dms_to_decimal(crd['longitude'])
 
 
-def encode_utf8(text, limit=0) -> bytes:
-    # limit <= 0 means "no limit"
-    if limit <= 0:
-        return text.encode('cp932')
+def encode_utf8(text, limit=0, use_shiftjis=True) -> bytes:
+    if use_shiftjis:
+        # limit <= 0 means "no limit"
+        if limit <= 0:
+            return text.encode('cp932')
 
-    out = bytearray()
-    for ch in text:
-        try:
-            b = ch.encode('cp932')
-        except UnicodeEncodeError:
-            continue  # character not representable in cp932: leave it out
+        out = bytearray()
+        for ch in text:
+            try:
+                b = ch.encode('cp932')
+            except UnicodeEncodeError:
+                continue  # character not representable in cp932: leave it out
 
-        if len(out) + len(b) > limit:
-            continue  # no room for this character: leave it out
+            if len(out) + len(b) > limit:
+                continue  # no room for this character: leave it out
 
-        out += b
+            out += b
 
-    return bytes(out)
+        return bytes(out)
     if not isinstance(text, str):
         text = str(text)
 

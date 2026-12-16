@@ -26,7 +26,7 @@ def carwings_create_xmlfile_content(root: ET.Element, cws_encoding: str = 'utf-8
     reparsed = minidom.parseString(rough_string)
     pretty_xml = reparsed.toprettyxml(indent="")
 
-    xml_declaration = f'<?xml version="1.0" encoding="SHIFT_JIS" standalone="no"?>\n'
+    xml_declaration = f'<?xml version="1.0" encoding="Shift_JIS" standalone="no"?>\n'
     return (xml_declaration + pretty_xml.split('\n', 1)[1]).encode('cp932')
 
 def parse_carwings_xml(xml_string: str) -> dict:

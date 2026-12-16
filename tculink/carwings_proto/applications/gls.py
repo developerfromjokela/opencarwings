@@ -281,7 +281,7 @@ def handle_gls(xml_data, files):
                 logger.info("DIST DISPLAYVALUE: %s", str(item['distance_km']))
                 ET.SubElement(distance, "Units").text = "km"
 
-            poi_xml_file = carwings_create_xmlfile_content(poi_response_root).encode('utf-8')
+            poi_xml_file = carwings_create_xmlfile_content(poi_response_root, cws_encoding=xml_data.get('encoding', 'utf-8'))
             resp_file += len(poi_xml_file).to_bytes(4, byteorder='big')
             resp_file += poi_xml_file
         elif parsed_query["type"] == "GLS2":
@@ -338,7 +338,7 @@ def handle_gls(xml_data, files):
                     ET.SubElement(xml_review, "S").text = unidecode(review.get('body', ''))
 
 
-            poi_xml_file = carwings_create_xmlfile_content(poi_response_root).encode('utf-8')
+            poi_xml_file = carwings_create_xmlfile_content(poi_response_root, cws_encoding=xml_data.get('encoding', 'utf-8'))
             logger.info(poi_xml_file.decode('utf-8'))
             resp_file += len(poi_xml_file).to_bytes(4, byteorder='big')
             resp_file += poi_xml_file
@@ -378,7 +378,7 @@ def handle_gls(xml_data, files):
 
         files = []
 
-        carwings_xml_root = ET.Element("carwings", version="2.2")
+        carwings_xml_root = ET.Element("carwings", version=xml_data.get('version', '2.2'))
         ET.SubElement(carwings_xml_root, "aut_inf", {"sts": "ok"})
 
 
@@ -391,8 +391,8 @@ def handle_gls(xml_data, files):
         op_inf = ET.SubElement(carwings_xml_root, "op_inf")
         ET.SubElement(op_inf, "timing", {"req": "normal"})
 
-        xml_str = carwings_create_xmlfile_content(carwings_xml_root)
-        files.append(("response.xml", xml_str.encode("utf-8"),))
+        xml_str = carwings_create_xmlfile_content(carwings_xml_root, cws_encoding=xml_data.get('encoding', 'utf-8'))
+        files.append(("response.xml", xml_str,))
         files.append(("GLSRESP.001", resp_file,))
 
         return compress_carwings(construct_carwings_filepacket(files))

@@ -1,6 +1,7 @@
 import io
 import logging
 
+from tculink.carwings_proto.applications.ti import handle_ti
 from tculink.carwings_proto.applications.cp import handle_cp
 from tculink.carwings_proto.utils import update_car_info
 from tculink.httpgateway import ficosa
@@ -16,7 +17,7 @@ from tculink.carwings_proto.applications.dj import handle_dj
 from tculink.carwings_proto.applications.gls import handle_gls
 from tculink.carwings_proto.applications.pi import handle_pi
 from tculink.carwings_proto.databuffer import decompress_body, parse_carwings_files
-from tculink.carwings_proto.xml import parse_carwings_xml
+from tculink.carwings_proto.xml import parse_carwings_xml, parse_xml_bin
 from rest_framework.decorators import authentication_classes, permission_classes
 
 @authentication_classes([])
@@ -42,9 +43,12 @@ def carwings_http_gateway(request):
         logger.warning("No XML file!")
         return HttpResponse(status=400)
 
-    parsed_xml = parse_carwings_xml(files[0]['content'].decode('utf-8'))
+    xml_str, xml_encoding = parse_xml_bin(files[0]['content'])
+    parsed_xml = parse_carwings_xml(xml_str)
+    parsed_xml["encoding"] = xml_encoding
 
     logger.info("XML:")
+    logger.info("  encoding: %s", xml_encoding)
     logger.info(parsed_xml)
 
     if "service_info" not in parsed_xml:
@@ -78,6 +82,12 @@ def carwings_http_gateway(request):
          pi_resp = handle_pi(parsed_xml, files)
          if pi_resp is not None:
              resp_buffer = pi_resp
+
+    # TODO Traffic info
+    if parsed_xml["service_info"]["application"]["name"] == "TI":
+         ti_resp = handle_ti(parsed_xml, files)
+         if ti_resp is not None:
+             resp_buffer = ti_resp
 
     # google
     if parsed_xml["service_info"]["application"]["name"] == "GLS":

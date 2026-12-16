@@ -56,7 +56,7 @@ def handle_ap(xml_data, _):
 
         files = []
 
-        carwings_xml_root = ET.Element("carwings", version="2.2")
+        carwings_xml_root = ET.Element("carwings", version=xml_data.get('version', '2.2'))
         aut_inf = ET.SubElement(carwings_xml_root, "aut_inf", {"sts": "ok" if auth_result else "ng"})
         if reason_title is not None and reason_desc is not None:
             ET.SubElement(aut_inf, "txt").text = reason_title
@@ -75,8 +75,8 @@ def handle_ap(xml_data, _):
         op_inf = ET.SubElement(carwings_xml_root, "op_inf")
         ET.SubElement(op_inf, "timing", {"req": "normal"})
 
-        xml_str = carwings_create_xmlfile_content(carwings_xml_root)
-        files.append(("response.xml", xml_str.encode("utf-8"),))
+        xml_str = carwings_create_xmlfile_content(carwings_xml_root, cws_encoding=xml_data.get('encoding', 'utf-8'))
+        files.append(("response.xml", xml_str,))
         files.append(("AUTHRESULT.001", auth_result_data,))
 
         return compress_carwings(construct_carwings_filepacket(files))

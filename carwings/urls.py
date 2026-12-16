@@ -61,6 +61,7 @@ urlpatterns = [
     path('setup/step5', views.setup_step5, name='setup_5'),
     path('navi', views.vflash_editor),
     path('WARCondelivbas/it-m_gw10/', tculink_views.carwings_http_gateway),
+    path('WARCondelivbas/com.nissancarwings.cw06.cwcenter.eightgw.GWCommuServlet08/', tculink_views.carwings_http_gateway),
     path('ficosa/gdc', tculink_views.ficosa_http_gateway),
     path('EVSenderService/tcuService', tculink_views.ficosa_http_gateway_renault),
     path('signup', views.signup, name='signup'),

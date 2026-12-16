@@ -28,7 +28,7 @@ def handle_pi(xml_data, files):
 
         filenames = []
 
-        carwings_xml_root = ET.Element("carwings", version="2.2")
+        carwings_xml_root = ET.Element("carwings", version=xml_data.get('version', '2.2'))
         ET.SubElement(carwings_xml_root, "aut_inf", {"sts": "ok"})
 
 
@@ -293,8 +293,8 @@ def handle_pi(xml_data, files):
         op_inf = ET.SubElement(carwings_xml_root, "op_inf")
         ET.SubElement(op_inf, "timing", {"req": "normal"})
 
-        xml_str = carwings_create_xmlfile_content(carwings_xml_root)
-        outgoing_files.insert(0, ("response.xml", xml_str.encode("utf-8"),))
+        xml_str = carwings_create_xmlfile_content(carwings_xml_root, cws_encoding=xml_data.get('encoding', 'utf-8'))
+        outgoing_files.insert(0, ("response.xml", xml_str,))
 
         return compress_carwings(construct_carwings_filepacket(outgoing_files))
     return None

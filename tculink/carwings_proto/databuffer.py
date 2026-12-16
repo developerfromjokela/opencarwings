@@ -143,6 +143,7 @@ def construct_carwings_filepacket(files):
     files_data = bytearray()
     for file in files:
         files_data += file[0].encode('ascii')
+        logger.info("Adding file: %s", file[0])
         files_data += b'\0'
         files_data += len(file[1]).to_bytes(4, 'big')
 
@@ -156,25 +157,15 @@ def construct_carwings_filepacket(files):
     return data_packet
 
 
-def compress_carwings(binary_data, resume_id=b'\01'*20):
-    compressed_packet_data = bytearray()
-
-    compressed_packet_data += len(binary_data).to_bytes(4, byteorder='big')
-
-    comp_data = zlib.compress(binary_data, 6)
-    compressed_packet_data += len(comp_data).to_bytes(4, 'big')
-    compressed_packet_data += comp_data
-
-    # CRC32 checksum for data
-    compressed_packet_data += crc32_carwings(compressed_packet_data)
-
-    # Add resume_id field, low level metadata for subsequent data transfers in multiple parts
-    resumed_compressed_packet_data = bytearray()
-    resumed_compressed_packet_data += b'resume_id:'
-    resumed_compressed_packet_data += resume_id
-    resumed_compressed_packet_data += compressed_packet_data
-
-    return resumed_compressed_packet_data
+def compress_carwings(binary_data, resume_id=None):
+    out = bytearray()
+    out += len(binary_data).to_bytes(4, 'big')
+    comp = zlib.compress(binary_data, 6)
+    out += len(comp).to_bytes(4, 'big') + comp
+    out += crc32_carwings(out)
+    if resume_id is None:
+        return out
+    return resume_id + out
 
 
 def get_carwings_dj_payload(binary_data):

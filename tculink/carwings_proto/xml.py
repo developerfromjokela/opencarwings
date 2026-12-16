@@ -1,14 +1,33 @@
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
+import re
 
+_DECL_RE = re.compile(
+    rb'^\s*<\?xml\s+[^>]*?encoding\s*=\s*["\']([A-Za-z][A-Za-z0-9._-]*)["\']',
+    re.IGNORECASE,
+)
+_CODECS = {"utf-8": "utf-8", "utf8": "utf-8",
+           "shift_jis": "cp932", "shift-jis": "cp932", "sjis": "cp932"}
 
-def carwings_create_xmlfile_content(root: ET.Element):
+def parse_xml_bin(data: bytes) -> tuple[str, str]:
+    m = _DECL_RE.match(data[:200])
+    declared = m.group(1).decode("ascii").lower() if m else "utf-8"
+    codec = _CODECS.get(declared)
+    if codec is None:
+        raise ValueError(f"Unsupported encoding: {declared}")
+    data = data.decode(codec)
+    return data, declared
+
+def carwings_create_xmlfile_content(root: ET.Element, cws_encoding: str = 'utf-8') -> bytes:
+    codec = _CODECS.get(cws_encoding)
+    if codec is None:
+        raise ValueError(f"Unsupported encoding: {cws_encoding}")
     rough_string = ET.tostring(root, 'utf-8')
     reparsed = minidom.parseString(rough_string)
     pretty_xml = reparsed.toprettyxml(indent="")
 
-    xml_declaration = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
-    return xml_declaration + pretty_xml.split('\n', 1)[1]
+    xml_declaration = f'<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
+    return (xml_declaration + pretty_xml.split('\n', 1)[1]).encode('utf-8')
 
 def parse_carwings_xml(xml_string: str) -> dict:
     """

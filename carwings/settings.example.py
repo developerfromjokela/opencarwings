@@ -220,7 +220,7 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
             "hosts": [{
-                "address": os.environ["REDIS_HOST"], "socket_timeout": 10
+                "address": os.environ.get("REDIS_HOST", 'redis://127.0.0.1:6379'), "socket_timeout": 10
             }],
         },
     },

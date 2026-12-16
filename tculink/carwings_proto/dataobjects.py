@@ -2,6 +2,11 @@ from datetime import datetime
 
 from tculink.carwings_proto.utils import encode_utf8
 
+# DJ file header bytes 0-5 = update information available limit (u16be year, month, day, hour, minute).
+# The head unit compares it with GPS time; all zeros is treated as expired. FF*6 = no limit.
+DJ_AVAILABLE_LIMIT = b'\xff' * 6
+
+
 def int_to_bytes_safe(value, num_bytes, byteorder='big'):
     try:
         return value.to_bytes(num_bytes, byteorder)
@@ -16,7 +21,7 @@ def pad_bytes(data: bytes, length=6, padding=b'\xFF') -> bytes:
 
 def construct_fvtchn_payload(channels):
     payload = bytearray()
-    payload.extend(b'\x00'*9)
+    payload.extend(DJ_AVAILABLE_LIMIT + b'\x00'*3)
     payload.extend(b'\x01\x05')
 
     payload.extend(len(channels).to_bytes(1, byteorder='big'))
@@ -37,7 +42,7 @@ def construct_fvtchn_payload(channels):
 # codes: 0xb, 0xc
 def construct_gnrlms_payload(code, title, message):
     payload = bytearray()
-    payload += b'\x00'*9
+    payload += DJ_AVAILABLE_LIMIT + b'\x00'*3
     payload += b'\x04\x02'
     payload += code.to_bytes(1, byteorder='big')
     encoded_title = encode_utf8(str(title))
@@ -49,7 +54,7 @@ def construct_gnrlms_payload(code, title, message):
     return payload
 
 
-def construct_dms_coordinate(latitude: float, longitude: float) -> bytearray:
+def construct_dms_coordinate(latitude: float, longitude: float, datum='wgs84') -> bytearray:
     """
     Convert float latitude and longitude to a bytearray in DMS format.
     Format: [80 00] [lon_deg lon_min lon_sec*100] [lat_deg lat_min lat_sec*100]
@@ -75,6 +80,9 @@ def construct_dms_coordinate(latitude: float, longitude: float) -> bytearray:
     result[0] = 0x80 # BIT0=IS_WORLDWIDE,BIT1=LON_MINUS,BIT2=LAT_MINUS
     result[1] = 0x00
 
+    if True:
+        result[0] = 0x00
+
     if latitude < 0:
         result[0] = result[0] | 0x20
 
@@ -98,7 +106,7 @@ def construct_dms_coordinate(latitude: float, longitude: float) -> bytearray:
 
 def construct_chnmst_payload(folders, channels):
     payload = bytearray()
-    payload.extend(b'\x00'*9)
+    payload.extend(DJ_AVAILABLE_LIMIT + b'\x00'*3)
     payload.extend(b'\x01\x01')
 
     payload.extend(len(folders).to_bytes(1, byteorder='big'))
@@ -213,7 +221,7 @@ def build_autodj_payload(
     footer: dict,
     msg_id: int = 0x102,
     extra_fields: dict = None,
-    header: bytes = b'\x00' * 7,
+    header: bytes = DJ_AVAILABLE_LIMIT + b'\x00',
     skip_section: list = None
 ) -> bytes:
     """
@@ -475,7 +483,7 @@ def build_autodj_payload(
 
 def compose_ca_list(items):
     data = bytearray()
-    data += b'\x00'*9
+    data += DJ_AVAILABLE_LIMIT + b'\x00'*3
     data += b'\x01\x19'
     data += len(items).to_bytes(4, 'big')
     for item in items:
@@ -521,7 +529,7 @@ def compose_ca_data(data_dict) -> bytes:
     """
     data = bytearray()
 
-    data.extend(b'\x00' * 9)  # First 7 bytes (unknown purpose)
+    data.extend(DJ_AVAILABLE_LIMIT + b'\x00' * 3)  # available limit, area info, area count
 
     # Message ID
     data.extend(b'\x01\x18')
@@ -706,8 +714,6 @@ def compose_ca_data(data_dict) -> bytes:
     return bytes(data)
 
 def compose_icndat(icon_id, icon_dat1: bytes|None, icon_dat2: bytes|None) -> bytes:
-    if not (0xF000 < icon_id < 0xFFFE):
-        raise ValueError("Icon ID out of range!")
     if icon_dat1 is not None and len(icon_dat1) > 1800:
         raise ValueError("icon data1 is over 1800 bytes!")
     if icon_dat2 is not None and len(icon_dat2) > 1800:
@@ -716,7 +722,7 @@ def compose_icndat(icon_id, icon_dat1: bytes|None, icon_dat2: bytes|None) -> byt
     valid_image = 1 if (icon_dat1 is not None or icon_dat2 is not None) else 0
 
     data = bytearray()
-    data.extend(b'\x00' * 9)  # First 7 bytes (unknown purpose)
+    data.extend(DJ_AVAILABLE_LIMIT + b'\x00' * 3)  # available limit, area info, area count
     # Message ID
     data.extend(b'\x01\x03')
     data.extend(icon_id.to_bytes(2, 'big'))

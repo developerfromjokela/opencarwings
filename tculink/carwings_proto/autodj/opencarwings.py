@@ -23,19 +23,20 @@ from db.models import CRMTripRecord
 from tculink.carwings_proto.dataobjects import build_autodj_payload
 from tculink.carwings_proto.utils import get_word_of_month_i18n, encode_utf8
 
-RELEASE_NOTES = "August 2026: What's new in OpenCARWINGS?\n1. Z E 1 LEAF Vehicle support\n2. 30 kWh LEAF support"
+RELEASE_NOTES = "2026年8月:OpenCARWINGSの新機能\n1. ZE1型リーフ対応\n2. 30kWhリーフ対応"
 
-RELEASE_NOTES_SPK = ("What's new in Open CAR WINGS? Last updated fourth of August.\n\nWe welcome to the family of OpenCARWINGS vehicles, two new vehicles. \n\nFirst and most anticipated vehicle. Nissan LEAF Z E 1.\n"
-                     "\nModel years 2018 to 2020 are compatible, those equipped with Ficosa Telematics Control Units\nFicosa Units feature richer functionality support like, remotely locking and unlocking the car, turning on the horn and lights to find your car on a parking lot and more.")
+RELEASE_NOTES_SPK = ("OpenCARWINGSの新機能です。最終更新日は8月4日です。\n\nOpenCARWINGS対応車種に、新たに2台の車両が加わりました。\n\n"
+                     "まず、最も待ち望まれていた車両、日産リーフZE1です。\n"
+                     "\n2018年から2020年モデルのうち、Ficosa製テレマティクス・コントロール・ユニットを搭載した車両に対応しています。\nFicosa製ユニットは、ドアの遠隔ロック・アンロック、駐車場で愛車を見つけるためのホーンとライトの作動など、より豊富な機能をサポートしています。")
 
 RELEASE_NOTES_SPK_2 = _(
-    "Second vehicle. Nissan LEAF 30 kWh.\n\nThe vehicle is also equipped with similar family of Ficosa Telematics Control Units. Only difference is with supported network generations, limited to 3 G.\n\n"
-                     "Learn more about them on Git Hub and Open Car Wings website."
+    "2台目は、日産リーフ30kWhです。\n\nこの車両にも、同系統のFicosa製テレマティクス・コントロール・ユニットが搭載されています。唯一の違いは対応するネットワーク世代で、3Gに限られます。\n\n"
+    "詳細は、GitHubとOpenCARWINGSのウェブサイトをご覧ください。"
 )
 
-NOT_SIGNEDIN_NOTE = ("To make use of more functions of Open Car Wings, please sign in with your User I D and Car Wings "
-                     "password inside your car.\n\nGo to Car Wings menu, Settings, Security Settings, to input and send "
-                     "your credentials. Unlock even more useful functions and make your life easier with Open Car Wings.")
+NOT_SIGNEDIN_NOTE = ("OpenCARWINGSの機能をさらにご利用いただくには、車内でユーザーIDとCARWINGSのパスワードを使ってサインインしてください。\n\n"
+                     "CARWINGSメニューの「設定」から「セキュリティ設定」を開き、認証情報を入力して送信します。"
+                     "さらに便利な機能が使えるようになり、OpenCARWINGSでより快適なカーライフをお楽しみいただけます。")
 
 def get_infochannel(xml_data, returning_xml, channel_id, car, page):
     resources_dir = os.path.join(
@@ -48,8 +49,8 @@ def get_infochannel(xml_data, returning_xml, channel_id, car, page):
             releasenotes_img = f.read()
         response_chdata = [
             {
-                'itemId': 1,
-                'itemFlag1': 0x00,
+                'itemId': 4,  # first byte of the record = content type on DENSO head units; 1 = 'mail' (not supported)
+                'itemFlag1': 0x01,  # referenced by footer type 6 (play list)
                 'dynamicDataField1': encode_utf8('What\'s new?'),
                 'dynamicDataField2': encode_utf8('What\'s new?'),
                 'dynamicDataField3': b'',
@@ -88,7 +89,7 @@ def get_infochannel(xml_data, returning_xml, channel_id, car, page):
         response_chdata = [
             {
                 'itemId': 2,
-                'itemFlag1': 0x00,
+                'itemFlag1': 0x02,  # referenced by footer type 6 (play list)
                 'dynamicDataField1': encode_utf8('What\'s new?'),
                 'dynamicDataField2': encode_utf8('What\'s new?'),
                 'dynamicDataField3': b'',
@@ -127,7 +128,7 @@ def get_infochannel(xml_data, returning_xml, channel_id, car, page):
         response_chdata = [
             {
                 'itemId': 3,
-                'itemFlag1': 0x00,
+                'itemFlag1': 0x03,  # referenced by footer type 6 (play list)
                 'dynamicDataField1': encode_utf8('Tips & Tricks'),
                 'dynamicDataField2': encode_utf8("Tips & Tricks"),
                 'dynamicDataField3': b'',
@@ -167,7 +168,7 @@ def get_infochannel(xml_data, returning_xml, channel_id, car, page):
         response_chdata,
         {
             "type": 6,
-            "data": b''
+            "data": bytes(item['itemFlag1'] for item in response_chdata)  # play list; empty -> 0 playable items (FailSafe)
         },
         extra_fields={
             'stringField1': _('Info from OpenCARWINGS'),
@@ -762,7 +763,7 @@ def get_energy_information_channel(xml_data, returning_xml, channel_id, car, pag
         response_chdata,
         {
             "type": 6,
-            "data": b''
+            "data": bytes(item['itemFlag1'] for item in response_chdata)  # play list; empty -> 0 playable items (FailSafe)
         },
         extra_fields={
             'stringField1': _('Energy Information'),
@@ -858,8 +859,8 @@ def get_eco_tree_channel(xml_data, returning_xml, channel_id, car, page):
         eco_record_slide_img = create_ecorecord_slide(str(slide_title), _("Total:"), trees, _("trees"), tree_records[:3])
 
         response_chdata.append({
-                'itemId': 1,
-                'itemFlag1': 0x00,
+                'itemId': 4,  # 1 = 'mail' content type on DENSO head units (not supported)
+                'itemFlag1': 0x01,
                 'dynamicDataField1': encode_utf8(slide_title, limit=0x20),
                 'dynamicDataField2': encode_utf8(slide_title, limit=0x80),
                 'dynamicDataField3': b'',
@@ -936,7 +937,7 @@ def get_eco_tree_channel(xml_data, returning_xml, channel_id, car, page):
         response_chdata.append(
             {
                 'itemId': 2,
-                'itemFlag1': 0x00,
+                'itemFlag1': 0x02,
                 'dynamicDataField1': encode_utf8(forest_title, limit=0x20),
                 'dynamicDataField2': encode_utf8(forest_title, limit=0x80),
                 'dynamicDataField3': b'',
@@ -977,7 +978,7 @@ def get_eco_tree_channel(xml_data, returning_xml, channel_id, car, page):
         response_chdata,
         {
             "type": 6,
-            "data": b''
+            "data": bytes(item['itemFlag1'] for item in response_chdata)  # play list; empty -> 0 playable items (FailSafe)
         },
         extra_fields={
             'stringField1': _('ECO Tree'),

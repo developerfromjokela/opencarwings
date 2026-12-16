@@ -17,16 +17,19 @@ def handle_send_to_car_adj(xml_data, returning_xml, channel_id, car: Car, page):
         if (xml_data.get('base_info', None) is not None
                 and xml_data['base_info'].get('vehicle', None) is not None
                 and xml_data['base_info']['vehicle'].get('coordinates', None) is not None):
-            car_coordinate = xml_coordinate_to_float(xml_data['base_info']['vehicle']['coordinates'])
-            distance = round(geopy.distance.geodesic(car_coordinate, (send_location.lat, send_location.lon)).km)
+            try:  # the V37 sends datum="err" without a GPS fix; xml_coordinate_to_float raises then
+                car_coordinate = xml_coordinate_to_float(xml_data['base_info']['vehicle']['coordinates'])
+                distance = round(geopy.distance.geodesic(car_coordinate, (send_location.lat, send_location.lon)).km)
+            except Exception:
+                pass
         car_destinations.append(
             {
-                'itemId': send_location.id,
-                'itemFlag1': 0x01,
+                'itemId': 4,  # was send_location.id; 1 = 'mail' content type on DENSO head units
+                'itemFlag1': len(car_destinations) + 1,
                 'dynamicDataField1': encode_utf8(point_name, limit=0x20),
                 'dynamicDataField2': b'',
                 'dynamicDataField3': b'',
-                "DMSLocation": construct_dms_coordinate(send_location.lat, send_location.lon),
+                "DMSLocation": construct_dms_coordinate(send_location.lat, send_location.lon, datum='tokyo'),
                 'flag2': 0x20,
                 'flag3': 0x20,
                 'dynamicField4': b'',
@@ -61,7 +64,7 @@ def handle_send_to_car_adj(xml_data, returning_xml, channel_id, car: Car, page):
     if len(car_destinations) == 0:
         car_destinations = [
             {
-                'itemId': 1,
+                'itemId': 4,  # 1 = 'mail' content type on DENSO head units
                 'itemFlag1': 1,
                 'dynamicDataField1': encode_utf8('Google Send To Car'),
                 'dynamicDataField2': b'',
@@ -97,7 +100,7 @@ def handle_send_to_car_adj(xml_data, returning_xml, channel_id, car: Car, page):
         car_destinations,
         {
             "type": 6,
-            "data": b'\x01'
+            "data": bytes(d['itemFlag1'] for d in car_destinations)
         },
         extra_fields={
             'stringField1': 'Google Send to Car',

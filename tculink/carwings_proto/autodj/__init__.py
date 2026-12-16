@@ -33,7 +33,7 @@ CUSTOM_ICONS = {
 
 NOT_FOUND_AUTODJ_ITEM = [
     {
-        'itemId': 1,
+        'itemId': 4,  # 1 = 'mail' content type on DENSO head units (not supported)
         'itemFlag1': 1,
         'dynamicDataField1': encode_utf8('Data Channel not available'),
         'dynamicDataField2': b'',
@@ -64,7 +64,7 @@ NOT_FOUND_AUTODJ_ITEM = [
 
 NOT_AVAIL_AUTODJ_ITEM = [
     {
-        'itemId': 1,
+        'itemId': 4,  # 1 = 'mail' content type on DENSO head units (not supported)
         'itemFlag1': 1,
         'dynamicDataField1': encode_utf8('Data Channel not available'),
         'dynamicDataField2': b'',
@@ -96,7 +96,7 @@ NOT_AVAIL_AUTODJ_ITEM = [
 
 NOT_AUTHORIZED_AUTODJ_ITEM = [
     {
-        'itemId': 1,
+        'itemId': 4,  # 1 = 'mail' content type on DENSO head units (not supported)
         'itemFlag1': 1,
         'dynamicDataField1': encode_utf8('Not authorized'),
         'dynamicDataField2': b'',

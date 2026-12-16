@@ -276,8 +276,8 @@ def get_weather_forecast(xml_data, returning_xml, channel_id, car, page):
                 )
 
             response_chdata = [{
-                'itemId': 1,
-                'itemFlag1': 0x00,
+                'itemId': 4,  # 1 = 'mail' content type on DENSO head units (not supported)
+                'itemFlag1': 0x01,
                 'dynamicDataField1': encode_utf8(_('Weather forecast'), limit=0x20),
                 'dynamicDataField2': encode_utf8(daily_title_text, limit=0x80),
                 'dynamicDataField3': b'',
@@ -415,7 +415,7 @@ def get_weather_forecast(xml_data, returning_xml, channel_id, car, page):
             response_chdata = [
                 {
                     'itemId': 2,
-                    'itemFlag1': 0x00,
+                    'itemFlag1': 0x02,
                     'dynamicDataField1': encode_utf8(_('Weather forecast'), limit=0x20),
                     'dynamicDataField2': encode_utf8(weekly_title_text, limit=0x80),
                     'dynamicDataField3': b'',
@@ -455,7 +455,7 @@ def get_weather_forecast(xml_data, returning_xml, channel_id, car, page):
         response_chdata,
         {
             "type": 6,
-            "data": b'\x01'
+            "data": bytes(item['itemFlag1'] for item in response_chdata)  # play list; empty -> 0 playable items (FailSafe)
         },
         extra_fields={
             'stringField1': _('Weather forecast'),

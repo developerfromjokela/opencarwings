@@ -18,7 +18,7 @@ def handle_routeplanner(unused, returning_xml, channel_id, car: Car, page):
             channel_id,
             [
                 {
-                    'itemId': 1,
+                    'itemId': 4,  # 1 = 'mail' content type on DENSO head units
                     'itemFlag1': 1,
                     'dynamicDataField1': encode_utf8(_('Route Plan not available')),
                     'dynamicDataField2': b'',
@@ -67,12 +67,12 @@ def handle_routeplanner(unused, returning_xml, channel_id, car: Car, page):
         # finish
         points = [
             {
-                'itemId': 1,
+                'itemId': 4,  # 1 = 'mail' on DENSO; with 1/2 the head unit also reports a duplicate content id
                 'itemFlag1': 1,
                 'dynamicDataField1': encode_utf8(route_plan.finish_name, limit=0x20),
                 'dynamicDataField2': encode_utf8(route_plan.finish_name, limit=0x80),
                 'dynamicDataField3': encode_utf8(route_plan.finish_name, limit=0x40),
-                "DMSLocation": construct_dms_coordinate(route_plan.finish_lat, route_plan.finish_lon),
+                "DMSLocation": construct_dms_coordinate(route_plan.finish_lat, route_plan.finish_lon, datum='tokyo'),
                 # is charging station flag?
                 'flag2': 1,
                 # waypoint number
@@ -103,12 +103,12 @@ def handle_routeplanner(unused, returning_xml, channel_id, car: Car, page):
                     point_name = plan_name[:31]
                 points.append(
                     {
-                        'itemId': wp+1,
+                        'itemId': 4,  # same type for every point
                         'itemFlag1': wp+1,
                         'dynamicDataField1': encode_utf8(point_name, limit=0x20),
                         'dynamicDataField2': encode_utf8(point_name, limit=0x80),
                         'dynamicDataField3': encode_utf8(point_name, limit=0x40),
-                        "DMSLocation": construct_dms_coordinate(getattr(route_plan, f"point{wp}_lat", None), getattr(route_plan, f"point{wp}_lon", None)),
+                        "DMSLocation": construct_dms_coordinate(getattr(route_plan, f"point{wp}_lat", None), getattr(route_plan, f"point{wp}_lon", None), datum='tokyo'),
                         # is charging station flag?
                         'flag2': wp+1,
                         # waypoint number
@@ -139,7 +139,7 @@ def handle_routeplanner(unused, returning_xml, channel_id, car: Car, page):
             # start point
             {
                 "type": 2,
-                "data": construct_dms_coordinate(route_plan.start_lat, route_plan.start_lon),
+                "data": construct_dms_coordinate(route_plan.start_lat, route_plan.start_lon, datum='tokyo'),
             },
             extra_fields={
                 'stringField1': plan_name,

@@ -212,6 +212,20 @@ STANDARD_AUTODJ_CHANNELS = [
         'data2': bytearray(),
         'flag2': 0x00,
         'processor': get_weather_forecast
+    },
+    {
+        'id': 0x1021,
+        'internal_id': 0x0021,
+        'name1': 'ABRP Plan Charging Stops (BETA)',
+        'name2': 'Plan charging stops to current destination',
+        'folder_id': 4,
+        'icon': 0xf001,
+        'enabled': True,
+        'auth': False,
+        'data1': bytearray(),
+        'data2': bytearray(),
+        'flag2': 0xFF,
+        'processor': handle_abrp
     }
 ]
 

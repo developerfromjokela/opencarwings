@@ -1,6 +1,7 @@
 import logging
 import math
 
+from django.db.models import Q
 from django.utils import timezone
 
 from carwings import settings
@@ -21,10 +22,13 @@ def get_cws_authenticated_car(xml_data, check_user=True) -> Car|None:
 
         # find car
         try:
-            car = Car.objects.get(vin=car_vin)
+            car = Car.objects.get(Q(vin=car_vin) | Q(tcu_serial=navi_id))
 
             if navi_id != car.tcu_serial:
                 return None
+
+            if car_vin is None:
+                return car
 
             # authenticate without user&pass for QY8XXX by detecting rss format
             if 'base_info' in xml_data and 'vehicle' in xml_data['base_info']:
@@ -60,6 +64,9 @@ def update_car_info(xml_data):
                     signal_level = 0
                 if signal_level == "in":
                     signal_level = 5
+                # DENSO (V37) sends e.g. "l_tcu_in" / "l_tcu_out"
+                if isinstance(signal_level, str) and not signal_level.lstrip("-").isdigit():
+                    signal_level = 5 if signal_level.endswith("_in") else 0 if signal_level.endswith("_out") else -1
                 car_obj.signal_level = signal_level
                 car_obj.carrier = carrier
                 if status is not None:
@@ -197,12 +204,30 @@ def xml_dms_to_decimal(dms):
     return sign * (abs(degrees) + (minutes / 60.0) + (seconds / 3600.0))
 
 def xml_coordinate_to_float(crd):
-    if crd.get('datum', '') != 'wgs84':
-        raise Exception('Coordinate must be WGS84')
+    datum = crd.get('datum', '')
+    if datum not in ["wgs84", "tokyo"]:
+        raise Exception('Coordinate must be wgs84 or tokyo')
     return xml_dms_to_decimal(crd['latitude']), xml_dms_to_decimal(crd['longitude'])
 
 
-def encode_utf8(text, limit=0):
+def encode_utf8(text, limit=0) -> bytes:
+    # limit <= 0 means "no limit"
+    if limit <= 0:
+        return text.encode('cp932')
+
+    out = bytearray()
+    for ch in text:
+        try:
+            b = ch.encode('cp932')
+        except UnicodeEncodeError:
+            continue  # character not representable in cp932: leave it out
+
+        if len(out) + len(b) > limit:
+            continue  # no room for this character: leave it out
+
+        out += b
+
+    return bytes(out)
     if not isinstance(text, str):
         text = str(text)
 

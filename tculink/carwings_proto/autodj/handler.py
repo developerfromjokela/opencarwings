@@ -4,7 +4,7 @@ import os.path
 from django.conf import settings
 from django.utils.translation import gettext as _, activate, deactivate
 
-from tculink.carwings_proto.autodj import NOT_FOUND_AUTODJ_ITEM, NOT_AUTHORIZED_AUTODJ_ITEM, CUSTOM_ICONS
+from tculink.carwings_proto.autodj import NOT_FOUND_AUTODJ_ITEM, NOT_AUTHORIZED_AUTODJ_ITEM, CUSTOM_ICONS, ICONS
 from tculink.carwings_proto.autodj.channels import get_info_channel_data
 from tculink.carwings_proto.dataobjects import construct_chnmst_payload, construct_fvtchn_payload, build_autodj_payload, \
     compose_icndat
@@ -27,6 +27,18 @@ def handle_icons_response(xml_data, returning_xml, icons):
                     icon_files.append((f"ICN{custom_icon:04X}", compose_icndat(custom_icon, user_favicon['data'], user_favicon['data'])))
         elif custom_icon in CUSTOM_ICONS:
             filename, __  = CUSTOM_ICONS[custom_icon]
+            icon_path = os.path.join(settings.BASE_DIR, 'ui', 'static', 'chanicons', filename)
+            if os.path.isfile(icon_path) and os.path.getsize(icon_path) < 1801:
+                try:
+                    with open(icon_path, 'rb') as f:
+                        img_data = f.read()
+                except Exception as e:
+                    img_data = None
+                    logger.error("Could not read custom icon: %s", icon_path)
+                    logger.exception(e)
+                icon_files.append((f"ICN{custom_icon:04X}", compose_icndat(custom_icon, img_data, img_data)))
+        elif custom_icon in ICONS:
+            filename, __  = ICONS[custom_icon]
             icon_path = os.path.join(settings.BASE_DIR, 'ui', 'static', 'chanicons', filename)
             if os.path.isfile(icon_path) and os.path.getsize(icon_path) < 1801:
                 try:

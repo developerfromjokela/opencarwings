@@ -8,169 +8,172 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-11-30 20:42+0200\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-25 08:56+0000\n"
+"Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
+"Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
+"server/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: api/serializers.py:41 ui/forms.py:64
 msgid "PIN codes do not match."
-msgstr ""
+msgstr "PINコードが違います。"
 
 #: api/views.py:184
 msgid "Car not found or insufficient permissions"
-msgstr ""
+msgstr "車両が見つからないか、権限が不足しています"
 
 #: api/views.py:186
 msgid "Too many timer commands, please delete one and try again"
-msgstr ""
+msgstr "タイマーコマンドが多すぎます。1つ削除してから再度お試しください"
 
 #: api/views.py:258
 msgid ""
 "Vehicle has been shared too many times, please delete at least one share and "
 "try again."
 msgstr ""
+"車両の共有回数が上限に達しています。少なくとも1件の共有を削除してから再度お試"
+"しください。"
 
 #: api/views.py:592 api/views.py:647
 msgid "Invalid PIN, please try again"
-msgstr ""
+msgstr "PINが無効です。もう一度お試しください"
 
 #: api/views.py:595 ui/serializers.py:236
 msgid "Invalid OTP, please try again"
-msgstr ""
+msgstr "OTPが無効です。もう一度お試しください"
 
 #: api/views.py:643
 msgid "Command PIN is not set up, please set up and try again"
-msgstr ""
+msgstr "コマンドPINが設定されていません。設定してから再度お試しください"
 
 #: api/views.py:659 tculink/coordinators/continental2012.py:57
 #: tculink/coordinators/ficosa2016.py:184
 #: tculink/coordinators/ficosarenault.py:135
 msgid "Failed to send SMS message to TCU. Please try again in a moment."
-msgstr ""
+msgstr "TCUへのSMSの送信に失敗しました。しばらくしてから再度お試しください。"
 
 #: db/admin.py:93 ui/templates/ui/car_transfer_create.html:47
 msgid "Transfer link"
-msgstr ""
+msgstr "転送リンク"
 
 #: db/models.py:38
 msgid "Charge stop"
-msgstr ""
+msgstr "充電停止"
 
 #: db/models.py:39 db/models.py:48 db/models.py:73 db/models.py:74
 msgid "Charge start"
-msgstr ""
+msgstr "充電開始"
 
 #: db/models.py:40
 msgid "Charge cable reminder"
-msgstr ""
+msgstr "充電ケーブルのリマインダー"
 
 #: db/models.py:41 db/models.py:75
 msgid "A/C on"
-msgstr ""
+msgstr "A/C オン"
 
 #: db/models.py:42 db/models.py:76
 msgid "A/C off"
-msgstr ""
+msgstr "A/C オフ"
 
 #: db/models.py:43
 msgid "Configuration read"
-msgstr ""
+msgstr "設定の読み取り"
 
 #: db/models.py:44
 msgid "A/C auto off"
-msgstr ""
+msgstr "A/C 自動オフ"
 
 #: db/models.py:45
 msgid "Quick charge stop"
-msgstr ""
+msgstr "急速充電停止"
 
 #: db/models.py:46
 msgid "Battery heater start"
-msgstr ""
+msgstr "バッテリーヒーター開始"
 
 #: db/models.py:47
 msgid "Battery heater stop"
-msgstr ""
+msgstr "バッテリーヒーター停止"
 
 #: db/models.py:49 db/models.py:78
 msgid "Door unlock"
-msgstr ""
+msgstr "ドアのロック解除"
 
 #: db/models.py:50 db/models.py:79
 msgid "Door lock"
-msgstr ""
+msgstr "ドアのロック"
 
 #: db/models.py:51 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
 msgid "Horn & Light"
-msgstr ""
+msgstr "ホーン＆ライト"
 
 #: db/models.py:52
 msgid "Stop Horn & Light"
-msgstr ""
+msgstr "ホーン＆ライトを停止"
 
 #: db/models.py:53 db/models.py:84
 msgid "Remote Start"
-msgstr ""
+msgstr "リモートスタート"
 
 #: db/models.py:54 db/models.py:85
 msgid "Remote Stop"
-msgstr ""
+msgstr "リモート停止"
 
 #: db/models.py:55
 msgid "Configuration Updated"
-msgstr ""
+msgstr "設定が更新されました"
 
 #: db/models.py:56
 msgid "Received new data"
-msgstr ""
+msgstr "新しいデータを受信しました"
 
 #: db/models.py:57
 msgid "Burglar alert"
-msgstr ""
+msgstr "盗難警報"
 
 #: db/models.py:58 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
-msgstr ""
+msgstr "牽引通知"
 
 #: db/models.py:59 db/models.py:87
 msgid "End Battery Lease Contract"
-msgstr ""
+msgstr "バッテリーリース契約を終了"
 
 #: db/models.py:60
 msgid "TCU Configuration error"
-msgstr ""
+msgstr "TCU設定エラー"
 
 #: db/models.py:61
 msgid "Remote Start/Stop error"
-msgstr ""
+msgstr "リモートスタート/停止エラー"
 
 #: db/models.py:62
 msgid "Horn & Light error"
-msgstr ""
+msgstr "ホーン＆ライトエラー"
 
 #: db/models.py:63
 msgid "Door Lock/Unlock error"
-msgstr ""
+msgstr "ドアのロック/解除エラー"
 
 #: db/models.py:64
 msgid "Charge error"
-msgstr ""
+msgstr "充電エラー"
 
 #: db/models.py:65
 msgid "A/C error"
-msgstr ""
+msgstr "A/Cエラー"
 
 #: db/models.py:66
 msgid "Command timeout"
-msgstr ""
+msgstr "コマンドがタイムアウトしました"
 
 #: db/models.py:67 db/models.py:104 ui/templates/ui/account.html:15
 #: ui/templates/ui/car_detail.html:75 ui/templates/ui/car_list.html:18
@@ -187,43 +190,43 @@ msgstr ""
 #: ui/templates/ui/shared_access_grant.html:15
 #: ui/templates/ui/shared_access_list.html:32
 msgid "Error"
-msgstr ""
+msgstr "エラー"
 
 #: db/models.py:71 db/models.py:160
 msgid "No command"
-msgstr ""
+msgstr "コマンドなし"
 
 #: db/models.py:72
 msgid "Refresh data"
-msgstr ""
+msgstr "データを更新"
 
 #: db/models.py:77
 msgid "Read configuration"
-msgstr ""
+msgstr "設定の読み取り"
 
 #: db/models.py:80
 msgid "Horn"
-msgstr ""
+msgstr "ホーン"
 
 #: db/models.py:81
 msgid "Lights"
-msgstr ""
+msgstr "ライト"
 
 #: db/models.py:82 tculink/gdc_proto/ficosa/utils.py:94
 msgid "Horn & Lights"
-msgstr ""
+msgstr "ホーン＆ライト"
 
 #: db/models.py:83
 msgid "Stop Horn & light"
-msgstr ""
+msgstr "ホーン＆ライトを停止"
 
 #: db/models.py:86
 msgid "Configuration Request"
-msgstr ""
+msgstr "設定のリクエスト"
 
 #: db/models.py:102
 msgid "Waiting"
-msgstr ""
+msgstr "待機中"
 
 #: db/models.py:103 db/models.py:162 ui/templates/ui/account.html:14
 #: ui/templates/ui/car_detail.html:74 ui/templates/ui/car_list.html:17
@@ -241,283 +244,297 @@ msgstr ""
 #: ui/templates/ui/shared_access_grant.html:14
 #: ui/templates/ui/shared_access_list.html:31
 msgid "Success"
-msgstr ""
+msgstr "成功"
 
 #: db/models.py:105
 msgid "Timeout"
-msgstr ""
+msgstr "タイムアウト"
 
 #: db/models.py:106
 msgid "Await response"
-msgstr ""
+msgstr "応答待ち"
 
 #: db/models.py:110
 msgid "Park"
-msgstr ""
+msgstr "パーキング"
 
 #: db/models.py:111 ui/templates/ui/car_detail.html:1479
 msgid "Drive"
-msgstr ""
+msgstr "ドライブ"
 
 #: db/models.py:112 ui/templates/ui/car_detail.html:1479
 msgid "Reverse"
-msgstr ""
+msgstr "リバース"
 
 #: db/models.py:116 db/models.py:126
 msgid "Never"
-msgstr ""
+msgstr "なし"
 
 #: db/models.py:117 db/models.py:130
 msgid "Every 30 minutes"
-msgstr ""
+msgstr "30分ごと"
 
 #: db/models.py:118 db/models.py:131
 msgid "Every 45 minutes"
-msgstr ""
+msgstr "45分ごと"
 
 #: db/models.py:119 db/models.py:132
 msgid "Every hour"
-msgstr ""
+msgstr "1時間ごと"
 
 #: db/models.py:120 db/models.py:133
 msgid "Every three hours"
-msgstr ""
+msgstr "3時間ごと"
 
 #: db/models.py:121 db/models.py:134
 msgid "Every 12 hours"
-msgstr ""
+msgstr "12時間ごと"
 
 #: db/models.py:122 db/models.py:135
 msgid "Every day"
-msgstr ""
+msgstr "毎日"
 
 #: db/models.py:127
 msgid "Every 5 minutes"
-msgstr ""
+msgstr "5分ごと"
 
 #: db/models.py:128
 msgid "Every 10 minutes"
-msgstr ""
+msgstr "10分ごと"
 
 #: db/models.py:129
 msgid "Every 15 minutes"
-msgstr ""
+msgstr "15分ごと"
 
 #: db/models.py:155
 msgid "Slow charge"
-msgstr ""
+msgstr "普通充電"
 
 #: db/models.py:156
 msgid "Quick charge"
-msgstr ""
+msgstr "急速充電"
 
 #: db/models.py:161
 msgid "Pending"
-msgstr ""
+msgstr "保留中"
 
 #: db/models.py:163
 msgid "Failure"
-msgstr ""
+msgstr "失敗"
 
 #: db/models.py:164
 msgid "Rejected"
-msgstr ""
+msgstr "拒否"
 
 #: db/models.py:174
 msgid "Continental 2012-2015"
-msgstr ""
+msgstr "Continental 2012-2015"
 
 #: db/models.py:175
 msgid "Ficosa 2016-2019"
-msgstr ""
+msgstr "Ficosa 2016-2019"
 
 #: db/models.py:176
 msgid "Ficosa Renault"
-msgstr ""
+msgstr "Ficosa Renault"
 
 #: db/models.py:187
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
 msgstr ""
+"ユーザー名が無効です。使用できるのは、アクセントのない英小文字（a-z）、英大文"
+"字（A-Z）、数字、「.」「-」「_」の文字のみです。"
 
 #: db/models.py:195
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
 msgstr ""
+"TCUパスワードが無効です。使用できるのは、アクセントのない英小文字（a-z）、英"
+"大文字（A-Z）、数字、「=」「-」「_」「+」「@」「#」「?」「!」の文字のみです。"
 
 #: db/models.py:219
 msgid "username"
-msgstr ""
+msgstr "ユーザー名"
 
 #: db/models.py:223
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
-msgstr ""
+msgstr "必須。16文字以内。使用できるのは英字、数字、「.」「-」「_」のみです。"
 
 #: db/models.py:227
 msgid "A user with that username already exists."
-msgstr ""
+msgstr "そのユーザー名は既に使用されています。"
 
 #: db/models.py:271
 #, python-brace-format
 msgid "Too many invalid PIN attempts, please try again later in {min} minutes"
-msgstr ""
+msgstr "PINの入力に失敗しすぎました。{min}分後に再度お試しください"
 
 #: db/models.py:455
 msgid "created"
-msgstr ""
+msgstr "作成日時"
 
 #: db/models.py:456
 msgid "expires"
-msgstr ""
+msgstr "有効期限"
 
 #: db/models.py:457
 msgid "car"
-msgstr ""
+msgstr "車両"
 
 #: db/models.py:458 db/models.py:816
 msgid "transfer code"
-msgstr ""
+msgstr "転送コード"
 
 #: db/models.py:459
 msgid "recipient email"
-msgstr ""
+msgstr "受取人のメールアドレス"
 
 #: db/models.py:459
 msgid ""
 "The transfer link is sent to this address. Only an account with this email "
 "can claim the car."
 msgstr ""
+"転送リンクはこのアドレスに送信されます。このメールアドレスのアカウントだけが"
+"車両を受け取れます。"
 
 #: db/models.py:460
 msgid "keep history"
-msgstr ""
+msgstr "履歴を保持"
 
 #: db/models.py:460
 msgid ""
 "Keep the previous owner's alerts, trips, charges, vehicle data, saved "
 "locations, routes and timers on the car."
 msgstr ""
+"前の所有者の通知、走行記録、充電記録、車両データ、保存済みの場所、ルート、"
+"タイマーを車両に残します。"
 
 #: db/models.py:461
 msgid "previous owner"
-msgstr ""
+msgstr "前の所有者"
 
 #: db/models.py:464
 #, python-format
 msgid "%(car)s to %(email)s"
-msgstr ""
+msgstr "%(car)s から %(email)s へ"
 
 #: db/models.py:487
 #, python-format
 msgid "%(user)s is transferring a car to you"
-msgstr ""
+msgstr "%(user)s が車両をあなたに転送しています"
 
 #: db/models.py:814
 msgid "Admin access"
-msgstr ""
+msgstr "管理者アクセス"
 
 #: db/models.py:815 ui/forms.py:131
 msgid "Permissions"
-msgstr ""
+msgstr "権限"
 
 #: db/models.py:823
 msgid "New shared access invitation has been created for your vehicle"
-msgstr ""
+msgstr "あなたの車両に新しい共有アクセスの招待が作成されました"
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Not authenticated"
-msgstr ""
+msgstr "認証されていません"
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Please authenticate to Car Wings before saving a favorite channel"
-msgstr ""
+msgstr "お気に入りのチャンネルを保存する前に Car Wings で認証してください"
 
 #: tculink/carwings_proto/applications/dj.py:92
 msgid "Favorite channel added"
-msgstr ""
+msgstr "お気に入りチャンネルを追加しました"
 
 #: tculink/carwings_proto/applications/dj.py:92
 msgid "The channel has been added to favorites"
-msgstr ""
+msgstr "チャンネルをお気に入りに追加しました"
 
 #: tculink/carwings_proto/autodj/abrp.py:27
 #: tculink/carwings_proto/autodj/abrp.py:59
 #: tculink/carwings_proto/autodj/abrp.py:60
 msgid "No Destination"
-msgstr ""
+msgstr "目的地なし"
 
 #: tculink/carwings_proto/autodj/abrp.py:37
 msgid "No Destination Set"
-msgstr ""
+msgstr "目的地が設定されていません"
 
 #: tculink/carwings_proto/autodj/abrp.py:39
 msgid ""
 "To calculate charging stops along your route, please set a destination in "
 "your navigation or send one from your phone."
 msgstr ""
+"経路上の充電停止地点を計算するには、ナビで目的地を設定するか、スマートフォン"
+"から目的地を送信してください。"
 
 #: tculink/carwings_proto/autodj/abrp.py:75
 msgid "Updating battery info"
-msgstr ""
+msgstr "バッテリー情報を更新中"
 
 #: tculink/carwings_proto/autodj/abrp.py:85
 #: tculink/carwings_proto/autodj/abrp.py:107
 #: tculink/carwings_proto/autodj/abrp.py:108
 msgid "Updating current battery information"
-msgstr ""
+msgstr "現在のバッテリー情報を更新しています"
 
 #: tculink/carwings_proto/autodj/abrp.py:87
 msgid ""
 "Before planning the route, current battery information needs to be updated. "
 "Please wait while it is updated, and try again within 1 to 2 minutes."
 msgstr ""
+"ルートを計画する前に、現在のバッテリー情報を更新する必要があります。更新が終"
+"わるまでお待ちいただき、1〜2分以内に再度お試しください。"
 
 #: tculink/carwings_proto/autodj/abrp.py:154
 #: tculink/carwings_proto/autodj/abrp.py:155
 msgid "ABRP Error"
-msgstr ""
+msgstr "ABRP エラー"
 
 #: tculink/carwings_proto/autodj/abrp.py:284
 msgid "Cannot update battery information. Please try again later."
-msgstr ""
+msgstr "バッテリー情報を更新できません。しばらくしてから再度お試しください。"
 
 #: tculink/carwings_proto/autodj/abrp.py:290
 msgid "My Location"
-msgstr ""
+msgstr "現在地"
 
 #: tculink/carwings_proto/autodj/abrp.py:295
 msgid "ABRP could not plan a route. Please try again later."
-msgstr ""
+msgstr "ABRP はルートを計画できませんでした。しばらくしてから再度お試しください。"
 
 #: tculink/carwings_proto/autodj/abrp.py:299
 msgid ""
 "Impossible plan to destination. There are not enough chargers along the "
 "route or your battery capacity is not enough. Proceed at your own risk."
 msgstr ""
+"目的地までの計画が不可能です。経路上の充電器が不足しているか、バッテリー容量"
+"が不足しています。自己責任で進んでください。"
 
 #: tculink/carwings_proto/autodj/abrp.py:407
 #, python-brace-format
 msgid "Failed to communicate with {brand}. Please try again later."
-msgstr ""
+msgstr "{brand} との通信に失敗しました。しばらくしてから再度お試しください。"
 
 #: tculink/carwings_proto/autodj/handler.py:56
 #: tculink/carwings_proto/autodj/handler.py:57
 #: tculink/carwings_proto/autodj/opencarwings.py:173
 #: tculink/carwings_proto/autodj/opencarwings.py:174
 msgid "Info from OpenCARWINGS"
-msgstr ""
+msgstr "OpenCARWINGS からの情報"
 
 #: tculink/carwings_proto/autodj/handler.py:105
 #: tculink/carwings_proto/autodj/handler.py:106
 msgid "Data Channel not available"
-msgstr ""
+msgstr "データチャンネルは利用できません"
 
 #: tculink/carwings_proto/autodj/handler.py:124
 #: tculink/carwings_proto/autodj/handler.py:125
 msgid "Not authorized"
-msgstr ""
+msgstr "権限がありません"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:32
 msgid ""
@@ -529,6 +546,12 @@ msgid ""
 "\n"
 "Learn more about them on Git Hub and Open Car Wings website."
 msgstr ""
+"2台目の車両。Nissan LEAF 30 kWh。\n"
+"\n"
+"この車両には、Ficosa 製テレマティクス制御ユニット（TCU）と同系統のユニットも"
+"搭載されています。違いは対応する通信世代のみで、3 G に限定されます。\n"
+"\n"
+"詳細は GitHub と Open Car Wings の Web サイトをご覧ください。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:574
 msgid ""
@@ -536,18 +559,24 @@ msgid ""
 "comfortable temperature before starting.  This allows the car to save energy "
 "whilst being driven."
 msgstr ""
+"出発前にリモート空調またはタイマーで車内を快適な温度にしておくと、走行中の省"
+"エネにつながります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:575
 msgid ""
 "Keep your car in the garage during winter times to keep the battery pack "
 "warm.  This will increase your range a bit, especially in colder climates."
 msgstr ""
+"冬場は車を車庫に入れてバッテリーパックを暖かく保ちましょう。特に寒冷地では航"
+"続距離が少し伸びます。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:576
 msgid ""
 "Use <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme> "
 "mode or B-mode when possible to increase your regenerative energy."
 msgstr ""
+"可能な場合は <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">eco</"
+"phoneme> モードまたは B モードを使うと、回生エネルギーを増やせます。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:577
 msgid ""
@@ -555,24 +584,32 @@ msgid ""
 "level.  Low tire pressure decreases rolling effect of the car and more "
 "energy is used on propulsion."
 msgstr ""
+"タイヤの空気圧を少なくとも月に1回確認し、適正な状態を保ちましょう。空気圧が低"
+"いと転がり抵抗が増え、走行に使うエネルギーが多くなります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:578
 msgid ""
 "Plan your routes to include charging stations, especially on longer trips, "
 "to avoid range anxiety and ensure smooth travel."
 msgstr ""
+"特に長距離移動では充電スポットを経由するようルートを計画し、航続距離への不安"
+"を減らして快適に走行しましょう。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:579
 msgid ""
 "Avoid rapid acceleration and maintain a steady speed to maximize battery "
 "efficiency, as aggressive driving can significantly reduce your range."
 msgstr ""
+"急加速を避けて一定の速度を保つと、バッテリーの効率を最大限に高められます。荒"
+"い運転は航続距離を大きく減らすことがあります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:580
 msgid ""
 "Use the Nissan Leaf’s navigation system to find the most energy-efficient "
 "routes, which can help conserve battery power on unfamiliar roads."
 msgstr ""
+"Nissan Leaf のナビゲーションシステムで最も省エネなルートを探すと、不慬れな道"
+"でもバッテリーを節約できます。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:581
 msgid ""
@@ -580,18 +617,26 @@ msgid ""
 "while keeping your air conditioning on lower settings. Auxiliary heating "
 "elements consume less than car's air conditioning system."
 msgstr ""
+"寒い時期は、エアコンの設定を低めにしてシートヒーターとステアリングヒーターを"
+"多く使いましょう。補助暖房は車のエアコンより消費電力が少なくなります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:582
 msgid ""
 "Park in shaded areas during hot weather to keep the battery cool, as extreme "
 "heat can reduce battery efficiency and longevity."
 msgstr ""
+"暑い日は日陰に駐車してバッテリーを冷やしましょう。极端な高温はバッテリーの効"
+"率と寿命を下げることがあります。普段の利用では、バッテリーを 80% まで充電する"
+"ことをおすすめします。毎日満充電すると、バッテリーの寿命に悪影響があるため推"
+"奨されません。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:583
 msgid ""
 "Try to charge the battery up to 80 percent for daily usage. Charging to "
 "full, every day, is not recommended for battery longevity."
 msgstr ""
+"普段の利用では、バッテリーを 80% まで充電することをおすすめします。毎日満充電"
+"すると、バッテリーの寿命に悪影響があるため推奨されません。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:584
 msgid ""
@@ -599,51 +644,54 @@ msgid ""
 "online. With the data, it is easier to determine which areas of driving "
 "needs to be improved to achieve supreme energy efficiency. "
 msgstr ""
+"Open Car Wings では、各走行の運転効率をオンラインで確認できます。データを見る"
+"と、最高の省エネ効率を実現するために改善すべき運転の箇所が分かりやすくなりま"
+"す。 "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:648
 msgid "Average"
-msgstr ""
+msgstr "平均"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:638
 msgid "Good"
-msgstr ""
+msgstr "良い"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:640
 msgid "Very good"
-msgstr ""
+msgstr "とても良い"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:615
 msgid "Check Energy Economy"
-msgstr ""
+msgstr "電費を確認"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:620
 msgid ""
 "The energy economy trend compared with the average of the last five trips is "
 "shown above."
-msgstr ""
+msgstr "直近5回の走行の平均と比較した電費の推移を上に表示しています。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:625
 msgid "Trend of Energy Economy\n"
-msgstr ""
+msgstr "電費の推移\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:651
 msgid "Bad"
-msgstr ""
+msgstr "悪い"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:656
 msgid "[Average]\n"
-msgstr ""
+msgstr "[平均]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:658
 msgid "[Best]\n"
-msgstr ""
+msgstr "[最良]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:660
 msgid "[Worst]\n"
-msgstr ""
+msgstr "[最悪]\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:663
 #, python-brace-format
@@ -653,12 +701,15 @@ msgid ""
 "{cons_formatted_str} watt hours per kilometer.\n"
 "Based on the last 5 trips, Your energy economy is {economy_status}. "
 msgstr ""
+"\n"
+"{month} の {day_word} 時点の電費は {cons_formatted_str} Wh/km でした。\n"
+"直近5回の走行に基づくと、電費は {economy_status} です。 "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:669
 msgid ""
 "There is no trip records available yet. Try checking in again after your "
 "next trip."
-msgstr ""
+msgstr "走行記録はまだありません。次の走行後に再度確認してください。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:671
 #, python-brace-format
@@ -668,47 +719,52 @@ msgid ""
 "yet, because of missing trip information. Try checking in to this channel "
 "again after your next trip. "
 msgstr ""
+"\n"
+"{month} の {day_word} 時点では、走行情報が不足しているため電費をまだ計算でき"
+"ません。次の走行後に再度このチャンネルで確認してください。 "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:713
 msgid "Electric Car Column"
-msgstr ""
+msgstr "電気自動車の列"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:714
 #: tculink/carwings_proto/autodj/opencarwings.py:719
 msgid "Drive Tip"
-msgstr ""
+msgstr "ドライブのヒント"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:768
 #: tculink/carwings_proto/autodj/opencarwings.py:769
 msgid "Energy Information"
-msgstr ""
+msgstr "電費情報"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:821
 msgid "Eco Tree Record"
-msgstr ""
+msgstr "エコツリー記録"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:831
 msgid ""
 "Your Eco Tree Record \n"
 "\n"
 msgstr ""
+"あなたのエコツリー記録 \n"
+"\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:837
 #: tculink/carwings_proto/autodj/opencarwings.py:843
 msgid "tree"
-msgstr ""
+msgstr "木"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:839
 #: tculink/carwings_proto/autodj/opencarwings.py:845
 #: tculink/carwings_proto/autodj/opencarwings.py:858
 #: tculink/carwings_proto/autodj/opencarwings.py:904
 msgid "trees"
-msgstr ""
+msgstr "木"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:846
 #, python-brace-format
 msgid "Sum total: {trees} {tree_word}"
-msgstr ""
+msgstr "合計: {trees} {tree_word}"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:852
 #, python-brace-format
@@ -716,42 +772,46 @@ msgid ""
 "On the {day_word} of {month}, you saved {trees} <phoneme alphabet=\"x-SVOX-"
 "sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme>trees.\")"
 msgstr ""
+"{month} の {day_word} 時点で、{trees} 本の <phoneme alphabet=\"x-SVOX-"
+"sampa_en-GB\" ph=\"'i:-k@@U\">eco</phoneme>ツリーを節約しました。\")"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:858
 msgid "Total:"
-msgstr ""
+msgstr "合計:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:896
 msgid "World's Eco Forest"
-msgstr ""
+msgstr "世界のエコの森"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:905
 msgid "tonnes"
-msgstr ""
+msgstr "トン"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:906
 msgid "Total number of Eco Trees:"
-msgstr ""
+msgstr "エコツリーの総数:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:908
 msgid "CO2 Emission Cuts:"
-msgstr ""
+msgstr "CO2 排出削減量:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:916
 #, python-brace-format
 msgid "Total number of Eco Trees by {day} / {month}:"
-msgstr ""
+msgstr "{day} / {month} 別のエコツリー総数:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:918
 #, python-brace-format
 msgid "CO2 emissions reduced by {day} / {month}:"
-msgstr ""
+msgstr "{day} / {month} 別の CO2 排出削減量:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:921
 msgid ""
 "(This calculation is based on an assumption that the CO2 emitted by petrol-"
 "driven cars of equivalent class can be reduced by driving electric cars)"
 msgstr ""
+"（この計算は、同等クラスのガソリン車が排出する CO2 を電気自動車の運転で削減で"
+"きるという想定に基づいています）"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:925
 #, python-brace-format
@@ -761,27 +821,33 @@ msgid ""
 "k@@U\">eco</phoneme>trees. And {tonnes} tonnes of carbon dioxide has been "
 "reduced."
 msgstr ""
+"{month} の {day_word} 時点で、Open Car Wings を使う電気自動車は世界全体で合"
+"計 {trees} 本分の <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">"
+"eco</phoneme>ツリーを節約しました。さらに {tonnes} トンの二酸化炭素を削減しま"
+"した。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:983
 #: tculink/carwings_proto/autodj/opencarwings.py:984
 msgid "ECO Tree"
-msgstr ""
+msgstr "エコツリー"
 
 #: tculink/carwings_proto/autodj/routeplanner.py:23
 #: tculink/carwings_proto/autodj/routeplanner.py:33
 msgid "Route Plan not available"
-msgstr ""
+msgstr "ルートプランは利用できません"
 
 #: tculink/carwings_proto/autodj/routeplanner.py:34
 msgid ""
 "This route plan is empty. Please save a route plan online and try again."
 msgstr ""
+"このルートプランは空です。オンラインでルートプランを保存してから再度お試しく"
+"ださい。"
 
 #: tculink/carwings_proto/autodj/routeplanner.py:55
 #: tculink/carwings_proto/autodj/routeplanner.py:56
 #, python-brace-format
 msgid "Route Plan {num}"
-msgstr ""
+msgstr "ルートプラン {num}"
 
 #: tculink/carwings_proto/autodj/sendtocar.py:39
 #, python-brace-format
@@ -789,10 +855,12 @@ msgid ""
 "Location point, \"{point_name}\", which is {distance} kilometers away. Set "
 "it as destination by pressing pause and setting map point as destination."
 msgstr ""
+"地点 \"{point_name}\"（{distance} km 先）。一時停止を押して、地図上の地点を目"
+"的地に設定してください。"
 
 #: tculink/carwings_proto/autodj/sendtocar.py:76
 msgid "Google Send To Car: No Destinations"
-msgstr ""
+msgstr "Google から車両への送信: 目的地なし"
 
 #: tculink/carwings_proto/autodj/sendtocar.py:77
 msgid ""
@@ -800,49 +868,51 @@ msgid ""
 "destination from your computer or mobile device and access this channel "
 "again."
 msgstr ""
+"車両に送信された目的地はありません。パソコンまたはスマートフォンから少なくと"
+"も1件の目的地を送信し、このチャンネルに再度アクセスしてください。"
 
 #: tculink/carwings_proto/autodj/weather.py:155
 #: tculink/carwings_proto/autodj/weather.py:161
 msgid "early morning"
-msgstr ""
+msgstr "早朔"
 
 #: tculink/carwings_proto/autodj/weather.py:156
 #: tculink/carwings_proto/autodj/weather.py:162
 msgid "morning"
-msgstr ""
+msgstr "午前"
 
 #: tculink/carwings_proto/autodj/weather.py:157
 #: tculink/carwings_proto/autodj/weather.py:163
 msgid "day"
-msgstr ""
+msgstr "日中"
 
 #: tculink/carwings_proto/autodj/weather.py:158
 #: tculink/carwings_proto/autodj/weather.py:164
 msgid "evening"
-msgstr ""
+msgstr "夕方"
 
 #: tculink/carwings_proto/autodj/weather.py:159
 #: tculink/carwings_proto/autodj/weather.py:165
 msgid "night"
-msgstr ""
+msgstr "夜"
 
 #: tculink/carwings_proto/autodj/weather.py:160
 msgid "late night"
-msgstr ""
+msgstr "深夜"
 
 #: tculink/carwings_proto/autodj/weather.py:168
 msgid "vehicle location"
-msgstr ""
+msgstr "車両の位置"
 
 #: tculink/carwings_proto/autodj/weather.py:263
 #, python-brace-format
 msgid "Weather Forecast for today, near {location_txt}."
-msgstr ""
+msgstr "{location_txt} 付近の今日の天気予報。"
 
 #: tculink/carwings_proto/autodj/weather.py:267
 #: tculink/carwings_proto/autodj/weather.py:404
 msgid "No forecast data available."
-msgstr ""
+msgstr "天気予報データがありません。"
 
 #: tculink/carwings_proto/autodj/weather.py:270
 #, python-brace-format
@@ -851,18 +921,20 @@ msgid ""
 "degrees celsius, wind speed of {wind} meters per second and {rain} percent "
 "chance of rain. \n"
 msgstr ""
+"{period} は {condition} の予報です。気温 {temp} ℃、風速 {wind} m/s、降水確率 "
+"{rain}% です。 \n"
 
 #: tculink/carwings_proto/autodj/weather.py:281
 #: tculink/carwings_proto/autodj/weather.py:419
 #: tculink/carwings_proto/autodj/weather.py:461
 #: tculink/carwings_proto/autodj/weather.py:462
 msgid "Weather forecast"
-msgstr ""
+msgstr "天気予報"
 
 #: tculink/carwings_proto/autodj/weather.py:401
 #, python-brace-format
 msgid "Weather Forecast for next seven days, near {location_txt}."
-msgstr ""
+msgstr "{location_txt} 付近の今後7日間の天気予報。"
 
 #: tculink/carwings_proto/autodj/weather.py:408
 #, python-brace-format
@@ -870,194 +942,196 @@ msgid ""
 "On {weekday}, forecasted to {condition}. With highest temperature of "
 "{maxtemp} degrees celsius, lowest temperature of {mintemp} degrees celsius\n"
 msgstr ""
+"{weekday} は {condition} の予報です。最高気温 {maxtemp} ℃、最低気温 "
+"{mintemp} ℃ です\n"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "first"
-msgstr ""
+msgstr "1番目"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "second"
-msgstr ""
+msgstr "2番目"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "third"
-msgstr ""
+msgstr "3番目"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "fourth"
-msgstr ""
+msgstr "4番目"
 
 #: tculink/carwings_proto/utils.py:146
 msgid "fifth"
-msgstr ""
+msgstr "5番目"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "sixth"
-msgstr ""
+msgstr "6番目"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "seventh"
-msgstr ""
+msgstr "7番目"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "eighth"
-msgstr ""
+msgstr "8番目"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "ninth"
-msgstr ""
+msgstr "9番目"
 
 #: tculink/carwings_proto/utils.py:147
 msgid "tenth"
-msgstr ""
+msgstr "10番目"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "eleventh"
-msgstr ""
+msgstr "11番目"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "twelfth"
-msgstr ""
+msgstr "12番目"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "thirteenth"
-msgstr ""
+msgstr "13番目"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "fourteenth"
-msgstr ""
+msgstr "14番目"
 
 #: tculink/carwings_proto/utils.py:148
 msgid "fifteenth"
-msgstr ""
+msgstr "15番目"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "sixteenth"
-msgstr ""
+msgstr "16番目"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "seventeenth"
-msgstr ""
+msgstr "17番目"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "eighteenth"
-msgstr ""
+msgstr "18番目"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "nineteenth"
-msgstr ""
+msgstr "19番目"
 
 #: tculink/carwings_proto/utils.py:149
 msgid "twentieth"
-msgstr ""
+msgstr "20番目"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-first"
-msgstr ""
+msgstr "21番目"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-second"
-msgstr ""
+msgstr "22番目"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-third"
-msgstr ""
+msgstr "23番目"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-fourth"
-msgstr ""
+msgstr "24番目"
 
 #: tculink/carwings_proto/utils.py:150
 msgid "twenty-fifth"
-msgstr ""
+msgstr "25番目"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-sixth"
-msgstr ""
+msgstr "26番目"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-seventh"
-msgstr ""
+msgstr "27番目"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-eighth"
-msgstr ""
+msgstr "28番目"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "twenty-ninth"
-msgstr ""
+msgstr "29番目"
 
 #: tculink/carwings_proto/utils.py:151
 msgid "thirtieth"
-msgstr ""
+msgstr "30番目"
 
 #: tculink/carwings_proto/utils.py:152
 msgid "thirty-first"
-msgstr ""
+msgstr "31番目"
 
 #: tculink/coordinators/__init__.py:93
 msgid "View Vehicle Journal"
-msgstr ""
+msgstr "車両ジャーナルを表示"
 
 #: tculink/coordinators/__init__.py:94
 msgid "Basic Vehicle Commands"
-msgstr ""
+msgstr "基本的な車両コマンド"
 
 #: tculink/coordinators/__init__.py:95
 msgid "Sensitive Vehicle Commands"
-msgstr ""
+msgstr "重要な車両コマンド"
 
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:32
 #: ui/templates/ui/car_detail.html:105
 msgid "Vehicle Health Report"
-msgstr ""
+msgstr "車両ヘルスレポート"
 
 #: tculink/gdc_proto/ficosa/utils.py:74
 msgid "Service Enabled"
-msgstr ""
+msgstr "サービス有効"
 
 #: tculink/gdc_proto/ficosa/utils.py:75
 msgid "Send frequency (days)"
-msgstr ""
+msgstr "送信頃度（日）"
 
 #: tculink/gdc_proto/ficosa/utils.py:79
 msgid "Service Provisioning"
-msgstr ""
+msgstr "サービスのプロビジョニング"
 
 #: tculink/gdc_proto/ficosa/utils.py:84
 msgid "EV Battery Charging Status"
-msgstr ""
+msgstr "EVバッテリーの充電状態"
 
 #: tculink/gdc_proto/ficosa/utils.py:85
 msgid "EV Battery Charging History"
-msgstr ""
+msgstr "EVバッテリーの充電履歴"
 
 #: tculink/gdc_proto/ficosa/utils.py:86
 msgid "EV Battery Charging Remote Activation"
-msgstr ""
+msgstr "EVバッテリー充電のリモート有効化"
 
 #: tculink/gdc_proto/ficosa/utils.py:87
 msgid "EV Remote HVAC Activation"
-msgstr ""
+msgstr "EVリモート空調の有効化"
 
 #: tculink/gdc_proto/ficosa/utils.py:88
 msgid "EV Plug Reminder"
-msgstr ""
+msgstr "EVプラグのリマインダー"
 
 #: tculink/gdc_proto/ficosa/utils.py:89
 msgid "EV Battery Heating Notification"
-msgstr ""
+msgstr "EVバッテリー加熱の通知"
 
 #: tculink/gdc_proto/ficosa/utils.py:91
 #: tculink/httpgateway/ficosa/destinations/burglar.py:36
 msgid "Burglar Alarm"
-msgstr ""
+msgstr "盗難アラーム"
 
 #: tculink/gdc_proto/ficosa/utils.py:92
 msgid "Door Lock & Unlock"
-msgstr ""
+msgstr "ドアのロック＆解除"
 
 #: tculink/gdc_proto/ficosa/utils.py:95 tculink/gdc_proto/ficosa/utils.py:96
 #: tculink/gdc_proto/ficosa/utils.py:97 tculink/gdc_proto/ficosa/utils.py:98
@@ -1068,109 +1142,111 @@ msgstr ""
 #: tculink/gdc_proto/ficosa/utils.py:279 tculink/gdc_proto/ficosa/utils.py:296
 #, python-brace-format
 msgid "Probe Service {num}"
-msgstr ""
+msgstr "プローブサービス {num}"
 
 #: tculink/gdc_proto/ficosa/utils.py:105
 msgid ""
 "EV Battery Lease Program: Charging block service (DO NOT ENABLE IF NOT "
 "NEEDED)"
 msgstr ""
+"EVバッテリーリースプログラム：充電ブロックサービス（不要な場合は有効にしない"
+"でください）"
 
 #: tculink/gdc_proto/ficosa/utils.py:109
 msgid "SIM Settings 1"
-msgstr ""
+msgstr "SIM設定 1"
 
 #: tculink/gdc_proto/ficosa/utils.py:115 tculink/gdc_proto/ficosa/utils.py:152
 msgid "SIM Pin Code"
-msgstr ""
+msgstr "SIM PINコード"
 
 #: tculink/gdc_proto/ficosa/utils.py:117 tculink/gdc_proto/ficosa/utils.py:153
 msgid "SIM Pin Locked"
-msgstr ""
+msgstr "SIM PINロック"
 
 #: tculink/gdc_proto/ficosa/utils.py:125 tculink/gdc_proto/ficosa/utils.py:157
 msgid "SMSC Number 1"
-msgstr ""
+msgstr "SMSC番号 1"
 
 #: tculink/gdc_proto/ficosa/utils.py:143 tculink/gdc_proto/ficosa/utils.py:166
 msgid "SMSC Number 2"
-msgstr ""
+msgstr "SMSC番号 2"
 
 #: tculink/gdc_proto/ficosa/utils.py:147
 msgid "SIM Settings 2"
-msgstr ""
+msgstr "SIM設定 2"
 
 #: tculink/gdc_proto/ficosa/utils.py:170
 msgid "Server Settings"
-msgstr ""
+msgstr "サーバー設定"
 
 #: tculink/gdc_proto/ficosa/utils.py:175 tculink/gdc_proto/ficosa/utils.py:203
 msgid "User ID"
-msgstr ""
+msgstr "ユーザーID"
 
 #: tculink/gdc_proto/ficosa/utils.py:176 tculink/gdc_proto/ficosa/utils.py:205
 msgid "User Password"
-msgstr ""
+msgstr "ユーザーパスワード"
 
 #: tculink/gdc_proto/ficosa/utils.py:198
 msgid "TSP Server Settings"
-msgstr ""
+msgstr "TSPサーバー設定"
 
 #: tculink/gdc_proto/ficosa/utils.py:252 tculink/gdc_proto/ficosa/utils.py:268
 #: tculink/gdc_proto/ficosa/utils.py:285 tculink/gdc_proto/ficosa/utils.py:302
 msgid "Data Configuration"
-msgstr ""
+msgstr "データ設定"
 
 #: tculink/gdc_proto/ficosa/utils.py:254 tculink/gdc_proto/ficosa/utils.py:288
 msgid "EU Configuration (all data)"
-msgstr ""
+msgstr "EU設定（全データ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:255 tculink/gdc_proto/ficosa/utils.py:273
 #: tculink/gdc_proto/ficosa/utils.py:289 tculink/gdc_proto/ficosa/utils.py:306
 msgid "Japan Configuration (all data)"
-msgstr ""
+msgstr "日本設定（全データ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:256 tculink/gdc_proto/ficosa/utils.py:290
 #: tculink/gdc_proto/ficosa/utils.py:307
 msgid "USA Configuration (all data)"
-msgstr ""
+msgstr "米国設定（全データ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
-msgstr ""
+msgstr "EU設定（少ないデータ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
-msgstr ""
+msgstr "米国設定（多いデータ）"
 
 #: tculink/httpgateway/ficosa/destinations/burglar.py:35
 msgid "Burglar alarm has been triggered"
-msgstr ""
+msgstr "盗難アラームが作動しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:71
 msgid "One or more service provisionings failed to apply"
-msgstr ""
+msgstr "1つ以上のサービスプロビジョニングの適用に失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:72
 #: tculink/httpgateway/ficosa/destinations/config.py:112
 msgid "Configuration Update Failed"
-msgstr ""
+msgstr "設定の更新に失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:85
 msgid "Service Provisioning performed successfully!"
-msgstr ""
+msgstr "サービスのプロビジョニングが完了しました！"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:86
 #: tculink/httpgateway/ficosa/destinations/config.py:127
 msgid "Configuration Updated Successfully"
-msgstr ""
+msgstr "設定が正常に更新されました"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:45
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:45
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:45
 #, python-brace-format
 msgid "{name} function is disabled in TCU"
-msgstr ""
+msgstr "TCUで {name} 機能が無効になっています"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:53
 #: tculink/httpgateway/ficosa/destinations/door.py:73
@@ -1183,55 +1259,57 @@ msgstr ""
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:88
 #, python-brace-format
 msgid "Could not execute {name}"
-msgstr ""
+msgstr "{name} を実行できませんでした"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:60
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:60
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:60
 #, python-brace-format
 msgid "Could not execute {name}, please try again later"
-msgstr ""
+msgstr "{name} を実行できませんでした。しばらくしてから再度お試しください"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:63
 msgid ""
 "Vehicle conditions not met for command execution. Make sure car is not "
 "running and key is not inside."
 msgstr ""
+"コマンドを実行するための車両条件を満たしていません。車両が作動していないこと"
+"、キーが車内にないことを確認してください。"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:80
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:80
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:80
 msgid "CANBUS failure when executing lock/unlock"
-msgstr ""
+msgstr "ロック/解除の実行中にCANBUSエラーが発生しました"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:87
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:87
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:87
 #, python-brace-format
 msgid "CANBUS failure when executing {name}"
-msgstr ""
+msgstr "{name} の実行中にCANBUSエラーが発生しました"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door unlocked successfully!"
-msgstr ""
+msgstr "ドアのロックを解除しました！"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door locked successfully!"
-msgstr ""
+msgstr "ドアをロックしました！"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:102
 msgid "Door Lock/Unlock"
-msgstr ""
+msgstr "ドアのロック/解除"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:93
 #: tculink/management/commands/tcuserver.py:284
 msgid "Vehicle is unplugged. Please check the situation if necessary."
-msgstr ""
+msgstr "車両のプラグが拜かれています。必要に応じて状況を確認してください。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:94
 #: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
-msgstr ""
+msgstr "充電器のプラグが拔けた通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:102
 #: tculink/management/commands/tcuserver.py:292
@@ -1240,33 +1318,35 @@ msgid ""
 "behind such error could be: a) low state of charge b) command already "
 "executed c) TCU error."
 msgstr ""
+"A/Cプレコンディショニングコマンドを実行できませんでした。原因として、a) 充電"
+"残量が少ない b) コマンドが既に実行済み c) TCUエラー が考えられます。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:104
 #: tculink/management/commands/tcuserver.py:294
 msgid "A/C preconditioning error"
-msgstr ""
+msgstr "A/Cプレコンディショニングエラー"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:110
 #: tculink/management/commands/tcuserver.py:300
 msgid "A/C preconditioning started"
-msgstr ""
+msgstr "A/Cプレコンディショニングを開始しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:111
 #: tculink/management/commands/tcuserver.py:301
 msgid "A/C preconditioning has been successfully switched on"
-msgstr ""
+msgstr "A/Cプレコンディショニングをオンにしました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:115
 #: tculink/management/commands/tcuserver.py:305
 msgid "The A/C preconditioning has finished unexpectedly"
-msgstr ""
+msgstr "A/Cプレコンディショニングは予期せず終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:116
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:128
 #: tculink/management/commands/tcuserver.py:306
 #: tculink/management/commands/tcuserver.py:319
 msgid "A/C precondition stopped"
-msgstr ""
+msgstr "A/Cプレコンディションを停止しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:121
 #: tculink/management/commands/tcuserver.py:311
@@ -1274,96 +1354,96 @@ msgstr ""
 msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
-msgstr ""
+msgstr "A/Cプレコンディショニングは一定時間の実行後に終了し、オフになりました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:123
 #: tculink/management/commands/tcuserver.py:313
 #: tculink/management/commands/tcuserver.py:400
 msgid "A/C precondition finished"
-msgstr ""
+msgstr "A/Cプレコンディションが終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:129
 #: tculink/management/commands/tcuserver.py:320
 msgid "A/C preconditioning has been successfully switched off"
-msgstr ""
+msgstr "A/Cプレコンディショニングをオフにしました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:133
 #: tculink/management/commands/tcuserver.py:324
 #: tculink/management/commands/tcuserver.py:393
 msgid "A/C precondition notification"
-msgstr ""
+msgstr "A/Cプレコンディションの通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:134
 #: tculink/management/commands/tcuserver.py:325
 #: tculink/management/commands/tcuserver.py:347
 msgid "A/C preconditioning already switched off"
-msgstr ""
+msgstr "A/Cプレコンディションは既にオフになっています"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:139
 #: tculink/management/commands/tcuserver.py:331
 #: tculink/management/commands/tcuserver.py:404
 msgid "A/C preconditioning fault"
-msgstr ""
+msgstr "A/Cプレコンディショニングの障害"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:142
 #: tculink/management/commands/tcuserver.py:334
 msgid "The vehicle failed to start A/C preconditioning"
-msgstr ""
+msgstr "車両でA/Cプレコンディショニングを開始できませんでした"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:145
 #: tculink/management/commands/tcuserver.py:337
 msgid "The A/C preconditioning has finished with error"
-msgstr ""
+msgstr "A/Cプレコンディショニングがエラーで終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:148
 #: tculink/management/commands/tcuserver.py:344
 msgid "A/C preconditioning could not be switched off"
-msgstr ""
+msgstr "A/Cプレコンディショニングをオフにできませんでした"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:173
 #: tculink/management/commands/tcuserver.py:368
 msgid "Charging notification"
-msgstr ""
+msgstr "充電の通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:179
 #: tculink/management/commands/tcuserver.py:374
 msgid "Vehicle has finished charging."
-msgstr ""
+msgstr "車両の充電が完了しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:180
 #: tculink/management/commands/tcuserver.py:375
 msgid "Charge finish notification"
-msgstr ""
+msgstr "充電完了の通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:183
 #: tculink/management/commands/tcuserver.py:378
 msgid "Vehicle has finished quick-charging."
-msgstr ""
+msgstr "車両の急速充電が完了しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:184
 #: tculink/management/commands/tcuserver.py:379
 msgid "Quick-charge finish notification"
-msgstr ""
+msgstr "急速充電完了の通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:187
 #: tculink/management/commands/tcuserver.py:382
 msgid "Charge interruption notification"
-msgstr ""
+msgstr "充電中断の通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:190
 #: tculink/management/commands/tcuserver.py:385
 msgid "Charging has been stopped due to an interruption"
-msgstr ""
+msgstr "中断により充電が停止しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:192
 #: tculink/management/commands/tcuserver.py:387
 msgid "Quick-charging has been stopped due to an interruption"
-msgstr ""
+msgstr "中断により急速充電が停止しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:210
 #: tculink/management/commands/tcuserver.py:427
 msgid "Charge start command executed"
-msgstr ""
+msgstr "充電開始コマンドを実行しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:211
 #: tculink/management/commands/tcuserver.py:428
@@ -1372,42 +1452,44 @@ msgid ""
 "charging, please check that the charging cable is connected and power is "
 "available."
 msgstr ""
+"充電コマンドを送信しました。車両が充電を開始しない場合は、充電ケーブルが接続"
+"されていて電力が供給されているか確認してください。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:216
 #: tculink/management/commands/tcuserver.py:431
 msgid "Charge start command executed with failure"
-msgstr ""
+msgstr "充電開始コマンドは実行されましたが失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:217
 #: tculink/management/commands/tcuserver.py:432
 msgid ""
 "Charging command has been sent successfully, but the vehicle did not start "
 "charging."
-msgstr ""
+msgstr "充電コマンドは送信されましたが、車両は充電を開始しませんでした。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:222
 #: tculink/management/commands/tcuserver.py:437
 msgid "Charge start failure"
-msgstr ""
+msgstr "充電開始の失敗"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:223
 #: tculink/management/commands/tcuserver.py:438
 msgid "Charge start command failed to execute."
-msgstr ""
+msgstr "充電開始コマンドを実行できませんでした。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:247
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblock charge failure"
-msgstr ""
+msgstr "充電制限解除の失敗"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:248
 msgid "Unblocking charge features could not be completed."
-msgstr ""
+msgstr "充電機能の制限解除を完了できませんでした。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:252
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
-msgstr ""
+msgstr "充電の制限解除"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."

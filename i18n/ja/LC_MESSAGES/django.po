@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-25 18:49+0000\n"
+"PO-Revision-Date: 2026-12-25 18:51+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -1493,7 +1493,7 @@ msgstr "移動してください"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
-msgstr "制限解除リクエストを送信しました。"
+msgstr "移動リクエストを送信しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:273
 msgid "Unblocking charge features failed."

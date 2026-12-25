@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-25 08:56+0000\n"
+"PO-Revision-Date: 2026-12-25 18:48+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -1493,119 +1493,123 @@ msgstr "充電の制限解除"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
-msgstr ""
+msgstr "制限解除リクエストを送信しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:273
 msgid "Unblocking charge features failed."
-msgstr ""
+msgstr "充電機能の制限解除に失敗しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Charging has been unblocked successfully."
-msgstr ""
+msgstr "充電の制限を解除しました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:278
 msgid "Failed to unblock charging, CAN Error!"
-msgstr ""
+msgstr "充電の制限解除に失敗しました。CAN Error！"
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:63
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:63
 msgid "Vehicle conditions not met for command execution."
-msgstr ""
+msgstr "コマンドを実行するための車両条件を満たしていません。"
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:101
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:101
 msgid "Horn & Light started successfully!"
-msgstr ""
+msgstr "ホーン＆ライトを開始しました！"
 
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:101
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:101
 msgid "Horn & Light stopped successfully!"
-msgstr ""
+msgstr "ホーン＆ライトを停止しました！"
 
 #: tculink/httpgateway/ficosa/destinations/tow.py:35
 msgid "Your vehicle is being towed. Please check the situation if necessary."
-msgstr ""
+msgstr "車両が牽引されています。必要に応じて状況を確認してください。"
 
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:31
 msgid "Received new health report!"
-msgstr ""
+msgstr "新しいヘルスレポートを受信しました！"
 
 #: tculink/management/commands/tcuserver.py:152
 msgid "TCU ID does not match with specified ID, please double check!"
-msgstr ""
+msgstr "TCU ID が指定された ID と一致しません。もう一度ご確認ください！"
 
 #: tculink/management/commands/tcuserver.py:161
 msgid "Navi ID does not match with specified ID, please double check!"
-msgstr ""
+msgstr "ナビ ID が指定された ID と一致しません。もう一度ご確認ください！"
 
 #: tculink/management/commands/tcuserver.py:170
 msgid "Sim ID does not match with specified ID, please double check!"
-msgstr ""
+msgstr "SIM ID が指定された ID と一致しません。もう一度ご確認ください！"
 
 #: tculink/management/commands/tcuserver.py:188
 msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
 msgstr ""
+"認証に失敗しました。ユーザー名またはパスワードが入力されていません！"
+"ナビユニットからサインインしてください。"
 
 #: tculink/management/commands/tcuserver.py:206
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
 msgstr ""
+"認証に失敗しました。ユーザー名またはパスワードが正しくありません！"
+"ナビユニットからサインインしてください。"
 
 #: tculink/management/commands/tcuserver.py:340
 #: tculink/management/commands/tcuserver.py:407
 msgid ""
 "The A/C preconditioning is finished and switched off because of an error"
-msgstr ""
+msgstr "乗る前エアコンはエラーにより終了しました"
 
 #: tculink/management/commands/tcuserver.py:460
 msgid "Battery heater notification"
-msgstr ""
+msgstr "バッテリーヒーターの通知"
 
 #: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned on"
-msgstr ""
+msgstr "バッテリーヒーターがオンになりました"
 
 #: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned off"
-msgstr ""
+msgstr "バッテリーヒーターがオフになりました"
 
 #: tculink/sms/46elks.py:11
 msgid "API Username"
-msgstr ""
+msgstr "API ユーザー名"
 
 #: tculink/sms/46elks.py:12
 msgid "API Password"
-msgstr ""
+msgstr "API パスワード"
 
 #: tculink/sms/46elks.py:13 tculink/sms/gatewayapi.py:14
 #: tculink/sms/ondevice.py:9 tculink/sms/seven.py:13
 #: tculink/sms/smsgateway.py:11 tculink/sms/webhook.py:14
 msgid "TCU Phone Number (international format)"
-msgstr ""
+msgstr "TCU 電話番号（国際形式）"
 
 #: tculink/sms/46elks.py:15
 msgid "API credentials are available in your 46elks dashboard."
-msgstr ""
+msgstr "API の認証情報は 46elks ダッシュボードで確認できます。"
 
 #: tculink/sms/gatewayapi.py:13 tculink/sms/hologram.py:10
 #: tculink/sms/seven.py:12 tculink/sms/viaaqmobile.py:47
 msgid "API Key"
-msgstr ""
+msgstr "APIキー"
 
 #: tculink/sms/gatewayapi.py:16
 msgid "API credentials are available in gatewayapi.com API section."
-msgstr ""
+msgstr "API の認証情報は gatewayapi.com の API セクションで確認できます。"
 
 #: tculink/sms/hologram.py:11 tculink/sms/smsgateway.py:9
 msgid "Device ID"
-msgstr ""
+msgstr "デバイスID"
 
 #: tculink/sms/hologram.py:13
 msgid "API credentials are available in Hologram dashboard Settings."
-msgstr ""
+msgstr "API の認証情報は Hologram ダッシュボードの設定で確認できます。"
 
 #: tculink/sms/manual.py:11
 #, python-brace-format
@@ -1614,21 +1618,24 @@ msgid ""
 "for this to work. No automated messaging will be set up. SMS message to send "
 "after you've issued a command on the website: {sms}"
 msgstr ""
+"重要：このオプションでは、コマンドをウェブサイトで発行した後に SMS を手動で送"
+"信する必要があります。自動送信は設定されません。ウェブサイトで発行後に送信す"
+"る SMS メッセージ：{sms}"
 
 #: tculink/sms/monogoto.py:11 ui/templates/ui/car_detail.html:322
 #: ui/templates/ui/landing.html:28 ui/templates/ui/signin.html:9
 msgid "Username"
-msgstr ""
+msgstr "ユーザー名"
 
 #: tculink/sms/monogoto.py:12 ui/forms.py:87 ui/forms.py:89
 #: ui/templates/ui/car_detail.html:323 ui/templates/ui/landing.html:37
 #: ui/templates/ui/signin.html:13
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 #: tculink/sms/monogoto.py:13
 msgid "Thing ID"
-msgstr ""
+msgstr "Thing ID"
 
 #: tculink/sms/monogoto.py:15
 msgid ""

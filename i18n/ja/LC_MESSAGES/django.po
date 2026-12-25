@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-25 18:51+0000\n"
+"PO-Revision-Date: 2026-12-25 21:39+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -1075,11 +1075,11 @@ msgstr "車両ジャーナルを表示"
 
 #: tculink/coordinators/__init__.py:94
 msgid "Basic Vehicle Commands"
-msgstr "基本的な車両コマンド"
+msgstr "基本車両コマンド"
 
 #: tculink/coordinators/__init__.py:95
 msgid "Sensitive Vehicle Commands"
-msgstr "重要な車両コマンド"
+msgstr "重要車両コマンド"
 
 #: tculink/gdc_proto/ficosa/utils.py:69 tculink/gdc_proto/ficosa/utils.py:90
 #: tculink/httpgateway/ficosa/destinations/veh_health.py:24
@@ -1094,11 +1094,11 @@ msgstr "サービス有効"
 
 #: tculink/gdc_proto/ficosa/utils.py:75
 msgid "Send frequency (days)"
-msgstr "送信頃度（日）"
+msgstr "送信頻度（日）"
 
 #: tculink/gdc_proto/ficosa/utils.py:79
 msgid "Service Provisioning"
-msgstr "サービスのプロビジョニング"
+msgstr "サービス開通設定"
 
 #: tculink/gdc_proto/ficosa/utils.py:84
 msgid "EV Battery Charging Status"
@@ -1149,8 +1149,8 @@ msgid ""
 "EV Battery Lease Program: Charging block service (DO NOT ENABLE IF NOT "
 "NEEDED)"
 msgstr ""
-"EVバッテリーリースプログラム：充電ブロックサービス（不要な場合は有効にしない"
-"でください）"
+"EVバッテリーリースプログラム：充電停止サービス（不要な場合は有効にしないでく"
+"ださい）"
 
 #: tculink/gdc_proto/ficosa/utils.py:109
 msgid "SIM Settings 1"
@@ -1213,7 +1213,7 @@ msgstr "米国設定（全データ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
-msgstr "EU設定（少ないデータ）"
+msgstr "EU設定（データ通信少）"
 
 #: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
@@ -1221,7 +1221,7 @@ msgstr "米国設定（多いデータ）"
 
 #: tculink/httpgateway/ficosa/destinations/burglar.py:35
 msgid "Burglar alarm has been triggered"
-msgstr "盗難アラームが作動しました"
+msgstr "盗難警報が作動しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:71
 msgid "One or more service provisionings failed to apply"
@@ -1309,7 +1309,7 @@ msgstr "車両のプラグが拜かれています。必要に応じて状況を
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:94
 #: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
-msgstr "充電器のプラグが拔けた通知"
+msgstr "充電コネクター取り外し通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:102
 #: tculink/management/commands/tcuserver.py:292
@@ -1398,7 +1398,7 @@ msgstr "A/Cプレコンディショニングがエラーで終了しました"
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:148
 #: tculink/management/commands/tcuserver.py:344
 msgid "A/C preconditioning could not be switched off"
-msgstr "A/Cプレコンディショニングをオフにできませんでした"
+msgstr "乗る前エアコンをオフにできませんでした"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:173
 #: tculink/management/commands/tcuserver.py:368
@@ -1480,7 +1480,7 @@ msgstr "充電開始コマンドを実行できませんでした。"
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:247
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:272
 msgid "Unblock charge failure"
-msgstr "充電制限解除の失敗"
+msgstr "充電制限の解除に失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:248
 msgid "Unblocking charge features could not be completed."
@@ -1547,16 +1547,16 @@ msgid ""
 "Authentication failed, username or password is missing! Please sign in using "
 "navigation unit."
 msgstr ""
-"認証に失敗しました。ユーザー名またはパスワードが入力されていません！"
-"ナビユニットからサインインしてください。"
+"認証に失敗しました。ユーザー名またはパスワードが入力されていません！ナビから"
+"サインインしてください。"
 
 #: tculink/management/commands/tcuserver.py:206
 msgid ""
 "Authentication failed, username or password is incorrect! Please sign in "
 "using navigation unit."
 msgstr ""
-"認証に失敗しました。ユーザー名またはパスワードが正しくありません！"
-"ナビユニットからサインインしてください。"
+"認証に失敗しました。ユーザー名またはパスワードが正しくありません！ナビから"
+"サインインしてください。"
 
 #: tculink/management/commands/tcuserver.py:340
 #: tculink/management/commands/tcuserver.py:407

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-25 18:48+0000\n"
+"PO-Revision-Date: 2026-12-25 18:49+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -1489,7 +1489,7 @@ msgstr "充電機能の制限解除を完了できませんでした。"
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:252
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
-msgstr "充電の制限解除"
+msgstr "移動してください"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."

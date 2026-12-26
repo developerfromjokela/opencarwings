@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-26 02:44+0000\n"
+"PO-Revision-Date: 2026-12-26 02:59+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -3266,15 +3266,15 @@ msgstr "パスワードをお忘れですか？"
 
 #: ui/templates/ui/landing.html:83
 msgid "Make your car hi-tech again!"
-msgstr "愛車に、もう一度つながる楽しさを！"
+msgstr "新しいあたりまえを、ふたたびあなたへ。"
 
 #: ui/templates/ui/landing.html:86
 msgid ""
 "OpenCARWINGS restores original CARWINGS functionality of Nissan vehicles, "
 "bringing smart features back, often way better than the original!"
 msgstr ""
-"オープンカーウイングスで、日産車の純正カーウイングスの便利な機能がよみがえり"
-"ます。純正を超える使いやすさになった機能も！"
+"オープンカーウイングスで、日産純正 カーウイングスの便利な機能がよみがえります"
+"。純正を超える改良された機能も！"
 
 #: ui/templates/ui/landing.html:90
 msgid "Get Started"
@@ -4550,16 +4550,16 @@ msgid "Export VFlash"
 msgstr "VFlashをエクスポート"
 
 msgid "Take Back Control of Your Nissan LEAF"
-msgstr "日産リーフを、もう一度自分の手に"
+msgstr "リーフを、またあなたの手に"
 
 msgid ""
 "The iconic Nissan LEAF deserves more than abandonment. With the "
 "manufacturer's support fading, the community steps up. Sign up now to bring "
 "your LEAF back to life!"
 msgstr ""
-"日産リーフを、このまま終わらせない。メーカーのサポートが縮小するなか、有志の"
+"リーフを、このままで終わらせない。メーカーのサポートが縮小するなか、有志の"
 "コミュニティが立ち上がりました。今すぐ登録して、あなたのリーフをよみがえらせ"
-"ましょう！"
+"よう！"
 
 msgid "Charge position"
 msgstr "充電位置"

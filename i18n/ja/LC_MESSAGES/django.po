@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:29+0000\n"
-"PO-Revision-Date: 2026-12-25 21:39+0000\n"
+"PO-Revision-Date: 2026-12-26 02:44+0000\n"
 "Last-Translator: Daifuku <daifuku.ram@gmail.com>\n"
 "Language-Team: Japanese <https://i18n.viaaq.eu/projects/opencarwings-server/"
 "server/ja/>\n"
@@ -59,7 +59,7 @@ msgstr "TCUへのSMSの送信に失敗しました。しばらくしてから再
 
 #: db/admin.py:93 ui/templates/ui/car_transfer_create.html:47
 msgid "Transfer link"
-msgstr "転送リンク"
+msgstr "移譲リンク"
 
 #: db/models.py:38
 msgid "Charge stop"
@@ -71,15 +71,15 @@ msgstr "充電開始"
 
 #: db/models.py:40
 msgid "Charge cable reminder"
-msgstr "充電ケーブルのリマインダー"
+msgstr "プラグ挿し忘れ通知"
 
 #: db/models.py:41 db/models.py:75
 msgid "A/C on"
-msgstr "A/C オン"
+msgstr "エアコン オン"
 
 #: db/models.py:42 db/models.py:76
 msgid "A/C off"
-msgstr "A/C オフ"
+msgstr "エアコン オフ"
 
 #: db/models.py:43
 msgid "Configuration read"
@@ -87,7 +87,7 @@ msgstr "設定の読み取り"
 
 #: db/models.py:44
 msgid "A/C auto off"
-msgstr "A/C 自動オフ"
+msgstr "エアコン 自動オフ"
 
 #: db/models.py:45
 msgid "Quick charge stop"
@@ -103,11 +103,11 @@ msgstr "バッテリーヒーター停止"
 
 #: db/models.py:49 db/models.py:78
 msgid "Door unlock"
-msgstr "ドアのロック解除"
+msgstr "ドア解錠"
 
 #: db/models.py:50 db/models.py:79
 msgid "Door lock"
-msgstr "ドアのロック"
+msgstr "ドア施錠"
 
 #: db/models.py:51 tculink/httpgateway/ficosa/destinations/hornlight.py:102
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:102
@@ -141,11 +141,11 @@ msgstr "盗難警報"
 #: db/models.py:58 tculink/gdc_proto/ficosa/utils.py:93
 #: tculink/httpgateway/ficosa/destinations/tow.py:36
 msgid "Tow Notification"
-msgstr "牽引通知"
+msgstr "車が牽引されました"
 
 #: db/models.py:59 db/models.py:87
 msgid "End Battery Lease Contract"
-msgstr "バッテリーリース契約を終了"
+msgstr "バッテリーリース契約の終了"
 
 #: db/models.py:60
 msgid "TCU Configuration error"
@@ -153,15 +153,15 @@ msgstr "TCU設定エラー"
 
 #: db/models.py:61
 msgid "Remote Start/Stop error"
-msgstr "リモートスタート/停止エラー"
+msgstr "リモートスタート/ストップエラー"
 
 #: db/models.py:62
 msgid "Horn & Light error"
-msgstr "ホーン＆ライトエラー"
+msgstr "ホーン＆ライト エラー"
 
 #: db/models.py:63
 msgid "Door Lock/Unlock error"
-msgstr "ドアのロック/解除エラー"
+msgstr "ドアの施錠/解錠 エラー"
 
 #: db/models.py:64
 msgid "Charge error"
@@ -169,7 +169,7 @@ msgstr "充電エラー"
 
 #: db/models.py:65
 msgid "A/C error"
-msgstr "A/Cエラー"
+msgstr "エアコン エラー"
 
 #: db/models.py:66
 msgid "Command timeout"
@@ -194,15 +194,15 @@ msgstr "エラー"
 
 #: db/models.py:71 db/models.py:160
 msgid "No command"
-msgstr "コマンドなし"
+msgstr "コマンドがありません"
 
 #: db/models.py:72
 msgid "Refresh data"
-msgstr "データを更新"
+msgstr "更新"
 
 #: db/models.py:77
 msgid "Read configuration"
-msgstr "設定の読み取り"
+msgstr "読み取り"
 
 #: db/models.py:80
 msgid "Horn"
@@ -222,7 +222,7 @@ msgstr "ホーン＆ライトを停止"
 
 #: db/models.py:86
 msgid "Configuration Request"
-msgstr "設定のリクエスト"
+msgstr "設定を取得"
 
 #: db/models.py:102
 msgid "Waiting"
@@ -343,16 +343,16 @@ msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and /./-/_ characters."
 msgstr ""
-"ユーザー名が無効です。使用できるのは、アクセントのない英小文字（a-z）、英大文"
-"字（A-Z）、数字、「.」「-」「_」の文字のみです。"
+"ユーザー名が無効です。使用できるのは、英数字と、「.」「-」「_」の記号のみです"
+"。"
 
 #: db/models.py:195
 msgid ""
 "Enter a valid TCU Password. This value may contain only unaccented lowercase "
 "a-z and uppercase A-Z letters, numbers, and /=/-/_/+/@/#/?/! characters."
 msgstr ""
-"TCUパスワードが無効です。使用できるのは、アクセントのない英小文字（a-z）、英"
-"大文字（A-Z）、数字、「=」「-」「_」「+」「@」「#」「?」「!」の文字のみです。"
+"TCUパスワードが無効です。使用できるのは、英数字と、「=」「-」「_」「+」「@」"
+"「#」「?」「!」の記号のみです。"
 
 #: db/models.py:219
 msgid "username"
@@ -360,7 +360,7 @@ msgstr "ユーザー名"
 
 #: db/models.py:223
 msgid "Required. 16 characters or fewer. Letters, digits and /./-/_ only."
-msgstr "必須。16文字以内。使用できるのは英字、数字、「.」「-」「_」のみです。"
+msgstr "必須です。16文字以内。使用できるのは英数字、「.」「-」「_」の記号のみです。"
 
 #: db/models.py:227
 msgid "A user with that username already exists."
@@ -369,7 +369,7 @@ msgstr "そのユーザー名は既に使用されています。"
 #: db/models.py:271
 #, python-brace-format
 msgid "Too many invalid PIN attempts, please try again later in {min} minutes"
-msgstr "PINの入力に失敗しすぎました。{min}分後に再度お試しください"
+msgstr "PINの入力に失敗しました。{min}分後に再度お試しください"
 
 #: db/models.py:455
 msgid "created"
@@ -396,8 +396,8 @@ msgid ""
 "The transfer link is sent to this address. Only an account with this email "
 "can claim the car."
 msgstr ""
-"転送リンクはこのアドレスに送信されます。このメールアドレスのアカウントだけが"
-"車両を受け取れます。"
+"移譲リンクはこのアドレスに送信されます。このメールアドレスのアカウントのみが"
+"車の登録を引き継げます。"
 
 #: db/models.py:460
 msgid "keep history"
@@ -423,7 +423,7 @@ msgstr "%(car)s から %(email)s へ"
 #: db/models.py:487
 #, python-format
 msgid "%(user)s is transferring a car to you"
-msgstr "%(user)s が車両をあなたに転送しています"
+msgstr "%(user)s が車両データをあなたに転送しています"
 
 #: db/models.py:814
 msgid "Admin access"
@@ -443,7 +443,7 @@ msgstr "認証されていません"
 
 #: tculink/carwings_proto/applications/dj.py:78
 msgid "Please authenticate to Car Wings before saving a favorite channel"
-msgstr "お気に入りのチャンネルを保存する前に Car Wings で認証してください"
+msgstr "お気に入りチャンネルを保存する前にカーウイングスで認証してください"
 
 #: tculink/carwings_proto/applications/dj.py:92
 msgid "Favorite channel added"
@@ -479,7 +479,7 @@ msgstr "バッテリー情報を更新中"
 #: tculink/carwings_proto/autodj/abrp.py:107
 #: tculink/carwings_proto/autodj/abrp.py:108
 msgid "Updating current battery information"
-msgstr "現在のバッテリー情報を更新しています"
+msgstr "現在のバッテリー情報を更新中"
 
 #: tculink/carwings_proto/autodj/abrp.py:87
 msgid ""
@@ -511,8 +511,8 @@ msgid ""
 "Impossible plan to destination. There are not enough chargers along the "
 "route or your battery capacity is not enough. Proceed at your own risk."
 msgstr ""
-"目的地までの計画が不可能です。経路上の充電器が不足しているか、バッテリー容量"
-"が不足しています。自己責任で進んでください。"
+"目的地までの計画ができませんでした。経路上の充電器が不足しているか、"
+"バッテリー容量が不足しています。"
 
 #: tculink/carwings_proto/autodj/abrp.py:407
 #, python-brace-format
@@ -524,7 +524,7 @@ msgstr "{brand} との通信に失敗しました。しばらくしてから再�
 #: tculink/carwings_proto/autodj/opencarwings.py:173
 #: tculink/carwings_proto/autodj/opencarwings.py:174
 msgid "Info from OpenCARWINGS"
-msgstr "OpenCARWINGS からの情報"
+msgstr "オープンカーウイングスからの情報"
 
 #: tculink/carwings_proto/autodj/handler.py:105
 #: tculink/carwings_proto/autodj/handler.py:106
@@ -546,12 +546,12 @@ msgid ""
 "\n"
 "Learn more about them on Git Hub and Open Car Wings website."
 msgstr ""
-"2台目の車両。Nissan LEAF 30 kWh。\n"
+"2台目は、日産 リーフ 30 kWh。\n"
 "\n"
-"この車両には、Ficosa 製テレマティクス制御ユニット（TCU）と同系統のユニットも"
-"搭載されています。違いは対応する通信世代のみで、3 G に限定されます。\n"
+"この車両には、Ficosa 製テレマティクス・コミュニケーション・ユニット（TCU）と"
+"同系統のユニットも搭載されていますが、対応する通信世代は、3Gのみです。\n"
 "\n"
-"詳細は GitHub と Open Car Wings の Web サイトをご覧ください。"
+"詳細は GitHub とオープンカーウイングスの Web サイトをご覧ください。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:574
 msgid ""
@@ -559,16 +559,16 @@ msgid ""
 "comfortable temperature before starting.  This allows the car to save energy "
 "whilst being driven."
 msgstr ""
-"出発前にリモート空調またはタイマーで車内を快適な温度にしておくと、走行中の省"
-"エネにつながります。"
+"出発前に乗る前エアコン（リモート）またはタイマーエアコンで車内を快適な温度に"
+"しておくと、走行中の省エネにつながります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:575
 msgid ""
 "Keep your car in the garage during winter times to keep the battery pack "
 "warm.  This will increase your range a bit, especially in colder climates."
 msgstr ""
-"冬場は車を車庫に入れてバッテリーパックを暖かく保ちましょう。特に寒冷地では航"
-"続距離が少し伸びます。"
+"冬は車を車庫に入れ、バッテリーを暖かく保ちましょう。特に寒冷地では航続可能距"
+"離が少し増加します。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:576
 msgid ""
@@ -576,7 +576,7 @@ msgid ""
 "mode or B-mode when possible to increase your regenerative energy."
 msgstr ""
 "可能な場合は <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">eco</"
-"phoneme> モードまたは B モードを使うと、回生エネルギーを増やせます。"
+"phoneme> モードまたは B モードを使うと、回生エネルギーを増加できます。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:577
 msgid ""
@@ -585,31 +585,31 @@ msgid ""
 "energy is used on propulsion."
 msgstr ""
 "タイヤの空気圧を少なくとも月に1回確認し、適正な状態を保ちましょう。空気圧が低"
-"いと転がり抵抗が増え、走行に使うエネルギーが多くなります。"
+"いと転がり抵抗が増加し、走行に必要なエネルギーが多くなります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:578
 msgid ""
 "Plan your routes to include charging stations, especially on longer trips, "
 "to avoid range anxiety and ensure smooth travel."
 msgstr ""
-"特に長距離移動では充電スポットを経由するようルートを計画し、航続距離への不安"
-"を減らして快適に走行しましょう。"
+"特に長距離移動では充電スポットを経由するようルートを計画し、航続可能距離への"
+"不安を減らして快適に走行しましょう。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:579
 msgid ""
 "Avoid rapid acceleration and maintain a steady speed to maximize battery "
 "efficiency, as aggressive driving can significantly reduce your range."
 msgstr ""
-"急加速を避けて一定の速度を保つと、バッテリーの効率を最大限に高められます。荒"
-"い運転は航続距離を大きく減らすことがあります。"
+"急加速を避けて一定の速度を保つと、バッテリー効率を最大限に高められます。急が"
+"つく操作は航続可能距離を大きく減らす可能性があります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:580
 msgid ""
 "Use the Nissan Leaf’s navigation system to find the most energy-efficient "
 "routes, which can help conserve battery power on unfamiliar roads."
 msgstr ""
-"Nissan Leaf のナビゲーションシステムで最も省エネなルートを探すと、不慬れな道"
-"でもバッテリーを節約できます。"
+"日産リーフの純正ナビゲーションシステムで省エネなルートを探すと、不慣れな道で"
+"もバッテリーを節約できます。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:581
 msgid ""
@@ -617,18 +617,17 @@ msgid ""
 "while keeping your air conditioning on lower settings. Auxiliary heating "
 "elements consume less than car's air conditioning system."
 msgstr ""
-"寒い時期は、エアコンの設定を低めにしてシートヒーターとステアリングヒーターを"
-"多く使いましょう。補助暖房は車のエアコンより消費電力が少なくなります。"
+"寒い時期は、エアコンの設定温度を低めにし、シートヒーターと"
+"ステアリングヒーターを多く使いましょう。エアコンより消費電力が少なくなります"
+"。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:582
 msgid ""
 "Park in shaded areas during hot weather to keep the battery cool, as extreme "
 "heat can reduce battery efficiency and longevity."
 msgstr ""
-"暑い日は日陰に駐車してバッテリーを冷やしましょう。极端な高温はバッテリーの効"
-"率と寿命を下げることがあります。普段の利用では、バッテリーを 80% まで充電する"
-"ことをおすすめします。毎日満充電すると、バッテリーの寿命に悪影響があるため推"
-"奨されません。"
+"暑い日は日かげに駐車してバッテリーを冷やしましょう。極端な高温はバッテリーの"
+"効率と寿命を下げることがあります。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:583
 msgid ""
@@ -644,9 +643,9 @@ msgid ""
 "online. With the data, it is easier to determine which areas of driving "
 "needs to be improved to achieve supreme energy efficiency. "
 msgstr ""
-"Open Car Wings では、各走行の運転効率をオンラインで確認できます。データを見る"
-"と、最高の省エネ効率を実現するために改善すべき運転の箇所が分かりやすくなりま"
-"す。 "
+"オープンカーウイングスでは、各走行の運転効率をオンラインで確認できます。"
+"データを見ると、最高の省エネ効率を実現するために改善すべき運転のポイントが分"
+"かりやすくなります。 "
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:648
@@ -656,16 +655,16 @@ msgstr "平均"
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:638
 msgid "Good"
-msgstr "良い"
+msgstr "良好"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:614
 #: tculink/carwings_proto/autodj/opencarwings.py:640
 msgid "Very good"
-msgstr "とても良い"
+msgstr "とても良好"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:615
 msgid "Check Energy Economy"
-msgstr "電費を確認"
+msgstr "電費を確認する"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:620
 msgid ""
@@ -675,11 +674,11 @@ msgstr "直近5回の走行の平均と比較した電費の推移を上に表�
 
 #: tculink/carwings_proto/autodj/opencarwings.py:625
 msgid "Trend of Energy Economy\n"
-msgstr "電費の推移\n"
+msgstr "電費推移\n"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:651
 msgid "Bad"
-msgstr "悪い"
+msgstr "劣悪"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:656
 msgid "[Average]\n"
@@ -725,7 +724,7 @@ msgstr ""
 
 #: tculink/carwings_proto/autodj/opencarwings.py:713
 msgid "Electric Car Column"
-msgstr "電気自動車の列"
+msgstr "EVコラム"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:714
 #: tculink/carwings_proto/autodj/opencarwings.py:719
@@ -752,14 +751,14 @@ msgstr ""
 #: tculink/carwings_proto/autodj/opencarwings.py:837
 #: tculink/carwings_proto/autodj/opencarwings.py:843
 msgid "tree"
-msgstr "木"
+msgstr "ツリー"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:839
 #: tculink/carwings_proto/autodj/opencarwings.py:845
 #: tculink/carwings_proto/autodj/opencarwings.py:858
 #: tculink/carwings_proto/autodj/opencarwings.py:904
 msgid "trees"
-msgstr "木"
+msgstr "ツリー"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:846
 #, python-brace-format
@@ -781,7 +780,7 @@ msgstr "合計:"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:896
 msgid "World's Eco Forest"
-msgstr "世界のエコの森"
+msgstr "世界のエコフォレスト"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:905
 msgid "tonnes"
@@ -821,10 +820,10 @@ msgid ""
 "k@@U\">eco</phoneme>trees. And {tonnes} tonnes of carbon dioxide has been "
 "reduced."
 msgstr ""
-"{month} の {day_word} 時点で、Open Car Wings を使う電気自動車は世界全体で合"
-"計 {trees} 本分の <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-k@@U\">"
-"eco</phoneme>ツリーを節約しました。さらに {tonnes} トンの二酸化炭素を削減しま"
-"した。"
+"{month} の {day_word} 時点で、オープンカーウイングスを使う電気自動車は世界全"
+"体で合計 {trees} 本分の <phoneme alphabet=\"x-SVOX-sampa_en-GB\" ph=\"'i:-"
+"k@@U\">eco</phoneme>ツリーを節約しました。さらに {tonnes} トンの二酸化炭素を"
+"削減しました。"
 
 #: tculink/carwings_proto/autodj/opencarwings.py:983
 #: tculink/carwings_proto/autodj/opencarwings.py:984
@@ -874,7 +873,7 @@ msgstr ""
 #: tculink/carwings_proto/autodj/weather.py:155
 #: tculink/carwings_proto/autodj/weather.py:161
 msgid "early morning"
-msgstr "早朔"
+msgstr "早朝"
 
 #: tculink/carwings_proto/autodj/weather.py:156
 #: tculink/carwings_proto/autodj/weather.py:162
@@ -1102,27 +1101,27 @@ msgstr "サービス開通設定"
 
 #: tculink/gdc_proto/ficosa/utils.py:84
 msgid "EV Battery Charging Status"
-msgstr "EVバッテリーの充電状態"
+msgstr "リチウムイオンバッテリーの充電状態"
 
 #: tculink/gdc_proto/ficosa/utils.py:85
 msgid "EV Battery Charging History"
-msgstr "EVバッテリーの充電履歴"
+msgstr "リチウムイオンバッテリーの充電履歴"
 
 #: tculink/gdc_proto/ficosa/utils.py:86
 msgid "EV Battery Charging Remote Activation"
-msgstr "EVバッテリー充電のリモート有効化"
+msgstr "リモート充電の有効化"
 
 #: tculink/gdc_proto/ficosa/utils.py:87
 msgid "EV Remote HVAC Activation"
-msgstr "EVリモート空調の有効化"
+msgstr "乗る前エアコン（リモート）の有効化"
 
 #: tculink/gdc_proto/ficosa/utils.py:88
 msgid "EV Plug Reminder"
-msgstr "EVプラグのリマインダー"
+msgstr "EVプラグ挿し忘れ通知"
 
 #: tculink/gdc_proto/ficosa/utils.py:89
 msgid "EV Battery Heating Notification"
-msgstr "EVバッテリー加熱の通知"
+msgstr "リチウムイオンバッテリー加熱の通知"
 
 #: tculink/gdc_proto/ficosa/utils.py:91
 #: tculink/httpgateway/ficosa/destinations/burglar.py:36
@@ -1131,7 +1130,7 @@ msgstr "盗難アラーム"
 
 #: tculink/gdc_proto/ficosa/utils.py:92
 msgid "Door Lock & Unlock"
-msgstr "ドアのロック＆解除"
+msgstr "ドアの施錠＆解錠"
 
 #: tculink/gdc_proto/ficosa/utils.py:95 tculink/gdc_proto/ficosa/utils.py:96
 #: tculink/gdc_proto/ficosa/utils.py:97 tculink/gdc_proto/ficosa/utils.py:98
@@ -1213,11 +1212,11 @@ msgstr "米国設定（全データ）"
 
 #: tculink/gdc_proto/ficosa/utils.py:271 tculink/gdc_proto/ficosa/utils.py:305
 msgid "EU Configuration (less data)"
-msgstr "EU設定（データ通信少）"
+msgstr "EU設定（通信少）"
 
 #: tculink/gdc_proto/ficosa/utils.py:272
 msgid "USA Configuration (more data)"
-msgstr "米国設定（多いデータ）"
+msgstr "米国設定（通信量多）"
 
 #: tculink/httpgateway/ficosa/destinations/burglar.py:35
 msgid "Burglar alarm has been triggered"
@@ -1225,7 +1224,7 @@ msgstr "盗難警報が作動しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:71
 msgid "One or more service provisionings failed to apply"
-msgstr "1つ以上のサービスプロビジョニングの適用に失敗しました"
+msgstr "サービス開通設定の適用に失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:72
 #: tculink/httpgateway/ficosa/destinations/config.py:112
@@ -1234,7 +1233,7 @@ msgstr "設定の更新に失敗しました"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:85
 msgid "Service Provisioning performed successfully!"
-msgstr "サービスのプロビジョニングが完了しました！"
+msgstr "サービス開通設定が完了しました！"
 
 #: tculink/httpgateway/ficosa/destinations/config.py:86
 #: tculink/httpgateway/ficosa/destinations/config.py:127
@@ -1280,36 +1279,36 @@ msgstr ""
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:80
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:80
 msgid "CANBUS failure when executing lock/unlock"
-msgstr "ロック/解除の実行中にCANBUSエラーが発生しました"
+msgstr "施錠/解錠の実行中にCAN信号エラーが発生しました"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:87
 #: tculink/httpgateway/ficosa/destinations/hornlight.py:87
 #: tculink/httpgateway/ficosa/destinations/remotestart.py:87
 #, python-brace-format
 msgid "CANBUS failure when executing {name}"
-msgstr "{name} の実行中にCANBUSエラーが発生しました"
+msgstr "{name} の実行中にCAN信号エラーが発生しました"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door unlocked successfully!"
-msgstr "ドアのロックを解除しました！"
+msgstr "ドアを解錠しました！"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:101
 msgid "Door locked successfully!"
-msgstr "ドアをロックしました！"
+msgstr "ドアを施錠しました！"
 
 #: tculink/httpgateway/ficosa/destinations/door.py:102
 msgid "Door Lock/Unlock"
-msgstr "ドアのロック/解除"
+msgstr "ドアの施錠/解錠"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:93
 #: tculink/management/commands/tcuserver.py:284
 msgid "Vehicle is unplugged. Please check the situation if necessary."
-msgstr "車両のプラグが拜かれています。必要に応じて状況を確認してください。"
+msgstr "車両のプラグが抜かれています。必要に応じて状況を確認してください。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:94
 #: tculink/management/commands/tcuserver.py:285
 msgid "Charger unplugged notification"
-msgstr "充電コネクター取り外し通知"
+msgstr "充電コネクタ取り外し通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:102
 #: tculink/management/commands/tcuserver.py:292
@@ -1318,35 +1317,35 @@ msgid ""
 "behind such error could be: a) low state of charge b) command already "
 "executed c) TCU error."
 msgstr ""
-"A/Cプレコンディショニングコマンドを実行できませんでした。原因として、a) 充電"
-"残量が少ない b) コマンドが既に実行済み c) TCUエラー が考えられます。"
+"乗る前エアコンを実行できませんでした。原因として、a) 充電残量が少ない b) "
+"コマンドが既に実行済み c) TCUエラー が考えられます。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:104
 #: tculink/management/commands/tcuserver.py:294
 msgid "A/C preconditioning error"
-msgstr "A/Cプレコンディショニングエラー"
+msgstr "乗る前エアコン エラーが発生しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:110
 #: tculink/management/commands/tcuserver.py:300
 msgid "A/C preconditioning started"
-msgstr "A/Cプレコンディショニングを開始しました"
+msgstr "乗る前エアコンを開始しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:111
 #: tculink/management/commands/tcuserver.py:301
 msgid "A/C preconditioning has been successfully switched on"
-msgstr "A/Cプレコンディショニングをオンにしました"
+msgstr "乗る前エアコンをオンにしました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:115
 #: tculink/management/commands/tcuserver.py:305
 msgid "The A/C preconditioning has finished unexpectedly"
-msgstr "A/Cプレコンディショニングは予期せず終了しました"
+msgstr "乗る前エアコンは予期せず終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:116
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:128
 #: tculink/management/commands/tcuserver.py:306
 #: tculink/management/commands/tcuserver.py:319
 msgid "A/C precondition stopped"
-msgstr "A/Cプレコンディションを停止しました"
+msgstr "乗る前エアコンを停止しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:121
 #: tculink/management/commands/tcuserver.py:311
@@ -1354,46 +1353,46 @@ msgstr "A/Cプレコンディションを停止しました"
 msgid ""
 "The A/C preconditioning is finished and switched off after running certain "
 "amount of time."
-msgstr "A/Cプレコンディショニングは一定時間の実行後に終了し、オフになりました。"
+msgstr "乗る前エアコンは一定時間の実行後に終了し、オフになりました。"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:123
 #: tculink/management/commands/tcuserver.py:313
 #: tculink/management/commands/tcuserver.py:400
 msgid "A/C precondition finished"
-msgstr "A/Cプレコンディションが終了しました"
+msgstr "乗る前エアコンが終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:129
 #: tculink/management/commands/tcuserver.py:320
 msgid "A/C preconditioning has been successfully switched off"
-msgstr "A/Cプレコンディショニングをオフにしました"
+msgstr "乗る前エアコンをオフにしました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:133
 #: tculink/management/commands/tcuserver.py:324
 #: tculink/management/commands/tcuserver.py:393
 msgid "A/C precondition notification"
-msgstr "A/Cプレコンディションの通知"
+msgstr "乗る前エアコンの通知"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:134
 #: tculink/management/commands/tcuserver.py:325
 #: tculink/management/commands/tcuserver.py:347
 msgid "A/C preconditioning already switched off"
-msgstr "A/Cプレコンディションは既にオフになっています"
+msgstr "乗る前エアコンは既にオフになっています"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:139
 #: tculink/management/commands/tcuserver.py:331
 #: tculink/management/commands/tcuserver.py:404
 msgid "A/C preconditioning fault"
-msgstr "A/Cプレコンディショニングの障害"
+msgstr "乗る前エアコンの障害"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:142
 #: tculink/management/commands/tcuserver.py:334
 msgid "The vehicle failed to start A/C preconditioning"
-msgstr "車両でA/Cプレコンディショニングを開始できませんでした"
+msgstr "車両で乗る前エアコンを開始できませんでした"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:145
 #: tculink/management/commands/tcuserver.py:337
 msgid "The A/C preconditioning has finished with error"
-msgstr "A/Cプレコンディショニングがエラーで終了しました"
+msgstr "乗る前エアコンがエラーで終了しました"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:148
 #: tculink/management/commands/tcuserver.py:344
@@ -1489,7 +1488,7 @@ msgstr "充電機能の制限解除を完了できませんでした。"
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:252
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:277
 msgid "Unblock charging"
-msgstr "移動してください"
+msgstr "充電制限を解除"
 
 #: tculink/httpgateway/ficosa/destinations/evinfo.py:253
 msgid "Unblock request sent successfully."
@@ -1566,7 +1565,7 @@ msgstr "乗る前エアコンはエラーにより終了しました"
 
 #: tculink/management/commands/tcuserver.py:460
 msgid "Battery heater notification"
-msgstr "バッテリーヒーターの通知"
+msgstr "バッテリーヒーター作動通知"
 
 #: tculink/management/commands/tcuserver.py:461
 msgid "Battery heater has turned on"
@@ -1643,6 +1642,9 @@ msgid ""
 "the URL when viewing your SIM. It has this structure: "
 "ThingId_ICCID_9999999999999999999"
 msgstr ""
+"認証情報はMonogotoのダッシュボードで確認できます。Thing IDは、SIMを表示したと"
+"きのURLに含まれています。形式は次のとおりです："
+"ThingId_ICCID_9999999999999999999"
 
 #: tculink/sms/ondevice.py:12
 msgid ""
@@ -1651,16 +1653,23 @@ msgid ""
 "This method won't work via API or automations, only from the website or "
 "mobile app!"
 msgstr ""
+"このオプションでは、ウェブサイトがお使いの電話のSMS送信画面に移動します。"
+"モバイルアプリでは、可能な場合は自動で送信します。この方法はAPIや"
+"オートメーションからは使えず、ウェブサイトまたはモバイルアプリからのみ利用で"
+"きます！"
 
 #: tculink/sms/seven.py:15
 msgid ""
 "API credentials are available in dashboard.seven.io Developer section. "
 "Remember to add 'OCW' as Sender ID under account settings!"
 msgstr ""
+"API認証情報は dashboard.seven.io の開発者（Developer）セクションで確認できま"
+"す。アカウント設定で送信者ID（Sender ID）に「OCW」を追加することを忘れないで"
+"ください！"
 
 #: tculink/sms/smsgateway.py:10
 msgid "Encryption Key"
-msgstr ""
+msgstr "暗号化キー"
 
 #: tculink/sms/smsgateway.py:14
 msgid ""
@@ -1668,98 +1677,107 @@ msgid ""
 "been installed, write values shown in the app to their respective fields. "
 "More information: "
 msgstr ""
+"古いスマートフォンやUSBモデムを、SMS送信用のゲートウェイとして使います。"
+"アプリをインストールしたら、アプリに表示される値を対応する欄に入力してくださ"
+"い。詳しくはこちら： "
 
 #: tculink/sms/viaaqmobile.py:14
 msgid ""
 "Your subscription is automatically linked with OpenCARWINGS, using TCU ID "
 "shown in mobile.viaaq.eu/dashboard"
 msgstr ""
+"サブスクリプションは、mobile.viaaq.eu/dashboard に表示されるTCU IDを使って、"
+"オープンカーウイングスに自動で紐付けられます"
 
 #: tculink/sms/viaaqmobile.py:32
 msgid ""
 "Could not find mobile subscription in viaaq mobile. Are you sure it's active?"
 msgstr ""
+"viaaq mobileにモバイル回線の契約が見つかりません。契約が有効かご確認ください"
+"。"
 
 #: tculink/sms/viaaqmobile.py:34
 msgid "You do not have permission to send SMS messages to this subscription"
-msgstr ""
+msgstr "この契約回線にSMSを送信する権限がありません"
 
 #: tculink/sms/viaaqmobile.py:36
 msgid "Invalid API Key"
-msgstr ""
+msgstr "APIキーが無効です"
 
 #: tculink/sms/webhook.py:13
 msgid "Webhook URL"
-msgstr ""
+msgstr "Webhook URL"
 
 #: tculink/sms/webhook.py:16
 msgid "POST-request will be sent to specified webhook URL when necessary."
-msgstr ""
+msgstr "必要に応じて、指定したWebhook URLにPOSTリクエストを送信します。"
 
 #: ui/decorators.py:60 ui/views.py:564 ui/views.py:591 ui/views.py:627
 msgid "Code is not valid!"
-msgstr ""
+msgstr "コードが正しくありません！"
 
 #: ui/forms.py:26 ui/forms.py:42 ui/templates/ui/car_detail.html:553
 msgid "Nickname"
-msgstr ""
+msgstr "ニックネーム"
 
 #: ui/forms.py:27
 msgid "Disable TCU authentication"
-msgstr ""
+msgstr "TCU認証を無効にする"
 
 #: ui/forms.py:28 ui/templates/ui/car_detail.html:608
 msgid "Show calculated battery percentage"
-msgstr ""
+msgstr "バッテリー残量の計算値（%）を表示"
 
 #: ui/forms.py:29
 msgid "HMAC Key"
-msgstr ""
+msgstr "HMACキー"
 
 #: ui/forms.py:30
 msgid "ABRP Token"
-msgstr ""
+msgstr "ABRPトークン"
 
 #: ui/forms.py:67 ui/templates/ui/reset_password.html:26
 msgid "Email"
-msgstr ""
+msgstr "メールアドレス"
 
 #: ui/forms.py:68
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 #: ui/forms.py:69
 msgid "Imperial Units"
-msgstr ""
+msgstr "ヤード・ポンド法で表示"
 
 #: ui/forms.py:70
 msgid "Timezone"
-msgstr ""
+msgstr "タイムゾーン"
 
 #: ui/forms.py:88
 msgid "Password Confirmation"
-msgstr ""
+msgstr "パスワード（確認）"
 
 #: ui/forms.py:116
 msgid "Can include only letters, numbers, dashes, dots and underscores"
-msgstr ""
+msgstr "使用できるのは、英字、数字、ハイフン、ドット、アンダースコアのみです"
 
 #: ui/forms.py:117
 msgid "This password is used for signing in to your account inside the car"
-msgstr ""
+msgstr "このパスワードは、車内からアカウントにサインインするときに使用します"
 
 #: ui/forms.py:122
 msgid "Recipient email"
-msgstr ""
+msgstr "受取人のメールアドレス"
 
 #: ui/forms.py:123
 msgid ""
 "The new owner must sign in with an account that uses this email address."
 msgstr ""
+"新しい所有者は、このメールアドレスを使用するアカウントでサインインする必要が"
+"あります。"
 
 #: ui/forms.py:124
 msgid "Keep history"
-msgstr ""
+msgstr "履歴を保持"
 
 #: ui/forms.py:125
 msgid ""
@@ -1767,34 +1785,37 @@ msgid ""
 "locations, routes and timers for this car. If unchecked, they are deleted "
 "when the car is transferred."
 msgstr ""
+"この車両の通知、走行記録、充電記録、プローブ情報、保存済みの場所、ルート、"
+"タイマーを新しい所有者も見られるようにします。チェックを外すと、車両の移譲時"
+"にこれらは削除されます。"
 
 #: ui/forms.py:155
 msgid "Must be after the start date."
-msgstr ""
+msgstr "開始日より後の日付にしてください。"
 
 #: ui/serializers.py:199
 msgid "Vehicle not found or insufficient permissions"
-msgstr ""
+msgstr "車両が見つからないか、権限が不足しています"
 
 #: ui/templates/404.html:5 ui/templates/404.html:10
 msgid "404 Not Found"
-msgstr ""
+msgstr "404 ページが見つかりません"
 
 #: ui/templates/404.html:11
 msgid "Requested resource was not found."
-msgstr ""
+msgstr "お探しのページやデータは見つかりませんでした。"
 
 #: ui/templates/404.html:12 ui/templates/ui/probeviewer/main.html:59
 #: ui/templates/ui/probeviewer/trip.html:16
 #: ui/templates/ui/shared_access_list.html:9
 #: ui/templates/ui/signin_otp_re.html:18
 msgid "Back"
-msgstr ""
+msgstr "戻る"
 
 #: ui/templates/emails/car_transfer.txt:1
 #: ui/templates/emails/new_shared_access.txt:1
 msgid "Hi!"
-msgstr ""
+msgstr "こんにちは！"
 
 #: ui/templates/emails/car_transfer.txt:3
 #, python-format
@@ -1802,6 +1823,8 @@ msgid ""
 "%(from)s is transferring the car \"%(car)s\" (VIN %(vin)s) to you on "
 "OpenCARWINGS."
 msgstr ""
+"%(from)s さんが、オープンカーウイングスで車両「%(car)s」（VIN %(vin)s）をあな"
+"たに移譲しようとしています。"
 
 #: ui/templates/emails/car_transfer.txt:5
 #, python-format
@@ -1809,20 +1832,22 @@ msgid ""
 "To accept, sign in or create an account with this email address (%(email)s) "
 "and open this link:"
 msgstr ""
+"受け取るには、このメールアドレス（%(email)s）でサインインするかアカウントを作"
+"成し、次のリンクを開いてください："
 
 #: ui/templates/emails/car_transfer.txt:9
 #, python-format
 msgid "The link expires on %(expires)s."
-msgstr ""
+msgstr "このリンクの有効期限は %(expires)s です。"
 
 #: ui/templates/emails/car_transfer.txt:11
 msgid "If you weren't expecting this, you can ignore this email."
-msgstr ""
+msgstr "お心当たりがない場合は、このメールを無視してください。"
 
 #: ui/templates/emails/car_transfer.txt:13
 #: ui/templates/emails/new_shared_access.txt:7
 msgid "Sincerely,"
-msgstr ""
+msgstr "よろしくお願いいたします。"
 
 #: ui/templates/emails/new_shared_access.txt:3
 #, python-format
@@ -1830,6 +1855,8 @@ msgid ""
 "We're letting you know, that a new shared access invitation was created for "
 "vehicle \"%(car)s\" (VIN %(vin)s)."
 msgstr ""
+"車両「%(car)s」（VIN %(vin)s）に、新しい共有アクセスの招待が作成されたことを"
+"お知らせします。"
 
 #: ui/templates/emails/new_shared_access.txt:5
 msgid ""
@@ -1837,6 +1864,8 @@ msgid ""
 "your account, such as changing your password and enabling two-factor "
 "authentication."
 msgstr ""
+"この招待を作成した覚えがない場合は、パスワードの変更や二要素認証の有効化など"
+"、アカウントを保護する対応をただちに行ってください。"
 
 #: ui/templates/ui/account.html:16 ui/templates/ui/car_detail.html:76
 #: ui/templates/ui/car_list.html:19 ui/templates/ui/car_transfer.html:16
@@ -1852,7 +1881,7 @@ msgstr ""
 #: ui/templates/ui/shared_access_grant.html:16
 #: ui/templates/ui/shared_access_list.html:33
 msgid "Notice"
-msgstr ""
+msgstr "お知らせ"
 
 #: ui/templates/ui/account.html:17 ui/templates/ui/car_detail.html:77
 #: ui/templates/ui/car_list.html:20 ui/templates/ui/car_transfer.html:17
@@ -1868,7 +1897,7 @@ msgstr ""
 #: ui/templates/ui/shared_access_grant.html:17
 #: ui/templates/ui/shared_access_list.html:34
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #: ui/templates/ui/account.html:22 ui/templates/ui/car_detail.html:82
 #: ui/templates/ui/car_detail.html:727 ui/templates/ui/car_detail.html:746
@@ -1889,51 +1918,51 @@ msgstr ""
 #: ui/templates/ui/snippets/security.html:12
 #: ui/templates/ui/snippets/security.html:49
 msgid "Close"
-msgstr ""
+msgstr "閉じる"
 
 #: ui/templates/ui/account.html:31
 msgid "My Account"
-msgstr ""
+msgstr "マイアカウント"
 
 #: ui/templates/ui/account.html:36
 msgid "API-key"
-msgstr ""
+msgstr "APIキー"
 
 #: ui/templates/ui/account.html:38
 msgid "API documentation"
-msgstr ""
+msgstr "APIドキュメント"
 
 #: ui/templates/ui/account.html:42
 msgid "Reset API-key"
-msgstr ""
+msgstr "APIキーを再発行"
 
 #: ui/templates/ui/account.html:48
 msgid "Change Account Password"
-msgstr ""
+msgstr "アカウントのパスワードを変更"
 
 #: ui/templates/ui/account.html:49
 msgid "Change CARWINGS Password"
-msgstr ""
+msgstr "カーウイングスのパスワードを変更"
 
 #: ui/templates/ui/account.html:51
 msgid "Change Command PIN"
-msgstr ""
+msgstr "コマンドPINを変更"
 
 #: ui/templates/ui/account.html:51
 msgid "Set Command PIN"
-msgstr ""
+msgstr "コマンドPINを設定"
 
 #: ui/templates/ui/account.html:53
 msgid "Disable Command PIN"
-msgstr ""
+msgstr "コマンドPINを無効にする"
 
 #: ui/templates/ui/account.html:57
 msgid "Disable 2FA"
-msgstr ""
+msgstr "2FAを無効にする"
 
 #: ui/templates/ui/account.html:59 ui/templates/ui/enroll_2fa.html:5
 msgid "Enable 2FA"
-msgstr ""
+msgstr "2FAを有効にする"
 
 #: ui/templates/ui/account.html:62 ui/templates/ui/car_detail.html:442
 #: ui/templates/ui/car_detail.html:512 ui/templates/ui/car_detail.html:710
@@ -1943,46 +1972,46 @@ msgstr ""
 #: ui/templates/ui/shared_access_form.html:34
 #: ui/templates/ui/snippets/security.html:33
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: ui/templates/ui/account.html:69
 msgid "Are you sure you want to reset your API key?"
-msgstr ""
+msgstr "APIキーを再発行してもよろしいですか？"
 
 #: ui/templates/ui/account.html:84
 msgid "Failure occurred while resetting the API key"
-msgstr ""
+msgstr "APIキーの再発行に失敗しました"
 
 #: ui/templates/ui/account.html:89
 msgid "An error occurred while resetting the API key"
-msgstr ""
+msgstr "APIキーの再発行中にエラーが発生しました"
 
 #: ui/templates/ui/base.html:48
 msgid "Sign Out"
-msgstr ""
+msgstr "サインアウト"
 
 #: ui/templates/ui/base.html:50 ui/templates/ui/landing.html:20
 #: ui/templates/ui/landing.html:46 ui/templates/ui/signin.html:3
 #: ui/templates/ui/signin.html:16 ui/templates/ui/signin_base.html:3
 #: ui/templates/ui/signin_base.html:9
 msgid "Sign In"
-msgstr ""
+msgstr "サインイン"
 
 #: ui/templates/ui/base.html:68
 msgid "Project"
-msgstr ""
+msgstr "プロジェクト"
 
 #: ui/templates/ui/base.html:70
 msgid "Guides & Documentation"
-msgstr ""
+msgstr "ガイドとドキュメント"
 
 #: ui/templates/ui/base.html:71 ui/templates/ui/vflash_editor.html:5
 msgid "VFlash Editor"
-msgstr ""
+msgstr "VFlashエディター"
 
 #: ui/templates/ui/car_detail.html:13
 msgid "Back to cars"
-msgstr ""
+msgstr "車両一覧に戻る"
 
 #: ui/templates/ui/car_detail.html:28 ui/templates/ui/car_detail.html:112
 #: ui/templates/ui/car_list.html:42 ui/templates/ui/shared_access_grant.html:4
@@ -1990,155 +2019,155 @@ msgstr ""
 #: ui/templates/ui/shared_access_list.html:4
 #: ui/templates/ui/shared_access_list.html:15
 msgid "Shared Access"
-msgstr ""
+msgstr "共有アクセス"
 
 #: ui/templates/ui/car_detail.html:42 ui/templates/ui/car_detail.html:1504
 #: ui/templates/ui/car_detail.html:1514 ui/templates/ui/car_list.html:65
 msgid "Last connected"
-msgstr ""
+msgstr "最終接続"
 
 #: ui/templates/ui/car_detail.html:64
 msgid "Send command"
-msgstr ""
+msgstr "コマンドを送信"
 
 #: ui/templates/ui/car_detail.html:99 ui/templates/ui/car_detail.html:127
 msgid "Overview"
-msgstr ""
+msgstr "概要"
 
 #: ui/templates/ui/car_detail.html:100
 msgid "EV Status"
-msgstr ""
+msgstr "EVの状態"
 
 #: ui/templates/ui/car_detail.html:101 ui/templates/ui/car_detail.html:256
 msgid "Timers"
-msgstr ""
+msgstr "タイマー"
 
 #: ui/templates/ui/car_detail.html:102
 msgid "Vehicle journal"
-msgstr ""
+msgstr "車両ジャーナル"
 
 #: ui/templates/ui/car_detail.html:103 ui/templates/ui/car_detail.html:918
 msgid "Location"
-msgstr ""
+msgstr "車両の位置"
 
 #: ui/templates/ui/car_detail.html:107
 msgid "Recent Alerts"
-msgstr ""
+msgstr "最近の通知"
 
 #: ui/templates/ui/car_detail.html:108
 msgid "Route Planner"
-msgstr ""
+msgstr "ルートプランナー"
 
 #: ui/templates/ui/car_detail.html:110
 msgid "Basic Info"
-msgstr ""
+msgstr "基本情報"
 
 #: ui/templates/ui/car_detail.html:111
 #: ui/templates/ui/ficosa/configuration.html:5
 msgid "TCU Configuration"
-msgstr ""
+msgstr "TCU設定"
 
 #: ui/templates/ui/car_detail.html:112
 msgid "New!"
-msgstr ""
+msgstr "新着！"
 
 #: ui/templates/ui/car_detail.html:113 ui/templates/ui/car_detail.html:541
 msgid "Settings"
-msgstr ""
+msgstr "設定"
 
 #: ui/templates/ui/car_detail.html:134 ui/templates/ui/car_detail.html:349
 msgid "Range (AC On)"
-msgstr ""
+msgstr "航続可能距離（エアコンON）"
 
 #: ui/templates/ui/car_detail.html:139 ui/templates/ui/car_detail.html:350
 msgid "Range (AC Off)"
-msgstr ""
+msgstr "航続可能距離（エアコンOFF）"
 
 #: ui/templates/ui/car_detail.html:145 ui/templates/ui/car_detail.html:148
 #: ui/templates/ui/car_detail.html:345 ui/templates/ui/car_detail.html:346
 msgid "State of Charge"
-msgstr ""
+msgstr "バッテリー残量（SOC）"
 
 #: ui/templates/ui/car_detail.html:148 ui/templates/ui/car_detail.html:346
 msgid "Nominal"
-msgstr ""
+msgstr "公称値"
 
 #: ui/templates/ui/car_detail.html:165
 msgid "EMPTY"
-msgstr ""
+msgstr "空"
 
 #: ui/templates/ui/car_detail.html:166
 msgid "FULL"
-msgstr ""
+msgstr "満充電"
 
 #: ui/templates/ui/car_detail.html:171 ui/templates/ui/car_detail.html:339
 #: ui/templates/ui/car_detail.html:340 ui/templates/ui/car_detail.html:342
 msgid "Charge time"
-msgstr ""
+msgstr "充電時間"
 
 #: ui/templates/ui/car_detail.html:179
 msgid "Charge Cable"
-msgstr ""
+msgstr "充電ケーブル"
 
 #: ui/templates/ui/car_detail.html:184
 msgid "Plugged In,Unplugged"
-msgstr ""
+msgstr "接続中,未接続"
 
 #: ui/templates/ui/car_detail.html:186 ui/templates/ui/car_detail.html:1404
 msgid "No Power"
-msgstr ""
+msgstr "電力供給なし"
 
 #: ui/templates/ui/car_detail.html:193
 msgid "Car status"
-msgstr ""
+msgstr "車両の状態"
 
 #: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:199
 #: ui/templates/ui/car_detail.html:1410 ui/templates/ui/car_detail.html:1412
 #: ui/templates/ui/car_detail.html:1430
 msgid "On"
-msgstr ""
+msgstr "オン"
 
 #: ui/templates/ui/car_detail.html:197 ui/templates/ui/car_detail.html:1410
 #: ui/templates/ui/car_detail.html:1479
 msgid "Parked"
-msgstr ""
+msgstr "駐車中"
 
 #: ui/templates/ui/car_detail.html:199 ui/templates/ui/car_detail.html:1412
 msgid "Driving"
-msgstr ""
+msgstr "走行中"
 
 #: ui/templates/ui/car_detail.html:203 ui/templates/ui/car_detail.html:1416
 #: ui/templates/ui/probeviewer/main.html:506
 #: ui/templates/ui/probeviewer/main.html:580
 msgid "Charging finished"
-msgstr ""
+msgstr "充電完了"
 
 #: ui/templates/ui/car_detail.html:205 ui/templates/ui/car_detail.html:1418
 msgid "Charging interrupted"
-msgstr ""
+msgstr "充電が中断されました"
 
 #: ui/templates/ui/car_detail.html:207 ui/templates/ui/car_detail.html:353
 #: ui/templates/ui/car_detail.html:1420
 msgid "Charging"
-msgstr ""
+msgstr "充電中"
 
 #: ui/templates/ui/car_detail.html:209 ui/templates/ui/car_detail.html:358
 #: ui/templates/ui/car_detail.html:1422
 msgid "Battery heater active"
-msgstr ""
+msgstr "バッテリーヒーター作動中"
 
 #: ui/templates/ui/car_detail.html:211 ui/templates/ui/car_detail.html:1424
 #: ui/templates/ui/car_detail.html:1430
 msgid "Off"
-msgstr ""
+msgstr "オフ"
 
 #: ui/templates/ui/car_detail.html:218
 msgid "AC Status"
-msgstr ""
+msgstr "エアコンの状態"
 
 #: ui/templates/ui/car_detail.html:220
 msgid "On,Off"
-msgstr ""
+msgstr "オン,オフ"
 
 #: ui/templates/ui/car_detail.html:229 ui/templates/ui/car_detail.html:329
 #: ui/templates/ui/car_detail.html:362 ui/templates/ui/car_detail.html:387
@@ -2146,119 +2175,119 @@ msgstr ""
 #: ui/templates/ui/probeviewer/main.html:175
 #: ui/templates/ui/probeviewer/main.html:203
 msgid "Last Updated"
-msgstr ""
+msgstr "最終更新"
 
 #: ui/templates/ui/car_detail.html:238
 #: ui/templates/ui/probeviewer/main.html:131
 msgid "Odometer"
-msgstr ""
+msgstr "オドメーター（積算距離計）"
 
 #: ui/templates/ui/car_detail.html:239
 msgid "Navi version"
-msgstr ""
+msgstr "ナビのバージョン"
 
 #: ui/templates/ui/car_detail.html:240
 msgid "Map version"
-msgstr ""
+msgstr "地図のバージョン"
 
 #: ui/templates/ui/car_detail.html:241
 msgid "TCU version (from navi)"
-msgstr ""
+msgstr "TCUバージョン（ナビから取得）"
 
 #: ui/templates/ui/car_detail.html:242
 msgid "TCU version (from TCU)"
-msgstr ""
+msgstr "TCUバージョン（TCUから取得）"
 
 #: ui/templates/ui/car_detail.html:243 ui/templates/ui/car_detail.html:244
 #: ui/templates/ui/car_detail.html:245 ui/templates/ui/car_detail.html:246
 msgid "Vehicle Code"
-msgstr ""
+msgstr "車両コード"
 
 #: ui/templates/ui/car_detail.html:250
 msgid "Last Connection"
-msgstr ""
+msgstr "最終接続"
 
 #: ui/templates/ui/car_detail.html:256 ui/templates/ui/car_detail.html:397
 #: ui/templates/ui/car_list.html:33
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 #: ui/templates/ui/car_detail.html:265
 msgid "Mon"
-msgstr ""
+msgstr "月"
 
 #: ui/templates/ui/car_detail.html:268
 msgid "Tue"
-msgstr ""
+msgstr "火"
 
 #: ui/templates/ui/car_detail.html:271
 msgid "Wed"
-msgstr ""
+msgstr "水"
 
 #: ui/templates/ui/car_detail.html:274
 msgid "Thu"
-msgstr ""
+msgstr "木"
 
 #: ui/templates/ui/car_detail.html:277
 msgid "Fri"
-msgstr ""
+msgstr "金"
 
 #: ui/templates/ui/car_detail.html:280
 msgid "Sat"
-msgstr ""
+msgstr "土"
 
 #: ui/templates/ui/car_detail.html:283
 msgid "Sun"
-msgstr ""
+msgstr "日"
 
 #: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "Last run"
-msgstr ""
+msgstr "前回の実行"
 
 #: ui/templates/ui/car_detail.html:286 ui/templates/ui/car_detail.html:2806
 msgid "result"
-msgstr ""
+msgstr "結果"
 
 #: ui/templates/ui/car_detail.html:292 ui/templates/ui/car_detail.html:407
 #: ui/templates/ui/car_detail.html:1867 ui/templates/ui/car_detail.html:2813
 #: ui/templates/ui/shared_access_list.html:71
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 #: ui/templates/ui/car_detail.html:298 ui/templates/ui/car_detail.html:413
 #: ui/templates/ui/car_detail.html:1872 ui/templates/ui/car_detail.html:2818
 #: ui/templates/ui/shared_access_confirm_delete.html:18
 #: ui/templates/ui/shared_access_list.html:69
 msgid "Delete"
-msgstr ""
+msgstr "削除"
 
 #: ui/templates/ui/car_detail.html:304 ui/templates/ui/car_detail.html:2760
 msgid "No timers added"
-msgstr ""
+msgstr "タイマーは登録されていません"
 
 #: ui/templates/ui/car_detail.html:308
 msgid "Note: Times are shown in local local timezone"
-msgstr ""
+msgstr "注：時刻は現地のタイムゾーンで表示しています"
 
 #: ui/templates/ui/car_detail.html:320
 msgid "PPP Dial Code"
-msgstr ""
+msgstr "PPPダイヤルコード"
 
 #: ui/templates/ui/car_detail.html:326
 msgid "Server"
-msgstr ""
+msgstr "サーバー"
 
 #: ui/templates/ui/car_detail.html:327
 msgid "Proxy"
-msgstr ""
+msgstr "プロキシ"
 
 #: ui/templates/ui/car_detail.html:328
 msgid "Connection Type"
-msgstr ""
+msgstr "接続タイプ"
 
 #: ui/templates/ui/car_detail.html:337
 msgid "Car on"
-msgstr ""
+msgstr "車両の電源"
 
 #: ui/templates/ui/car_detail.html:337 ui/templates/ui/car_detail.html:341
 #: ui/templates/ui/car_detail.html:351 ui/templates/ui/car_detail.html:352
@@ -2267,148 +2296,148 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:358 ui/templates/ui/car_detail.html:359
 #: ui/templates/ui/car_detail.html:385
 msgid "Yes,No"
-msgstr ""
+msgstr "はい,いいえ"
 
 #: ui/templates/ui/car_detail.html:338
 msgid "Gear"
-msgstr ""
+msgstr "シフトポジション"
 
 #: ui/templates/ui/car_detail.html:341
 msgid "6kW OBC exists"
-msgstr ""
+msgstr "6kW車載充電器の有無"
 
 #: ui/templates/ui/car_detail.html:343
 msgid "Charge bars"
-msgstr ""
+msgstr "バッテリー残量計のセグメント数"
 
 #: ui/templates/ui/car_detail.html:344
 #: ui/templates/ui/probeviewer/trip.html:237
 msgid "Capacity bars"
-msgstr ""
+msgstr "バッテリー容量計のセグメント数"
 
 #: ui/templates/ui/car_detail.html:345
 msgid "Display"
-msgstr ""
+msgstr "表示値"
 
 #: ui/templates/ui/car_detail.html:347
 msgid "State of Health"
-msgstr ""
+msgstr "バッテリー健全度（SOH）"
 
 #: ui/templates/ui/car_detail.html:348
 msgid "Remaining kWh"
-msgstr ""
+msgstr "残り電力量（kWh）"
 
 #: ui/templates/ui/car_detail.html:351
 msgid "Plugged in"
-msgstr ""
+msgstr "充電ケーブル接続"
 
 #: ui/templates/ui/car_detail.html:352
 msgid "Power Available"
-msgstr ""
+msgstr "電力供給"
 
 #: ui/templates/ui/car_detail.html:354
 msgid "Quick-charging"
-msgstr ""
+msgstr "急速充電中"
 
 #: ui/templates/ui/car_detail.html:355
 msgid "Preconditioning (A/C)"
-msgstr ""
+msgstr "乗る前エアコン"
 
 #: ui/templates/ui/car_detail.html:356
 msgid "GIDs remaining"
-msgstr ""
+msgstr "残りGID"
 
 #: ui/templates/ui/car_detail.html:357
 msgid "Battery heater exists"
-msgstr ""
+msgstr "バッテリーヒーターの有無"
 
 #: ui/templates/ui/car_detail.html:359
 msgid "Battery Lease Contract's Charging Block Active"
-msgstr ""
+msgstr "バッテリーリース契約の充電停止が作動中"
 
 #: ui/templates/ui/car_detail.html:360
 msgid "Cabin Temperature"
-msgstr ""
+msgstr "室内温度"
 
 #: ui/templates/ui/car_detail.html:361
 msgid "Counter"
-msgstr ""
+msgstr "カウンター"
 
 #: ui/templates/ui/car_detail.html:370
 msgid "Send location to car"
-msgstr ""
+msgstr "車両に目的地を送信"
 
 #: ui/templates/ui/car_detail.html:372 ui/templates/ui/car_detail.html:430
 #: ui/templates/ui/car_detail.html:439 ui/templates/ui/car_detail.html:2112
 msgid "Search for locations or enter google/apple maps link"
-msgstr ""
+msgstr "場所を検索するか、Googleマップ／Appleマップのリンクを入力"
 
 #: ui/templates/ui/car_detail.html:376 ui/templates/ui/car_detail.html:1520
 msgid "Last shared location"
-msgstr ""
+msgstr "最後に共有した場所"
 
 #: ui/templates/ui/car_detail.html:378 ui/templates/ui/car_detail.html:1522
 msgid "No past shared location"
-msgstr ""
+msgstr "共有した場所の履歴はありません"
 
 #: ui/templates/ui/car_detail.html:381
 #: ui/templates/ui/ficosa/configuration.html:27
 msgid "Send"
-msgstr ""
+msgstr "送信"
 
 #: ui/templates/ui/car_detail.html:385
 msgid "At Home"
-msgstr ""
+msgstr "自宅"
 
 #: ui/templates/ui/car_detail.html:386
 msgid "Coordinates"
-msgstr ""
+msgstr "座標"
 
 #: ui/templates/ui/car_detail.html:389
 msgid "Copy coordinates"
-msgstr ""
+msgstr "座標をコピー"
 
 #: ui/templates/ui/car_detail.html:390
 msgid "Walk to car in Google Maps"
-msgstr ""
+msgstr "Googleマップで車まで歩く"
 
 #: ui/templates/ui/car_detail.html:397
 msgid "Route plans"
-msgstr ""
+msgstr "ルートプラン"
 
 #: ui/templates/ui/car_detail.html:419 ui/templates/ui/car_detail.html:1850
 msgid "No route plans added"
-msgstr ""
+msgstr "ルートプランは登録されていません"
 
 #: ui/templates/ui/car_detail.html:424
 msgid "Add/Edit a route plan"
-msgstr ""
+msgstr "ルートプランの追加・編集"
 
 #: ui/templates/ui/car_detail.html:426
 msgid "Name of the plan"
-msgstr ""
+msgstr "プラン名"
 
 #: ui/templates/ui/car_detail.html:429 ui/templates/ui/car_detail.html:731
 msgid "Starting point"
-msgstr ""
+msgstr "出発地"
 
 #: ui/templates/ui/car_detail.html:436
 msgid "Add waypoint"
-msgstr ""
+msgstr "経由地を追加"
 
 #: ui/templates/ui/car_detail.html:438 ui/templates/ui/car_detail.html:732
 msgid "Destination point"
-msgstr ""
+msgstr "目的地"
 
 #: ui/templates/ui/car_detail.html:443
 #: ui/templates/ui/shared_access_confirm_delete.html:21
 #: ui/templates/ui/shared_access_form.html:37
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 #: ui/templates/ui/car_detail.html:453
 msgid "Favorite channels"
-msgstr ""
+msgstr "お気に入りチャンネル"
 
 #: ui/templates/ui/car_detail.html:462 ui/templates/ui/car_detail.html:463
 #: ui/templates/ui/car_detail.html:464 ui/templates/ui/car_detail.html:465
@@ -2419,11 +2448,11 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:476 ui/templates/ui/car_detail.html:477
 #: ui/templates/ui/car_detail.html:478 ui/templates/ui/car_detail.html:2338
 msgid "No selected channel"
-msgstr ""
+msgstr "チャンネルが選択されていません"
 
 #: ui/templates/ui/car_detail.html:484
 msgid "Custom channels"
-msgstr ""
+msgstr "カスタムチャンネル"
 
 #: ui/templates/ui/car_detail.html:492 ui/templates/ui/car_detail.html:493
 #: ui/templates/ui/car_detail.html:494 ui/templates/ui/car_detail.html:495
@@ -2435,31 +2464,31 @@ msgstr ""
 #: ui/templates/ui/car_detail.html:508 ui/templates/ui/car_detail.html:509
 #: ui/templates/ui/car_detail.html:2414
 msgid "No content"
-msgstr ""
+msgstr "コンテンツがありません"
 
 #: ui/templates/ui/car_detail.html:522
 msgid "Type"
-msgstr ""
+msgstr "種類"
 
 #: ui/templates/ui/car_detail.html:523
 msgid "Timestamp"
-msgstr ""
+msgstr "日時"
 
 #: ui/templates/ui/car_detail.html:524
 msgid "Additional Data"
-msgstr ""
+msgstr "追加データ"
 
 #: ui/templates/ui/car_detail.html:548
 msgid "Car Identification"
-msgstr ""
+msgstr "車両の識別情報"
 
 #: ui/templates/ui/car_detail.html:571
 msgid "Leave empty to use default key"
-msgstr ""
+msgstr "空欄の場合はデフォルトのキーを使用します"
 
 #: ui/templates/ui/car_detail.html:579
 msgid "Skip authentication from TCU"
-msgstr ""
+msgstr "TCUからの認証を省略"
 
 #: ui/templates/ui/car_detail.html:580
 msgid ""
@@ -2467,18 +2496,21 @@ msgid ""
 "not saved due to an error. In this case, check this box to skip the "
 "authentication"
 msgstr ""
+"AZE0（2013年）以降のリーフでは、不具合により、ナビに入力したユーザー名と"
+"パスワードが保存されません。その場合は、このチェックボックスをオンにして認証"
+"を省略してください"
 
 #: ui/templates/ui/car_detail.html:588
 msgid "Battery & vehicle"
-msgstr ""
+msgstr "バッテリーと車両"
 
 #: ui/templates/ui/car_detail.html:593
 msgid "Car color"
-msgstr ""
+msgstr "車体色"
 
 #: ui/templates/ui/car_detail.html:601
 msgid "Maximum GIDs value"
-msgstr ""
+msgstr "GIDの最大値"
 
 #: ui/templates/ui/car_detail.html:603
 #, python-format
@@ -2487,6 +2519,9 @@ msgid ""
 "For cars with swapped/replaced battery, please enter maximum amount of GIDS "
 "when battery is new (SoH 100%%)."
 msgstr ""
+"オープンカーウイングスはバッテリー容量を自動判別して、この欄を入力します。"
+"バッテリーを交換・載せ替えた車両では、バッテリーが新品のとき（SOH 100%%）の"
+"GIDの最大値を入力してください。"
 
 #: ui/templates/ui/car_detail.html:609
 msgid ""
@@ -2495,169 +2530,175 @@ msgid ""
 "enabling this option, 'display' percentage value will be calculated, it may "
 "be inaccurate."
 msgstr ""
+"AZE0型（2013年より後）の車両では、バッテリー残量をパーセントで確認できます。"
+"ZE0型にはこの機能がありません。このオプションを有効にすると「表示値」の"
+"パーセントを計算して表示しますが、正確でない場合があります。"
 
 #: ui/templates/ui/car_detail.html:617
 msgid "Refresh intervals"
-msgstr ""
+msgstr "更新間隔"
 
 #: ui/templates/ui/car_detail.html:622
 msgid "Periodic data refresh interval"
-msgstr ""
+msgstr "定期データ更新の間隔"
 
 #: ui/templates/ui/car_detail.html:630
 msgid "Periodic data refresh interval (while driving or charging)"
-msgstr ""
+msgstr "定期データ更新の間隔（走行中・充電中）"
 
 #: ui/templates/ui/car_detail.html:642 ui/templates/ui/setup/step4.html:29
 msgid "SMS provider"
-msgstr ""
+msgstr "SMSプロバイダー"
 
 #: ui/templates/ui/car_detail.html:680
 msgid "3rd-party services"
-msgstr ""
+msgstr "外部サービス"
 
 #: ui/templates/ui/car_detail.html:686
 msgid "Leave this value empty to disable ABRP integration."
-msgstr ""
+msgstr "ABRP連携を無効にする場合は、空欄にしてください。"
 
 #: ui/templates/ui/car_detail.html:687
 msgid ""
 "Data from OpenCARWINGS will be sent to ABRP. ABRP User Token can be found in "
 "ABRP APP, Live Data > Edit connections > Custom connection."
 msgstr ""
+"オープンカーウイングスのデータがABRPに送信されます。ABRPユーザートークンは、"
+"ABRPアプリの Live Data > Edit connections > Custom connection で確認できます"
+"。"
 
 #: ui/templates/ui/car_detail.html:695
 msgid "Transfer ownership"
-msgstr ""
+msgstr "所有権の移譲"
 
 #: ui/templates/ui/car_detail.html:700
 #, python-format
 msgid "A transfer link for %(email)s is waiting to be used."
-msgstr ""
+msgstr "%(email)s 宛ての移譲リンクが未使用です。"
 
 #: ui/templates/ui/car_detail.html:702
 msgid "Send the new owner a link that moves the car to their account."
-msgstr ""
+msgstr "車両を新しい所有者のアカウントに移すためのリンクを送ります。"
 
 #: ui/templates/ui/car_detail.html:704
 msgid "Manage transfer"
-msgstr ""
+msgstr "移譲を管理"
 
 #: ui/templates/ui/car_detail.html:704
 msgid "Transfer this car"
-msgstr ""
+msgstr "この車両を移譲"
 
 #: ui/templates/ui/car_detail.html:711
 msgid "Remove car"
-msgstr ""
+msgstr "車両を削除"
 
 #: ui/templates/ui/car_detail.html:730
 msgid "Set car location as"
-msgstr ""
+msgstr "車両の位置の登録先："
 
 #: ui/templates/ui/car_detail.html:749
 msgid "Select data channel"
-msgstr ""
+msgstr "データチャンネルを選択"
 
 #: ui/templates/ui/car_detail.html:784
 msgid "Edit data channel"
-msgstr ""
+msgstr "データチャンネルを編集"
 
 #: ui/templates/ui/car_detail.html:785
 msgid "Channel name"
-msgstr ""
+msgstr "チャンネル名"
 
 #: ui/templates/ui/car_detail.html:789
 msgid "Channel icon"
-msgstr ""
+msgstr "チャンネルのアイコン"
 
 #: ui/templates/ui/car_detail.html:800
 msgid "Data URL"
-msgstr ""
+msgstr "データURL"
 
 #: ui/templates/ui/car_detail.html:802
 msgid "Data URL format and documentation"
-msgstr ""
+msgstr "データURLの形式とドキュメント"
 
 #: ui/templates/ui/car_detail.html:806
 msgid "Allow sending current vehicle location"
-msgstr ""
+msgstr "車両の現在地の送信を許可"
 
 #: ui/templates/ui/car_detail.html:828 ui/templates/ui/car_detail.html:2517
 msgid "Edit timer"
-msgstr ""
+msgstr "タイマーを編集"
 
 #: ui/templates/ui/car_detail.html:829
 msgid "Timer name"
-msgstr ""
+msgstr "タイマー名"
 
 #: ui/templates/ui/car_detail.html:834
 msgid "Enabled"
-msgstr ""
+msgstr "有効"
 
 #: ui/templates/ui/car_detail.html:837
 msgid "Select time"
-msgstr ""
+msgstr "時刻を選択"
 
 #: ui/templates/ui/car_detail.html:847
 msgid "Command"
-msgstr ""
+msgstr "コマンド"
 
 #: ui/templates/ui/car_detail.html:857
 msgid "One-time"
-msgstr ""
+msgstr "1回のみ"
 
 #: ui/templates/ui/car_detail.html:860
 msgid "Repeating"
-msgstr ""
+msgstr "繰り返し"
 
 #: ui/templates/ui/car_detail.html:872
 msgid "Select date"
-msgstr ""
+msgstr "日付を選択"
 
 #: ui/templates/ui/car_detail.html:878
 msgid "Monday"
-msgstr ""
+msgstr "月曜日"
 
 #: ui/templates/ui/car_detail.html:882
 msgid "Tuesday"
-msgstr ""
+msgstr "火曜日"
 
 #: ui/templates/ui/car_detail.html:886
 msgid "Wednesday"
-msgstr ""
+msgstr "水曜日"
 
 #: ui/templates/ui/car_detail.html:890
 msgid "Thursday"
-msgstr ""
+msgstr "木曜日"
 
 #: ui/templates/ui/car_detail.html:894
 msgid "Friday"
-msgstr ""
+msgstr "金曜日"
 
 #: ui/templates/ui/car_detail.html:898
 msgid "Saturday"
-msgstr ""
+msgstr "土曜日"
 
 #: ui/templates/ui/car_detail.html:902
 msgid "Sunday"
-msgstr ""
+msgstr "日曜日"
 
 #: ui/templates/ui/car_detail.html:919
 msgid "Select a location for this point before saving."
-msgstr ""
+msgstr "保存する前に、この地点の場所を選択してください。"
 
 #: ui/templates/ui/car_detail.html:922
 msgid "Coordinates copied."
-msgstr ""
+msgstr "座標をコピーしました。"
 
 #: ui/templates/ui/car_detail.html:923
 msgid "Could not copy coordinates. Select and copy them manually."
-msgstr ""
+msgstr "座標をコピーできませんでした。選択して手動でコピーしてください。"
 
 #: ui/templates/ui/car_detail.html:941
 msgid "SMS from your device"
-msgstr ""
+msgstr "お使いの端末からSMSを送信"
 
 #: ui/templates/ui/car_detail.html:1331 ui/templates/ui/car_detail.html:1333
 #: ui/templates/ui/car_detail.html:1338 ui/templates/ui/car_detail.html:1339
@@ -2666,15 +2707,15 @@ msgstr ""
 #: ui/templates/ui/ficosa/configuration.html:331
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "Error sending command"
-msgstr ""
+msgstr "コマンドの送信中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:1405
 msgid "Plugged In"
-msgstr ""
+msgstr "接続中"
 
 #: ui/templates/ui/car_detail.html:1405
 msgid "Unplugged"
-msgstr ""
+msgstr "未接続"
 
 #: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
 #: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
@@ -2685,7 +2726,7 @@ msgstr ""
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "Yes"
-msgstr ""
+msgstr "はい"
 
 #: ui/templates/ui/car_detail.html:1461 ui/templates/ui/car_detail.html:1462
 #: ui/templates/ui/car_detail.html:1463 ui/templates/ui/car_detail.html:1464
@@ -2696,154 +2737,154 @@ msgstr ""
 #: ui/templates/ui/ficosa/veh_health.html:134
 #: ui/templates/ui/ficosa/veh_health.html:136
 msgid "No"
-msgstr ""
+msgstr "いいえ"
 
 #: ui/templates/ui/car_detail.html:1626 ui/templates/ui/car_detail.html:1634
 #: ui/templates/ui/car_detail.html:1635
 msgid "Error sending location to car"
-msgstr ""
+msgstr "車両への目的地の送信中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:1628
 msgid "Location sent!"
-msgstr ""
+msgstr "目的地を送信しました！"
 
 #: ui/templates/ui/car_detail.html:1684 ui/templates/ui/car_detail.html:1747
 #: ui/templates/ui/car_detail.html:2151
 msgid "No address"
-msgstr ""
+msgstr "住所なし"
 
 #: ui/templates/ui/car_detail.html:1694 ui/templates/ui/car_detail.html:2030
 msgid "Could not get location from map link"
-msgstr ""
+msgstr "地図のリンクから場所を取得できませんでした"
 
 #: ui/templates/ui/car_detail.html:1700 ui/templates/ui/car_detail.html:1772
 #: ui/templates/ui/car_detail.html:2036 ui/templates/ui/car_detail.html:2088
 msgid "Error searching locations"
-msgstr ""
+msgstr "場所の検索中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:1766 ui/templates/ui/car_detail.html:2082
 msgid "Search did not find any locations"
-msgstr ""
+msgstr "検索結果が見つかりませんでした"
 
 #: ui/templates/ui/car_detail.html:1792
 msgid "Connection established!"
-msgstr ""
+msgstr "接続しました！"
 
 #: ui/templates/ui/car_detail.html:1797
 msgid "Reconnecting..."
-msgstr ""
+msgstr "再接続中..."
 
 #: ui/templates/ui/car_detail.html:1806
 msgid "Shared Access Updated"
-msgstr ""
+msgstr "共有アクセスが更新されました"
 
 #: ui/templates/ui/car_detail.html:1806
 msgid "Please refresh the page"
-msgstr ""
+msgstr "ページを再読み込みしてください"
 
 #: ui/templates/ui/car_detail.html:2096
 msgid "Cannot add a new waypoint"
-msgstr ""
+msgstr "経由地をこれ以上追加できません"
 
 #: ui/templates/ui/car_detail.html:2096
 msgid "Maximum number of waypoints reached"
-msgstr ""
+msgstr "経由地の数が上限に達しました"
 
 #: ui/templates/ui/car_detail.html:2129
 msgid "Waypoint"
-msgstr ""
+msgstr "経由地"
 
 #: ui/templates/ui/car_detail.html:2195 ui/templates/ui/car_detail.html:2204
 #: ui/templates/ui/car_detail.html:2205
 msgid "Error saving the route plan"
-msgstr ""
+msgstr "ルートプランの保存中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:2197
 msgid "Route plan saved!"
-msgstr ""
+msgstr "ルートプランを保存しました！"
 
 #: ui/templates/ui/car_detail.html:2233
 msgid "Cannot add new route plan"
-msgstr ""
+msgstr "ルートプランを新規追加できません"
 
 #: ui/templates/ui/car_detail.html:2233
 msgid "You have too many route plans, please delete one and try again."
-msgstr ""
+msgstr "ルートプランが多すぎます。1つ削除してから再度お試しください。"
 
 #: ui/templates/ui/car_detail.html:2303
 msgid "Are you sure you want to delete this route plan?"
-msgstr ""
+msgstr "このルートプランを削除してもよろしいですか？"
 
 #: ui/templates/ui/car_detail.html:2316 ui/templates/ui/car_detail.html:2323
 #: ui/templates/ui/car_detail.html:2324
 msgid "Error deleting the route plan"
-msgstr ""
+msgstr "ルートプランの削除中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:2318
 msgid "Route plan removed!"
-msgstr ""
+msgstr "ルートプランを削除しました！"
 
 #: ui/templates/ui/car_detail.html:2482 ui/templates/ui/car_detail.html:2490
 #: ui/templates/ui/car_detail.html:2491
 msgid "Error saving CARWINGS settings"
-msgstr ""
+msgstr "カーウイングス設定の保存中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:2484
 msgid "CARWINGS settings saved!"
-msgstr ""
+msgstr "カーウイングス設定を保存しました！"
 
 #: ui/templates/ui/car_detail.html:2497
 msgid "Add timer"
-msgstr ""
+msgstr "タイマーを追加"
 
 #: ui/templates/ui/car_detail.html:2647 ui/templates/ui/car_detail.html:2650
 msgid "Missing field"
-msgstr ""
+msgstr "未入力の項目があります"
 
 #: ui/templates/ui/car_detail.html:2647
 msgid "Please enter valid date for the timer"
-msgstr ""
+msgstr "タイマーの日付を正しく入力してください"
 
 #: ui/templates/ui/car_detail.html:2650
 msgid "Please select at least one weekday"
-msgstr ""
+msgstr "曜日を1つ以上選択してください"
 
 #: ui/templates/ui/car_detail.html:2671 ui/templates/ui/car_detail.html:2679
 #: ui/templates/ui/car_detail.html:2680 ui/templates/ui/car_detail.html:2702
 #: ui/templates/ui/car_detail.html:2711 ui/templates/ui/car_detail.html:2712
 msgid "Error saving the timer"
-msgstr ""
+msgstr "タイマーの保存中にエラーが発生しました"
 
 #: ui/templates/ui/car_detail.html:2673 ui/templates/ui/car_detail.html:2704
 msgid "Timer saved!"
-msgstr ""
+msgstr "タイマーを保存しました！"
 
 #: ui/templates/ui/car_detail.html:2719
 msgid "Are you sure you want to delete this timer?"
-msgstr ""
+msgstr "このタイマーを削除してもよろしいですか？"
 
 #: ui/templates/ui/car_detail.html:2728
 msgid "Timer removed!"
-msgstr ""
+msgstr "タイマーを削除しました！"
 
 #: ui/templates/ui/car_detail.html:2731 ui/templates/ui/car_detail.html:2733
 #: ui/templates/ui/car_detail.html:2738 ui/templates/ui/car_detail.html:2739
 msgid "Error deleting the timer"
-msgstr ""
+msgstr "タイマーの削除中にエラーが発生しました"
 
 #: ui/templates/ui/car_list.html:5 ui/templates/ui/car_list.html:33
 msgid "My cars"
-msgstr ""
+msgstr "マイカー"
 
 #: ui/templates/ui/car_list.html:71
 msgid "No cars added."
-msgstr ""
+msgstr "車両が登録されていません。"
 
 #: ui/templates/ui/car_transfer.html:4 ui/templates/ui/car_transfer.html:8
 #: ui/templates/ui/car_transfer_create.html:5
 #: ui/templates/ui/car_transfer_create.html:9
 msgid "Transfer Ownership"
-msgstr ""
+msgstr "所有権の移譲"
 
 #: ui/templates/ui/car_transfer.html:31
 #, python-format
@@ -2851,34 +2892,40 @@ msgid ""
 "<strong>%(from)s</strong> is transferring this car to you. Press Transfer to "
 "become its owner."
 msgstr ""
+"<strong>%(from)s</strong> さんがこの車両をあなたに移譲しようとしています。「"
+"移譲」を押すと、あなたが所有者になります。"
 
 #: ui/templates/ui/car_transfer.html:40
 #: ui/templates/ui/car_transfer_create.html:38
 #: ui/templates/ui/shared_access_grant.html:40
 msgid "VIN"
-msgstr ""
+msgstr "VIN"
 
 #: ui/templates/ui/car_transfer.html:45
 msgid ""
 "The previous owner's alerts, trips, charges, vehicle data, saved locations, "
 "routes and timers stay on the car."
 msgstr ""
+"前の所有者の通知、走行記録、充電記録、車両データ、保存済みの場所、ルート、"
+"タイマーは車両に残ります。"
 
 #: ui/templates/ui/car_transfer.html:47
 msgid ""
 "The previous owner's alerts, trips, charges, vehicle data, saved locations, "
 "routes and timers will be deleted."
 msgstr ""
+"前の所有者の通知、走行記録、充電記録、車両データ、保存済みの場所、ルート、"
+"タイマーは削除されます。"
 
 #: ui/templates/ui/car_transfer.html:49
 #: ui/templates/ui/car_transfer_create.html:56
 #, python-format
 msgid "This link expires on %(expires)s."
-msgstr ""
+msgstr "このリンクの有効期限は %(expires)s です。"
 
 #: ui/templates/ui/car_transfer.html:54
 msgid "Transfer"
-msgstr ""
+msgstr "移譲"
 
 #: ui/templates/ui/car_transfer_create.html:44
 #, python-format
@@ -2886,39 +2933,45 @@ msgid ""
 "This car has a transfer link for <strong>%(email)s</strong>. The car becomes "
 "theirs when they open the link and press Transfer."
 msgstr ""
+"この車両には <strong>%(email)s</strong> 宛ての移譲リンクがあります。相手が"
+"リンクを開いて「移譲」を押すと、車両は相手のものになります。"
 
 #: ui/templates/ui/car_transfer_create.html:45
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 #: ui/templates/ui/car_transfer_create.html:48
 #: ui/templates/ui/shared_access_list.html:90
 msgid "Copy"
-msgstr ""
+msgstr "コピー"
 
 #: ui/templates/ui/car_transfer_create.html:52
 msgid ""
 "Your alerts, trips, charges, vehicle data, saved locations, routes and "
 "timers stay on the car."
 msgstr ""
+"あなたの通知、走行記録、充電記録、車両データ、保存済みの場所、ルート、"
+"タイマーは車両に残ります。"
 
 #: ui/templates/ui/car_transfer_create.html:54
 msgid ""
 "Your alerts, trips, charges, vehicle data, saved locations, routes and "
 "timers will be deleted when the car is transferred."
 msgstr ""
+"あなたの通知、走行記録、充電記録、車両データ、保存済みの場所、ルート、"
+"タイマーは、車両の移譲時に削除されます。"
 
 #: ui/templates/ui/car_transfer_create.html:60
 msgid "Cancel transfer"
-msgstr ""
+msgstr "移譲をキャンセル"
 
 #: ui/templates/ui/car_transfer_create.html:63
 msgid "Send a new link"
-msgstr ""
+msgstr "新しいリンクを送信"
 
 #: ui/templates/ui/car_transfer_create.html:64
 msgid "A new link replaces the one above."
-msgstr ""
+msgstr "新しいリンクを発行すると、上記のリンクは置き換えられます。"
 
 #: ui/templates/ui/car_transfer_create.html:66
 msgid ""
@@ -2926,46 +2979,51 @@ msgid ""
 "their account when they open it and press Transfer. Until then, the car "
 "stays yours."
 msgstr ""
+"新しい所有者のメールアドレスを入力してください。相手にリンクが届き、相手が"
+"リンクを開いて「移譲」を押すと、車両が相手のアカウントに移ります。それまでは"
+"、車両はあなたのものです。"
 
 #: ui/templates/ui/car_transfer_create.html:72
 msgid "Create transfer link"
-msgstr ""
+msgstr "移譲リンクを作成"
 
 #: ui/templates/ui/car_transfer_create.html:73
 msgid "Back to car"
-msgstr ""
+msgstr "車両に戻る"
 
 #: ui/templates/ui/change_carwings_password.html:5
 #: ui/templates/ui/change_carwings_password.html:9
 msgid "Change CARWINGS password"
-msgstr ""
+msgstr "カーウイングスパスワードの変更"
 
 #: ui/templates/ui/change_carwings_password.html:10
 msgid ""
 "This password is used for authentication between your cars and this server."
-msgstr ""
+msgstr "このパスワードは、お車とこのサーバーの間の認証に使用します。"
 
 #: ui/templates/ui/change_carwings_password.html:10
 msgid ""
 "Please keep in mind, that connection may be disturbed until you save your "
 "new password in the car."
 msgstr ""
+"新しいパスワードを車両側に保存するまで、接続できなくなる場合がありますのでご"
+"注意ください。"
 
 #: ui/templates/ui/change_carwings_password.html:36
 #: ui/templates/ui/change_command_pin.html:36
 #: ui/templates/ui/change_password.html:36
 msgid "Change Password"
-msgstr ""
+msgstr "パスワードを変更"
 
 #: ui/templates/ui/change_command_pin.html:5
 #: ui/templates/ui/change_command_pin.html:9
 msgid "Change Command Pin"
-msgstr ""
+msgstr "コマンドPINの変更"
 
 #: ui/templates/ui/change_command_pin.html:5
 #: ui/templates/ui/change_command_pin.html:9
 msgid "Set Command Pin"
-msgstr ""
+msgstr "コマンドPINの設定"
 
 #: ui/templates/ui/change_command_pin.html:10
 #: ui/templates/ui/snippets/security.html:16
@@ -2973,6 +3031,8 @@ msgid ""
 "This PIN-Code is used for sensitive vehicle commands, like door locking, "
 "find my car, etc."
 msgstr ""
+"このPINコードは、ドアの施錠や車両の位置確認など、重要な車両コマンドに使用しま"
+"す。"
 
 #: ui/templates/ui/change_password.html:5
 #: ui/templates/ui/change_password.html:10
@@ -2980,46 +3040,48 @@ msgstr ""
 #: ui/templates/ui/reset_password_confirm.html:9
 #: ui/templates/ui/reset_password_confirm.html:61
 msgid "Change password"
-msgstr ""
+msgstr "パスワードを変更"
 
 #: ui/templates/ui/enroll_2fa.html:11
 msgid "Enable Two-Factor Authentication"
-msgstr ""
+msgstr "二要素認証を有効にする"
 
 #: ui/templates/ui/enroll_2fa.html:12
 msgid ""
 "Scan the QR code below with your authenticator app, then enter the code it "
 "generates to confirm."
 msgstr ""
+"認証アプリで下のQRコードを読み取り、表示されたコードを入力して確認してくださ"
+"い。"
 
 #: ui/templates/ui/enroll_2fa.html:25
 msgid "QR code for authenticator app"
-msgstr ""
+msgstr "認証アプリ用のQRコード"
 
 #: ui/templates/ui/enroll_2fa.html:29
 msgid "Can't scan? Enter this key manually:"
-msgstr ""
+msgstr "読み取れない場合は、次のキーを手動で入力してください："
 
 #: ui/templates/ui/enroll_2fa.html:31
 msgid "Re-generate key"
-msgstr ""
+msgstr "キーを再生成"
 
 #: ui/templates/ui/enroll_2fa.html:38 ui/templates/ui/reverify_otp.html:30
 #: ui/templates/ui/signin_otp.html:11
 msgid "Enter the 6-digit code"
-msgstr ""
+msgstr "6桁のコードを入力"
 
 #: ui/templates/ui/enroll_2fa.html:56
 msgid "Verify & Enable"
-msgstr ""
+msgstr "確認して有効にする"
 
 #: ui/templates/ui/enroll_2fa_re.html:5
 msgid "Save Your Recovery Code"
-msgstr ""
+msgstr "リカバリーコードを保存してください"
 
 #: ui/templates/ui/enroll_2fa_re.html:11
 msgid "2FA Enabled"
-msgstr ""
+msgstr "2FAを有効にしました"
 
 #: ui/templates/ui/enroll_2fa_re.html:13
 msgid ""
@@ -3027,499 +3089,510 @@ msgid ""
 "authenticator app, it's the only way to get back into your account. It will "
 "not be shown again."
 msgstr ""
+"このリカバリーコードは安全な場所に保管してください。認証アプリが使えなくなっ"
+"た場合、アカウントに再びアクセスする唯一の手段です。このコードは二度と表示さ"
+"れません。"
 
 #: ui/templates/ui/enroll_2fa_re.html:21
 msgid "I have saved my recovery code"
-msgstr ""
+msgstr "リカバリーコードを保存しました"
 
 #: ui/templates/ui/ficosa/configuration.html:11
 msgid "Select a menu to get started"
-msgstr ""
+msgstr "メニューを選択してください"
 
 #: ui/templates/ui/ficosa/configuration.html:26
 msgid "Request current configuration"
-msgstr ""
+msgstr "現在の設定を取得"
 
 #: ui/templates/ui/ficosa/configuration.html:40
 msgid "Modify value"
-msgstr ""
+msgstr "値を変更"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Unmodified"
-msgstr ""
+msgstr "未変更"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Deactivate"
-msgstr ""
+msgstr "無効化"
 
 #: ui/templates/ui/ficosa/configuration.html:82
 msgid "Activate"
-msgstr ""
+msgstr "有効化"
 
 #: ui/templates/ui/ficosa/configuration.html:197
 #: ui/templates/ui/ficosa/configuration.html:224
 #: ui/templates/ui/ficosa/configuration.html:361
 msgid "Last value:"
-msgstr ""
+msgstr "直近の値："
 
 #: ui/templates/ui/ficosa/configuration.html:278
 #: ui/templates/ui/ficosa/configuration.html:294
 #: ui/templates/ui/ficosa/configuration.html:297
 msgid "is more than"
-msgstr ""
+msgstr "の文字数が上限を超えています。上限："
 
 #: ui/templates/ui/ficosa/configuration.html:281
 #: ui/templates/ui/ficosa/configuration.html:300
 msgid "is less than"
-msgstr ""
+msgstr "の文字数が不足しています。最小："
 
 #: ui/templates/ui/ficosa/configuration.html:294
 #: ui/templates/ui/ficosa/configuration.html:297
 #: ui/templates/ui/ficosa/configuration.html:300
 msgid "character(s)"
-msgstr ""
+msgstr "文字"
 
 #: ui/templates/ui/ficosa/configuration.html:303
 msgid "value only accepts following characters:"
-msgstr ""
+msgstr "に使用できる文字は次のとおりです："
 
 #: ui/templates/ui/ficosa/configuration.html:306
 msgid "value only accepts following characters"
-msgstr ""
+msgstr "に使用できる文字は次のとおりです"
 
 #: ui/templates/ui/ficosa/configuration.html:314
 msgid "value is out of range"
-msgstr ""
+msgstr "の値が範囲外です"
 
 #: ui/templates/ui/ficosa/configuration.html:323
 msgid " has invalid choice"
-msgstr ""
+msgstr " の選択肢が無効です"
 
 #: ui/templates/ui/ficosa/configuration.html:335
 msgid "No changes to send!"
-msgstr ""
+msgstr "送信する変更がありません！"
 
 #: ui/templates/ui/ficosa/veh_health.html:6
 msgid "Vehicle Health"
-msgstr ""
+msgstr "車両コンディション"
 
 #: ui/templates/ui/ficosa/veh_health.html:11
 msgid "TPMS Warning"
-msgstr ""
+msgstr "タイヤ空気圧警告"
 
 #: ui/templates/ui/ficosa/veh_health.html:18
 msgid "Maintenance Alert"
-msgstr ""
+msgstr "メンテナンス通知"
 
 #: ui/templates/ui/ficosa/veh_health.html:25
 msgid "Mileage"
-msgstr ""
+msgstr "走行距離"
 
 #: ui/templates/ui/ficosa/veh_health.html:39
 #: ui/templates/ui/probeviewer/trip.html:130
 msgid "Tire Pressures (TPMS)"
-msgstr ""
+msgstr "タイヤ空気圧（TPMS）"
 
 #: ui/templates/ui/ficosa/veh_health.html:47
 #: ui/templates/ui/probeviewer/trip.html:170
 msgid "FL"
-msgstr ""
+msgstr "左前"
 
 #: ui/templates/ui/ficosa/veh_health.html:52
 #: ui/templates/ui/probeviewer/trip.html:174
 msgid "FR"
-msgstr ""
+msgstr "右前"
 
 #: ui/templates/ui/ficosa/veh_health.html:57
 #: ui/templates/ui/probeviewer/trip.html:178
 msgid "RL"
-msgstr ""
+msgstr "左後"
 
 #: ui/templates/ui/ficosa/veh_health.html:62
 #: ui/templates/ui/probeviewer/trip.html:182
 msgid "RR"
-msgstr ""
+msgstr "右後"
 
 #: ui/templates/ui/ficosa/veh_health.html:70
 msgid "Diagnostic Trouble Codes"
-msgstr ""
+msgstr "故障診断コード（DTC）"
 
 #: ui/templates/ui/ficosa/veh_health.html:73
 msgid "Read at"
-msgstr ""
+msgstr "読み取り日時"
 
 #: ui/templates/ui/ficosa/veh_health.html:80
 #: ui/templates/ui/probeviewer/main.html:944
 msgid "ECU"
-msgstr ""
+msgstr "ECU"
 
 #: ui/templates/ui/ficosa/veh_health.html:81
 #: ui/templates/ui/probeviewer/main.html:945
 msgid "Code"
-msgstr ""
+msgstr "コード"
 
 #: ui/templates/ui/ficosa/veh_health.html:82
 msgid "Warning Light"
-msgstr ""
+msgstr "警告灯"
 
 #: ui/templates/ui/ficosa/veh_health.html:96
 #: ui/templates/ui/probeviewer/main.html:955
 msgid "No long trouble codes reported"
-msgstr ""
+msgstr "長い故障コードの報告はありません"
 
 #: ui/templates/ui/ficosa/veh_health.html:108
 msgid "No short trouble codes reported"
-msgstr ""
+msgstr "短い故障コードの報告はありません"
 
 #: ui/templates/ui/ficosa/veh_health.html:160
 msgid "yes"
-msgstr ""
+msgstr "はい"
 
 #: ui/templates/ui/ficosa/veh_health.html:160
 msgid "no"
-msgstr ""
+msgstr "いいえ"
 
 #: ui/templates/ui/ficosa/veh_health.html:165
 msgid "No trouble codes reported"
-msgstr ""
+msgstr "故障コードの報告はありません"
 
 #: ui/templates/ui/landing.html:5
 msgid "CARWINGS reborn"
-msgstr ""
+msgstr "よみがえるカーウイングス"
 
 #: ui/templates/ui/landing.html:32
 msgid "Enter your username"
-msgstr ""
+msgstr "ユーザー名を入力"
 
 #: ui/templates/ui/landing.html:41
 msgid "Enter your password"
-msgstr ""
+msgstr "パスワードを入力"
 
 #: ui/templates/ui/landing.html:52 ui/templates/ui/signin.html:19
 msgid "Forgot password?"
-msgstr ""
+msgstr "パスワードをお忘れですか？"
 
 #: ui/templates/ui/landing.html:83
 msgid "Make your car hi-tech again!"
-msgstr ""
+msgstr "愛車に、もう一度つながる楽しさを！"
 
 #: ui/templates/ui/landing.html:86
 msgid ""
 "OpenCARWINGS restores original CARWINGS functionality of Nissan vehicles, "
 "bringing smart features back, often way better than the original!"
 msgstr ""
+"オープンカーウイングスで、日産車の純正カーウイングスの便利な機能がよみがえり"
+"ます。純正を超える使いやすさになった機能も！"
 
 #: ui/templates/ui/landing.html:90
 msgid "Get Started"
-msgstr ""
+msgstr "はじめる"
 
 #: ui/templates/ui/probeviewer/main.html:10
 #: ui/templates/ui/probeviewer/main.html:65
 #: ui/templates/ui/probeviewer/trip.html:10
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Vehicle data viewer"
-msgstr ""
+msgstr "車両データビューアー"
 
 #: ui/templates/ui/probeviewer/main.html:104
 msgid "Latest"
-msgstr ""
+msgstr "最新"
 
 #: ui/templates/ui/probeviewer/main.html:105
 msgid "Lifetime statistics"
-msgstr ""
+msgstr "累計統計"
 
 #: ui/templates/ui/probeviewer/main.html:106
 msgid "DOT-files"
-msgstr ""
+msgstr "DOTファイル"
 
 #: ui/templates/ui/probeviewer/main.html:107
 #: ui/templates/ui/probeviewer/main.html:369
 msgid "Trips"
-msgstr ""
+msgstr "走行記録"
 
 #: ui/templates/ui/probeviewer/main.html:108
 msgid "Monthly statistics"
-msgstr ""
+msgstr "月間統計"
 
 #: ui/templates/ui/probeviewer/main.html:109
 msgid "Location history"
-msgstr ""
+msgstr "位置情報の履歴"
 
 #: ui/templates/ui/probeviewer/main.html:110
 msgid "Charging history"
-msgstr ""
+msgstr "充電履歴"
 
 #: ui/templates/ui/probeviewer/main.html:111
 msgid "Charges"
-msgstr ""
+msgstr "充電記録"
 
 #: ui/templates/ui/probeviewer/main.html:112
 msgid "Excessive idling history"
-msgstr ""
+msgstr "長時間アイドルの履歴"
 
 #: ui/templates/ui/probeviewer/main.html:113
 msgid "Excessive A/C history"
-msgstr ""
+msgstr "エアコンの使いすぎ履歴"
 
 #: ui/templates/ui/probeviewer/main.html:114
 msgid "ABS history"
-msgstr ""
+msgstr "ABS作動履歴"
 
 #: ui/templates/ui/probeviewer/main.html:115
 msgid "DTC history"
-msgstr ""
+msgstr "DTC履歴"
 
 #: ui/templates/ui/probeviewer/main.html:116
 msgid "MSN history"
-msgstr ""
+msgstr "MSN履歴"
 
 #: ui/templates/ui/probeviewer/main.html:132
 msgid "Phone contacts in memory"
-msgstr ""
+msgstr "メモリーに保存された電話帳"
 
 #: ui/templates/ui/probeviewer/main.html:133
 msgid "Locations saved in address book"
-msgstr ""
+msgstr "アドレス帳に保存された地点"
 
 #: ui/templates/ui/probeviewer/main.html:137
 #: ui/templates/ui/probeviewer/main.html:171
 msgid "Telemetry configuration"
-msgstr ""
+msgstr "テレメトリー設定"
 
 #: ui/templates/ui/probeviewer/main.html:139
 msgid "Telemetry Configuration ID"
-msgstr ""
+msgstr "テレメトリー設定ID"
 
 #: ui/templates/ui/probeviewer/main.html:141
 msgid "New Telemetry Configuration ID"
-msgstr ""
+msgstr "新しいテレメトリー設定ID"
 
 #: ui/templates/ui/probeviewer/main.html:144
 msgid "Configuration update status"
-msgstr ""
+msgstr "設定の更新状況"
 
 #: ui/templates/ui/probeviewer/main.html:147
 msgid ""
 "Please turn on the car for vehicle data auto-update or access a CARWINGS "
 "data channel to perform configuration update."
 msgstr ""
+"設定を更新するには、車両の電源を入れて車両データの自動更新を行うか、"
+"カーウイングスのデータチャンネルにアクセスしてください。"
 
 #: ui/templates/ui/probeviewer/main.html:151
 msgid "Cancel update"
-msgstr ""
+msgstr "更新をキャンセル"
 
 #: ui/templates/ui/probeviewer/main.html:157
 msgid "New Telemetry Configuration"
-msgstr ""
+msgstr "新しいテレメトリー設定"
 
 #: ui/templates/ui/probeviewer/main.html:165
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: ui/templates/ui/probeviewer/main.html:172
 msgid "Telemetry configuration has moved to 'TCU Configuration' tab!"
-msgstr ""
+msgstr "テレメトリー設定は「TCU設定」タブに移動しました！"
 
 #: ui/templates/ui/probeviewer/main.html:179
 #: ui/templates/ui/probeviewer/main.html:207
 msgid "No vehicle data available"
-msgstr ""
+msgstr "車両データがありません"
 
 #: ui/templates/ui/probeviewer/main.html:192
 #: ui/templates/ui/probeviewer/trip.html:147
 msgid "A/C usage"
-msgstr ""
+msgstr "エアコン使用状況"
 
 #: ui/templates/ui/probeviewer/main.html:193
 msgid "Headlights usage"
-msgstr ""
+msgstr "ヘッドランプ使用状況"
 
 #: ui/templates/ui/probeviewer/main.html:194
 #: ui/templates/ui/probeviewer/main.html:368
 #: ui/templates/ui/probeviewer/trip.html:32
 msgid "Average speed"
-msgstr ""
+msgstr "平均速度"
 
 #: ui/templates/ui/probeviewer/main.html:195
 msgid "Energy regeneration"
-msgstr ""
+msgstr "回生エネルギー"
 
 #: ui/templates/ui/probeviewer/main.html:196
 #: ui/templates/ui/probeviewer/main.html:200
 msgid "Energy consumption"
-msgstr ""
+msgstr "消費電力量"
 
 #: ui/templates/ui/probeviewer/main.html:197
 msgid "Runtime"
-msgstr ""
+msgstr "作動時間"
 
 #: ui/templates/ui/probeviewer/main.html:198
 msgid "Lifetime data mileage"
-msgstr ""
+msgstr "累計データの走行距離"
 
 #: ui/templates/ui/probeviewer/main.html:236
 msgid "Download CSV"
-msgstr ""
+msgstr "CSVをダウンロード"
 
 #: ui/templates/ui/probeviewer/main.html:281
 msgid "No DOT data available"
-msgstr ""
+msgstr "DOTデータがありません"
 
 #: ui/templates/ui/probeviewer/main.html:282
 msgid "DOT data comes available on next startup after a trip."
-msgstr ""
+msgstr "DOTデータは、走行後の次回起動時に利用できるようになります。"
 
 #: ui/templates/ui/probeviewer/main.html:343
 msgid "No trip data available"
-msgstr ""
+msgstr "走行データがありません"
 
 #: ui/templates/ui/probeviewer/main.html:366
 msgid "Driving distance"
-msgstr ""
+msgstr "走行距離"
 
 #: ui/templates/ui/probeviewer/main.html:367
 msgid "Driving time"
-msgstr ""
+msgstr "走行時間"
 
 #: ui/templates/ui/probeviewer/main.html:370
 #: ui/templates/ui/probeviewer/trip.html:195
 msgid "Regenerated energy"
-msgstr ""
+msgstr "回生電力量"
 
 #: ui/templates/ui/probeviewer/main.html:371
 msgid "Consumed energy"
-msgstr ""
+msgstr "消費電力量"
 
 #: ui/templates/ui/probeviewer/main.html:374
 #: ui/templates/ui/probeviewer/trip.html:83
 #: ui/templates/ui/probeviewer/trip.html:89
 msgid "Average consumption"
-msgstr ""
+msgstr "平均電費"
 
 #: ui/templates/ui/probeviewer/main.html:381
 #: ui/templates/ui/probeviewer/trip.html:153
 msgid "Average acceleration"
-msgstr ""
+msgstr "平均加速度"
 
 #: ui/templates/ui/probeviewer/main.html:420
 msgid "No monthly analytics available"
-msgstr ""
+msgstr "月間分析データがありません"
 
 #: ui/templates/ui/probeviewer/main.html:421
 msgid "Monthly analytics information comes available at the end of the month."
-msgstr ""
+msgstr "月間分析の情報は、月末に利用できるようになります。"
 
 #: ui/templates/ui/probeviewer/main.html:439
 msgid "Single Day"
-msgstr ""
+msgstr "1日"
 
 #: ui/templates/ui/probeviewer/main.html:443
 msgid "Single Week"
-msgstr ""
+msgstr "1週間"
 
 #: ui/templates/ui/probeviewer/main.html:447
 msgid "Single Month"
-msgstr ""
+msgstr "1か月"
 
 #: ui/templates/ui/probeviewer/main.html:475
 msgid "Export to GPX"
-msgstr ""
+msgstr "GPXにエクスポート"
 
 #: ui/templates/ui/probeviewer/main.html:482
 msgid "No location available"
-msgstr ""
+msgstr "位置情報がありません"
 
 #: ui/templates/ui/probeviewer/main.html:483
 msgid ""
 "Location information comes available on next startup, if your current "
 "configuration allows it."
 msgstr ""
+"現在の設定で許可されていれば、位置情報は次回起動時に利用できるようになります"
+"。"
 
 #: ui/templates/ui/probeviewer/main.html:509
 msgid "State at start"
-msgstr ""
+msgstr "開始時の状態"
 
 #: ui/templates/ui/probeviewer/main.html:510
 msgid "State at end"
-msgstr ""
+msgstr "終了時の状態"
 
 #: ui/templates/ui/probeviewer/main.html:511
 #: ui/templates/ui/probeviewer/main.html:584
 msgid "Charging type"
-msgstr ""
+msgstr "充電の種類"
 
 #: ui/templates/ui/probeviewer/main.html:512
 msgid "Charged energy"
-msgstr ""
+msgstr "充電電力量"
 
 #: ui/templates/ui/probeviewer/main.html:513
 msgid "Cell temp. (start)"
-msgstr ""
+msgstr "セル温度（開始時）"
 
 #: ui/templates/ui/probeviewer/main.html:513
 #: ui/templates/ui/probeviewer/main.html:514
 #: ui/templates/ui/probeviewer/main.html:515
 msgid "avg/max/min"
-msgstr ""
+msgstr "平均/最大/最小"
 
 #: ui/templates/ui/probeviewer/main.html:514
 msgid "Cell temp. (end)"
-msgstr ""
+msgstr "セル温度（終了時）"
 
 #: ui/templates/ui/probeviewer/main.html:515
 msgid "Cell volt. (start)"
-msgstr ""
+msgstr "セル電圧（開始時）"
 
 #: ui/templates/ui/probeviewer/main.html:516
 msgid "Charges while ign. off"
-msgstr ""
+msgstr "電源OFF中の充電回数"
 
 #: ui/templates/ui/probeviewer/main.html:556
 msgid "No charging history available"
-msgstr ""
+msgstr "充電履歴がありません"
 
 #: ui/templates/ui/probeviewer/main.html:557
 msgid ""
 "Charging history may become available on next startup after the charging."
-msgstr ""
+msgstr "充電履歴は、充電後の次回起動時に利用できるようになる場合があります。"
 
 #: ui/templates/ui/probeviewer/main.html:583
 msgid "Charge count"
-msgstr ""
+msgstr "充電回数"
 
 #: ui/templates/ui/probeviewer/main.html:624
 msgid "No charge data available"
-msgstr ""
+msgstr "充電データがありません"
 
 #: ui/templates/ui/probeviewer/main.html:625
 msgid "Charging data may become available on next startup after the charging."
-msgstr ""
+msgstr "充電データは、充電後の次回起動時に利用できるようになる場合があります。"
 
 #: ui/templates/ui/probeviewer/main.html:648
 msgid "Operation time"
-msgstr ""
+msgstr "作動時間"
 
 #: ui/templates/ui/probeviewer/main.html:649
 msgid "Vehicle speed at start"
-msgstr ""
+msgstr "開始時の車速"
 
 #: ui/templates/ui/probeviewer/main.html:650
 msgid "Vehicle speed at end"
-msgstr ""
+msgstr "終了時の車速"
 
 #: ui/templates/ui/probeviewer/main.html:651
 msgid "Road type"
-msgstr ""
+msgstr "道路種別"
 
 #: ui/templates/ui/probeviewer/main.html:691
 msgid "No ABS data available"
-msgstr ""
+msgstr "ABSデータがありません"
 
 #: ui/templates/ui/probeviewer/main.html:692
 msgid ""
 "ABS data may become available on next startup if your vehicle configuration "
 "allows it."
 msgstr ""
+"車両の設定で許可されていれば、ABSデータは次回起動時に利用できるようになる場合"
+"があります。"
 
 #: ui/templates/ui/probeviewer/main.html:709
 #: ui/templates/ui/probeviewer/main.html:781
@@ -3527,19 +3600,19 @@ msgstr ""
 #: ui/templates/ui/probeviewer/main.html:925
 #: ui/templates/ui/probeviewer/main.html:1018
 msgid "Date and time"
-msgstr ""
+msgstr "日時"
 
 #: ui/templates/ui/probeviewer/main.html:712
 #: ui/templates/ui/probeviewer/main.html:856
 #: ui/templates/ui/probeviewer/trip.html:45
 msgid "Duration"
-msgstr ""
+msgstr "継続時間"
 
 #: ui/templates/ui/probeviewer/main.html:764
 #: ui/templates/ui/probeviewer/main.html:836
 #: ui/templates/ui/probeviewer/main.html:908
 msgid "No idling data available"
-msgstr ""
+msgstr "アイドル時間のデータがありません"
 
 #: ui/templates/ui/probeviewer/main.html:765
 #: ui/templates/ui/probeviewer/main.html:837
@@ -3548,60 +3621,66 @@ msgid ""
 "Idling data may become available on next startup if your vehicle "
 "configuration allows it."
 msgstr ""
+"車両の設定で許可されていれば、アイドル時間のデータは次回起動時に利用できるよ"
+"うになる場合があります。"
 
 #: ui/templates/ui/probeviewer/main.html:784
 msgid "Consumption"
-msgstr ""
+msgstr "消費量"
 
 #: ui/templates/ui/probeviewer/main.html:928
 #: ui/templates/ui/probeviewer/main.html:1021
 msgid "Data"
-msgstr ""
+msgstr "データ"
 
 #: ui/templates/ui/probeviewer/main.html:1001
 msgid "No DTC data available"
-msgstr ""
+msgstr "DTCデータがありません"
 
 #: ui/templates/ui/probeviewer/main.html:1002
 msgid ""
 "DTC data may become available on next startup if your vehicle has active DTC "
 "trouble code."
 msgstr ""
+"車両に有効な故障診断コード（DTC）がある場合、DTCデータは次回起動時に利用でき"
+"るようになる場合があります。"
 
 #: ui/templates/ui/probeviewer/main.html:1073
 msgid "No MSN data available"
-msgstr ""
+msgstr "MSNデータがありません"
 
 #: ui/templates/ui/probeviewer/main.html:1074
 msgid "MSN data may become available on next startup."
-msgstr ""
+msgstr "MSNデータは次回起動時に利用できるようになる場合があります。"
 
 #: ui/templates/ui/probeviewer/main.html:1282
 #: ui/templates/ui/probeviewer/main.html:1283
 #: ui/templates/ui/probeviewer/main.html:1355
 msgid "Error loading DOT file"
-msgstr ""
+msgstr "DOTファイルの読み込み中にエラーが発生しました"
 
 #: ui/templates/ui/probeviewer/main.html:1355
 msgid "No usable GPS points found in this file."
-msgstr ""
+msgstr "このファイルには利用できるGPS地点がありません。"
 
 #: ui/templates/ui/probeviewer/main.html:1485
 #: ui/templates/ui/probeviewer/main.html:1489
 #: ui/templates/ui/probeviewer/main.html:1490
 msgid "Error loading location history"
-msgstr ""
+msgstr "位置情報の履歴の読み込み中にエラーが発生しました"
 
 #: ui/templates/ui/probeviewer/nodata.html:2
 msgid ""
 "In order to receive data, CARWINGS navigation unit must have correct "
 "connection settings."
 msgstr ""
+"データを受信するには、カーウイングス対応ナビの接続設定が正しい必要があります"
+"。"
 
 #: ui/templates/ui/probeviewer/nodata.html:3
 #: ui/templates/ui/setup/step5.html:10
 msgid "Learn more"
-msgstr ""
+msgstr "詳しく見る"
 
 #: ui/templates/ui/probeviewer/nodata_ficosa.html:2
 msgid ""
@@ -3609,239 +3688,244 @@ msgid ""
 "navigation boot. However, depending on TCU data collection settings, all "
 "information may not be transmitted."
 msgstr ""
+"車両データを受信するには、ナビ起動時のプライバシー確認画面で同意する必要があ"
+"ります。ただし、TCUのデータ収集設定によっては、すべての情報が送信されない場合"
+"があります。"
 
 #: ui/templates/ui/probeviewer/trip.html:19
 msgid "Trip"
-msgstr ""
+msgstr "走行"
 
 #: ui/templates/ui/probeviewer/trip.html:28
 msgid "Distance"
-msgstr ""
+msgstr "距離"
 
 #: ui/templates/ui/probeviewer/trip.html:36
 msgid "Energy consumed"
-msgstr ""
+msgstr "消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:73
 msgid "Eco-trees"
-msgstr ""
+msgstr "エコツリー"
 
 #: ui/templates/ui/probeviewer/trip.html:78
 msgid "Regenerated"
-msgstr ""
+msgstr "回生量"
 
 #: ui/templates/ui/probeviewer/trip.html:125
 msgid "Info"
-msgstr ""
+msgstr "情報"
 
 #: ui/templates/ui/probeviewer/trip.html:127
 msgid "Map"
-msgstr ""
+msgstr "地図"
 
 #: ui/templates/ui/probeviewer/trip.html:132
 msgid "Energy"
-msgstr ""
+msgstr "エネルギー"
 
 #: ui/templates/ui/probeviewer/trip.html:133
 msgid "HV Battery"
-msgstr ""
+msgstr "リチウムイオンバッテリー"
 
 #: ui/templates/ui/probeviewer/trip.html:140
 msgid "Trip end date"
-msgstr ""
+msgstr "走行終了日"
 
 #: ui/templates/ui/probeviewer/trip.html:141
 msgid "Outside temperature at start"
-msgstr ""
+msgstr "開始時の外気温"
 
 #: ui/templates/ui/probeviewer/trip.html:142
 msgid "Outside temperature at finish"
-msgstr ""
+msgstr "終了時の外気温"
 
 #: ui/templates/ui/probeviewer/trip.html:143
 msgid "Max speed"
-msgstr ""
+msgstr "最高速度"
 
 #: ui/templates/ui/probeviewer/trip.html:144
 msgid "Cabin preconditioning before trip"
-msgstr ""
+msgstr "乗る前エアコンの使用"
 
 #: ui/templates/ui/probeviewer/trip.html:145
 msgid "Highway driving time"
-msgstr ""
+msgstr "高速道路の走行時間"
 
 #: ui/templates/ui/probeviewer/trip.html:146
 msgid "Optimal highway driving time"
-msgstr ""
+msgstr "高速道路の最適走行時間"
 
 #: ui/templates/ui/probeviewer/trip.html:148
 msgid "Idling time"
-msgstr ""
+msgstr "アイドル時間"
 
 #: ui/templates/ui/probeviewer/trip.html:149
 msgid "Headlights usage time"
-msgstr ""
+msgstr "ヘッドランプ使用時間"
 
 #: ui/templates/ui/probeviewer/trip.html:150
 msgid "Sudden accelerations"
-msgstr ""
+msgstr "急加速"
 
 #: ui/templates/ui/probeviewer/trip.html:151
 msgid "Sudden decelerations"
-msgstr ""
+msgstr "急減速"
 
 #: ui/templates/ui/probeviewer/trip.html:152
 msgid "Odometer at start"
-msgstr ""
+msgstr "開始時のオドメーター"
 
 #: ui/templates/ui/probeviewer/trip.html:191
 msgid "A/C consumption"
-msgstr ""
+msgstr "エアコンの消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:192
 msgid "Auxiliary consumption"
-msgstr ""
+msgstr "電装品の消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:193
 msgid "Motor consumption"
-msgstr ""
+msgstr "モーターの消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:194
 msgid "Idle consumption"
-msgstr ""
+msgstr "アイドル時の消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:196
 msgid "Sudden acceleration consumption"
-msgstr ""
+msgstr "急加速による消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:197
 msgid "Sudden acceleration time"
-msgstr ""
+msgstr "急加速の時間"
 
 #: ui/templates/ui/probeviewer/trip.html:198
 msgid "Non-eco deceleration consumption"
-msgstr ""
+msgstr "非エコ減速による消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:199
 msgid "Non-eco deceleration time"
-msgstr ""
+msgstr "非エコ減速の時間"
 
 #: ui/templates/ui/probeviewer/trip.html:200
 msgid "Sudden start consumption"
-msgstr ""
+msgstr "急発進による消費電力量"
 
 #: ui/templates/ui/probeviewer/trip.html:201
 msgid "Sudden start time"
-msgstr ""
+msgstr "急発進の時間"
 
 #: ui/templates/ui/probeviewer/trip.html:207
 msgid "Trip start"
-msgstr ""
+msgstr "走行開始"
 
 #: ui/templates/ui/probeviewer/trip.html:209
 #: ui/templates/ui/probeviewer/trip.html:226
 msgid "Battery pack temperature"
-msgstr ""
+msgstr "バッテリーパック温度"
 
 #: ui/templates/ui/probeviewer/trip.html:211
 #: ui/templates/ui/probeviewer/trip.html:212
 #: ui/templates/ui/probeviewer/trip.html:228
 #: ui/templates/ui/probeviewer/trip.html:229
 msgid "Energy content"
-msgstr ""
+msgstr "蓄電量"
 
 #: ui/templates/ui/probeviewer/trip.html:213
 #: ui/templates/ui/probeviewer/trip.html:230
 msgid "Average cell temperature"
-msgstr ""
+msgstr "平均セル温度"
 
 #: ui/templates/ui/probeviewer/trip.html:214
 #: ui/templates/ui/probeviewer/trip.html:231
 msgid "Max cell temperature"
-msgstr ""
+msgstr "最高セル温度"
 
 #: ui/templates/ui/probeviewer/trip.html:215
 #: ui/templates/ui/probeviewer/trip.html:232
 msgid "Min cell temperature"
-msgstr ""
+msgstr "最低セル温度"
 
 #: ui/templates/ui/probeviewer/trip.html:216
 msgid "Average cell voltage"
-msgstr ""
+msgstr "平均セル電圧"
 
 #: ui/templates/ui/probeviewer/trip.html:217
 msgid "Max cell voltage"
-msgstr ""
+msgstr "最高セル電圧"
 
 #: ui/templates/ui/probeviewer/trip.html:218
 msgid "Min cell voltage"
-msgstr ""
+msgstr "最低セル電圧"
 
 #: ui/templates/ui/probeviewer/trip.html:219
 msgid "AC charges (total?)"
-msgstr ""
+msgstr "普通充電回数（合計？）"
 
 #: ui/templates/ui/probeviewer/trip.html:220
 msgid "QC charges (total?)"
-msgstr ""
+msgstr "急速充電回数（合計？）"
 
 #: ui/templates/ui/probeviewer/trip.html:224
 msgid "Trip end"
-msgstr ""
+msgstr "走行終了"
 
 #: ui/templates/ui/probeviewer/trip.html:233
 msgid "Accumulated current"
-msgstr ""
+msgstr "積算電流量"
 
 #: ui/templates/ui/probeviewer/trip.html:234
 #: ui/templates/ui/probeviewer/trip.html:238
 msgid "SOH"
-msgstr ""
+msgstr "SOH"
 
 #: ui/templates/ui/probeviewer/trip.html:235
 msgid "Pack resistance"
-msgstr ""
+msgstr "パック内部抵抗"
 
 #: ui/templates/ui/probeviewer/trip.html:239
 msgid "New battery degradation analysis program"
-msgstr ""
+msgstr "新しいバッテリー劣化分析プログラム"
 
 #: ui/templates/ui/reset_password.html:3 ui/templates/ui/reset_password.html:9
 #: ui/templates/ui/reset_password_complete.html:3
 msgid "Reset password"
-msgstr ""
+msgstr "パスワードの再設定"
 
 #: ui/templates/ui/reset_password.html:27
 msgid "Enter email"
-msgstr ""
+msgstr "メールアドレスを入力"
 
 #: ui/templates/ui/reset_password.html:29
 msgid "Reset"
-msgstr ""
+msgstr "再設定"
 
 #: ui/templates/ui/reset_password.html:31
 #: ui/templates/ui/reset_password_confirm.html:69
 msgid "Back to sign-in"
-msgstr ""
+msgstr "サインインに戻る"
 
 #: ui/templates/ui/reset_password_complete.html:12
 msgid ""
 "Your password has been reset. You can now <a href=\"/signin\" "
 "class=\"underline\">sign in here</a>"
 msgstr ""
+"パスワードを再設定しました。<a href=\"/signin\" class=\"underline\">こちらか"
+"らサインイン</a>できます"
 
 #: ui/templates/ui/reset_password_confirm.html:54
 msgid "New password"
-msgstr ""
+msgstr "新しいパスワード"
 
 #: ui/templates/ui/reset_password_confirm.html:55
 #: ui/templates/ui/reset_password_confirm.html:59
 msgid "Enter new password"
-msgstr ""
+msgstr "新しいパスワードを入力"
 
 #: ui/templates/ui/reset_password_confirm.html:58
 msgid "Confirm new password"
-msgstr ""
+msgstr "新しいパスワード（確認）"
 
 #: ui/templates/ui/reset_password_confirm.html:65
 msgid ""
@@ -3849,79 +3933,83 @@ msgid ""
 "used.\n"
 "                        Please request a new password reset."
 msgstr ""
+"パスワード再設定リンクが無効です。すでに使用された可能性があります。\n"
+"パスワードの再設定をもう一度リクエストしてください。"
 
 #: ui/templates/ui/reverify_otp.html:5 ui/templates/ui/reverify_otp.html:11
 msgid "Confirm It's You"
-msgstr ""
+msgstr "本人確認"
 
 #: ui/templates/ui/reverify_otp.html:12
 msgid "For your security, please re-enter your 2FA code to continue."
-msgstr ""
+msgstr "セキュリティのため、続行するには2FAコードをもう一度入力してください。"
 
 #: ui/templates/ui/reverify_otp.html:48 ui/templates/ui/reverify_otp.html:69
 #: ui/templates/ui/signin_otp.html:30
 msgid "Verify"
-msgstr ""
+msgstr "確認"
 
 #: ui/templates/ui/reverify_otp.html:57
 msgid "Recovery code"
-msgstr ""
+msgstr "リカバリーコード"
 
 #: ui/templates/ui/reverify_otp.html:64
 msgid "Enter recovery code"
-msgstr ""
+msgstr "リカバリーコードを入力"
 
 #: ui/templates/ui/reverify_otp.html:66
 msgid ""
 "Using a recovery code will reset your 2FA. You'll need to set it up again "
 "afterward."
 msgstr ""
+"リカバリーコードを使用すると2FAがリセットされます。その後、もう一度設定する必"
+"要があります。"
 
 #: ui/templates/ui/reverify_otp.html:73 ui/templates/ui/reverify_otp.html:95
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "代わりにリカバリーコードを使う"
 
 #: ui/templates/ui/reverify_otp.html:94
 msgid "Use your 2FA code instead"
-msgstr ""
+msgstr "代わりに2FAコードを使う"
 
 #: ui/templates/ui/setup/step0.html:4
 msgid "Select your car"
-msgstr ""
+msgstr "車両を選択"
 
 #: ui/templates/ui/setup/step0.html:10
 msgid "Please select your car model"
-msgstr ""
+msgstr "車種を選択してください"
 
 #: ui/templates/ui/setup/step0.html:11
 msgid ""
 "Choose the model that matches your vehicle. This determines which TCU "
 "configuration will be used."
-msgstr ""
+msgstr "お車に合うモデルを選択してください。これにより、使用するTCU設定が決まります。"
 
 #: ui/templates/ui/setup/step0.html:49
 msgid "TCU device"
-msgstr ""
+msgstr "TCU機器"
 
 #: ui/templates/ui/setup/step0.html:65
 msgid "No car models available."
-msgstr ""
+msgstr "選択できる車種がありません。"
 
 #: ui/templates/ui/setup/step0.html:72
 #: ui/templates/ui/snippets/security.html:59
 msgid "Continue"
-msgstr ""
+msgstr "次へ"
 
 #: ui/templates/ui/setup/step1.html:4 ui/templates/ui/setup/step2.html:4
 #: ui/templates/ui/setup/step3.html:4 ui/templates/ui/setup/step4.html:4
 #: ui/templates/ui/setup/step5.html:4 ui/templates/ui/setup/stepbase.html:4
 #: ui/templates/ui/setup/stepbase.html:8
 msgid "Add new car"
-msgstr ""
+msgstr "車両を新規追加"
 
 #: ui/templates/ui/setup/step1.html:10
 msgid "Telematics Unit in your car"
-msgstr ""
+msgstr "お車のテレマティクス・コミュニケーション・ユニット"
 
 #: ui/templates/ui/setup/step1.html:11
 msgid ""
@@ -3929,18 +4017,20 @@ msgid ""
 "Unit) unit's SIM card needs to be replaced and its settings programmed. Have "
 "you done that?"
 msgstr ""
+"リーフと通信するには、TCU（テレマティクス・コミュニケーション・ユニット）の"
+"SIMカードを交換し、設定を書き込む必要があります。お済みですか？"
 
 #: ui/templates/ui/setup/step1.html:17 ui/templates/ui/setup/step1.html:26
 msgid "No, how can I do that?"
-msgstr ""
+msgstr "まだです（手順を見る）"
 
 #: ui/templates/ui/setup/step1.html:18 ui/templates/ui/setup/step1.html:27
 msgid "Yes, continue"
-msgstr ""
+msgstr "はい、次へ"
 
 #: ui/templates/ui/setup/step2.html:29
 msgid "Let's gather information about your TCU Unit"
-msgstr ""
+msgstr "TCUの情報を確認しましょう"
 
 #: ui/templates/ui/setup/step2.html:30
 msgid ""
@@ -3948,39 +4038,43 @@ msgid ""
 "car. Start your car and follow steps to get identifiers from navigation "
 "system:"
 msgstr ""
+"リーフの車内で、車両固有の識別番号を確認します。車両の電源を入れ、ナビで次の"
+"手順に進んでください："
 
 #: ui/templates/ui/setup/step2.html:33
 msgid "1. Press the hard button labeled Menu"
-msgstr ""
+msgstr "1. 「メニュー」ハードボタンを押します"
 
 #: ui/templates/ui/setup/step2.html:34
 msgid "2. Press the “CARWINGS” soft button on the center display screen."
-msgstr ""
+msgstr "2. センターディスプレイの「カーウイングス」ソフトボタンを押します。"
 
 #: ui/templates/ui/setup/step2.html:35
 msgid ""
 "3. Press the “CARWINGS Settings” soft button on the center display screen."
-msgstr ""
+msgstr "3. センターディスプレイの「カーウイングス設定」ソフトボタンを押します。"
 
 #: ui/templates/ui/setup/step2.html:36
 msgid ""
 "4. Scroll down if necessary and press “Unit ID information” soft button on "
 "the center display screen."
 msgstr ""
+"4. 必要に応じて下にスクロールし、センターディスプレイの「車載機IDなどの表示」"
+"ソフトボタンを押します。"
 
 #: ui/templates/ui/setup/step2.html:37
 msgid ""
 "5. Write down identifiers Unit ID, TCU ID, SIM ID and VIN. Then enter them "
 "to the form below"
-msgstr ""
+msgstr "5. 車載機ID、TCU ID、SIM ID、VINを書き留め、下のフォームに入力してください"
 
 #: ui/templates/ui/setup/step3.html:29
 msgid "Back to basics"
-msgstr ""
+msgstr "基本情報の入力"
 
 #: ui/templates/ui/setup/step3.html:32
 msgid "Nickname for your vehicle"
-msgstr ""
+msgstr "お車のニックネーム"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid ""
@@ -3988,297 +4082,311 @@ msgid ""
 "server. To deliver the SMS, you have several options regarding which service "
 "will be used for this task."
 msgstr ""
+"リーフのTCUは、SMSコマンドを受信するとサーバーへの接続を開始します。SMSの配信"
+"に使用するサービスには、いくつかの選択肢があります。"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid "We recommend using"
-msgstr ""
+msgstr "おすすめは、TCUで"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid "viaaq mobile"
-msgstr ""
+msgstr "viaaq mobile"
 
 #: ui/templates/ui/setup/step4.html:30
 msgid ""
 "in your TCU, because it offers free SMS messages to the device. Other "
 "services may require cost per SMS."
 msgstr ""
+"を使う方法です。端末へのSMSが無料で利用できます。他のサービスでは、SMS1通ごと"
+"に料金がかかる場合があります。"
 
 #: ui/templates/ui/setup/step5.html:8
 msgid "All done!"
-msgstr ""
+msgstr "設定完了！"
 
 #: ui/templates/ui/setup/step5.html:9
 msgid ""
 "You're done with providing necessary information to establish connection "
 "with your LEAF."
-msgstr ""
+msgstr "リーフとの接続に必要な情報がそろいました。"
 
 #: ui/templates/ui/setup/step5.html:9
 msgid "You can now use TCU services."
-msgstr ""
+msgstr "TCUのサービスを利用できるようになりました。"
 
 #: ui/templates/ui/setup/step5.html:10
 msgid ""
 "Did you know? If you also change connection settings on your navigation "
 "unit, you will get detailed vehicle statistic informations."
-msgstr ""
+msgstr "ヒント：ナビの接続設定も変更すると、詳しい車両統計情報を取得できます。"
 
 #: ui/templates/ui/setup/step5.html:14
 msgid "Finish"
-msgstr ""
+msgstr "完了"
 
 #: ui/templates/ui/shared_access_confirm_delete.html:3
 #: ui/templates/ui/shared_access_confirm_delete.html:7
 msgid "Delete shared access"
-msgstr ""
+msgstr "共有アクセスを削除"
 
 #: ui/templates/ui/shared_access_confirm_delete.html:10
 #, python-format
 msgid "<strong>%(name)s</strong> will lose access to %(car)s."
-msgstr ""
+msgstr "<strong>%(name)s</strong> さんは %(car)s にアクセスできなくなります。"
 
 #: ui/templates/ui/shared_access_confirm_delete.html:12
 #, python-format
 msgid "This pending invitation for %(car)s will stop working."
-msgstr ""
+msgstr "%(car)s への保留中の招待は無効になります。"
 
 #: ui/templates/ui/shared_access_form.html:3
 #: ui/templates/ui/shared_access_form.html:7
 msgid "Edit shared access"
-msgstr ""
+msgstr "共有アクセスを編集"
 
 #: ui/templates/ui/shared_access_form.html:3
 #: ui/templates/ui/shared_access_form.html:7
 #: ui/templates/ui/shared_access_list.html:22
 msgid "New invitation"
-msgstr ""
+msgstr "新しい招待"
 
 #: ui/templates/ui/shared_access_form.html:30
 msgid "NOTE: basic read-only vehicle information is granted automatically"
-msgstr ""
+msgstr "注：車両の基本情報の閲覧権限は自動で付与されます"
 
 #: ui/templates/ui/shared_access_form.html:34
 msgid "Create invitation"
-msgstr ""
+msgstr "招待を作成"
 
 #: ui/templates/ui/shared_access_grant.html:31
 #, python-format
 msgid ""
 "<strong>%(owner)s</strong> has invited you to share access to their car."
 msgstr ""
+"<strong>%(owner)s</strong> さんが、車両の共有アクセスにあなたを招待しています"
+"。"
 
 #: ui/templates/ui/shared_access_grant.html:45
 msgid "You get access to:"
-msgstr ""
+msgstr "利用できる権限："
 
 #: ui/templates/ui/shared_access_grant.html:49
 msgid "Full access"
-msgstr ""
+msgstr "フルアクセス"
 
 #: ui/templates/ui/shared_access_grant.html:51
 #: ui/templates/ui/shared_access_list.html:79
 msgid "Vehicle status and information"
-msgstr ""
+msgstr "車両の状態と情報"
 
 #: ui/templates/ui/shared_access_grant.html:59
 #, python-format
 msgid "Shared access ends on %(expires)s."
-msgstr ""
+msgstr "共有アクセスは %(expires)s に終了します。"
 
 #: ui/templates/ui/shared_access_grant.html:64
 msgid "Accept"
-msgstr ""
+msgstr "承諾"
 
 #: ui/templates/ui/shared_access_list.html:52
 msgid "Pending invitation"
-msgstr ""
+msgstr "保留中の招待"
 
 #: ui/templates/ui/shared_access_list.html:54
 msgid "Expired"
-msgstr ""
+msgstr "期限切れ"
 
 #: ui/templates/ui/shared_access_list.html:56
 msgid "Scheduled"
-msgstr ""
+msgstr "予定"
 
 #: ui/templates/ui/shared_access_list.html:58
 msgid "Active"
-msgstr ""
+msgstr "有効"
 
 #: ui/templates/ui/shared_access_list.html:77
 msgid "Full access (administrator)"
-msgstr ""
+msgstr "フルアクセス（管理者）"
 
 #: ui/templates/ui/shared_access_list.html:96
 msgid "This car is not shared with anyone yet."
-msgstr ""
+msgstr "この車両はまだ誰とも共有されていません。"
 
 #: ui/templates/ui/signin.html:10
 msgid "Enter username"
-msgstr ""
+msgstr "ユーザー名を入力"
 
 #: ui/templates/ui/signin.html:14
 msgid "Enter password"
-msgstr ""
+msgstr "パスワードを入力"
 
 #: ui/templates/ui/signin.html:18 ui/templates/ui/signup.html:3
 #: ui/templates/ui/signup.html:19 ui/templates/ui/signup.html:25
 msgid "Sign Up"
-msgstr ""
+msgstr "アカウント登録"
 
 #: ui/templates/ui/signin_otp.html:3 ui/templates/ui/signin_otp_re.html:3
 msgid "Enter 2FA Code"
-msgstr ""
+msgstr "2FAコードを入力"
 
 #: ui/templates/ui/signin_otp.html:33
 msgid "Use recovery code instead"
-msgstr ""
+msgstr "代わりにリカバリーコードを使う"
 
 #: ui/templates/ui/signin_otp_re.html:11
 msgid "Recovery Code"
-msgstr ""
+msgstr "リカバリーコード"
 
 #: ui/templates/ui/signin_otp_re.html:15
 msgid "Reset 2FA"
-msgstr ""
+msgstr "2FAをリセット"
 
 #: ui/templates/ui/signup.html:27
 msgid "Already have an account?"
-msgstr ""
+msgstr "アカウントをお持ちですか？"
 
 #: ui/templates/ui/signup.html:27
 msgid "Sign in"
-msgstr ""
+msgstr "サインイン"
 
 #: ui/templates/ui/snippets/security.html:15
 #: ui/templates/ui/snippets/security.html:146
 msgid "Set PIN"
-msgstr ""
+msgstr "PINを設定"
 
 #: ui/templates/ui/snippets/security.html:20
 msgid "Enter a new 4-digit PIN"
-msgstr ""
+msgstr "新しい4桁のPINを入力"
 
 #: ui/templates/ui/snippets/security.html:23
 msgid "Confirm your new PIN"
-msgstr ""
+msgstr "新しいPINをもう一度入力"
 
 #: ui/templates/ui/snippets/security.html:28
 msgid "Enter your 2FA code to confirm"
-msgstr ""
+msgstr "確認のため2FAコードを入力"
 
 #: ui/templates/ui/snippets/security.html:52
 msgid "Enter PIN"
-msgstr ""
+msgstr "PINを入力"
 
 #: ui/templates/ui/snippets/security.html:146
 msgid "Change PIN"
-msgstr ""
+msgstr "PINを変更"
 
 #: ui/templates/ui/snippets/security.html:176
 msgid "Please enter a 4-digit PIN."
-msgstr ""
+msgstr "4桁のPINを入力してください。"
 
 #: ui/templates/ui/snippets/security.html:183
 msgid "Please confirm your PIN."
-msgstr ""
+msgstr "確認用のPINを入力してください。"
 
 #: ui/templates/ui/snippets/security.html:190
 msgid "PINs do not match, please try again."
-msgstr ""
+msgstr "PINが一致しません。もう一度お試しください。"
 
 #: ui/templates/ui/snippets/security.html:202
 msgid "Please enter your 6-digit 2FA code."
-msgstr ""
+msgstr "6桁の2FAコードを入力してください。"
 
 #: ui/templates/ui/snippets/security.html:220
 #: ui/templates/ui/snippets/security.html:231
 #: ui/templates/ui/snippets/security.html:232
 msgid "Error setting PIN"
-msgstr ""
+msgstr "PINの設定中にエラーが発生しました"
 
 #: ui/templates/ui/snippets/security.html:265
 msgid "Please enter your 4-digit PIN."
-msgstr ""
+msgstr "4桁のPINを入力してください。"
 
 #: ui/templates/ui/vflash_editor.html:9
 msgid "Connection Profile Editor"
-msgstr ""
+msgstr "接続プロファイルエディター"
 
 #: ui/templates/ui/vflash_editor.html:18
 msgid "Choose or drag&drop vflash dump to get started"
-msgstr ""
+msgstr "VFlashダンプを選択するか、ドラッグ＆ドロップしてください"
 
 #: ui/templates/ui/vflash_editor.html:19
 msgid ""
 "Choose or drag&drop CWS_SYS file from hidden SD partition to get started"
 msgstr ""
+"隠しSDパーティションのCWS_SYSファイルを選択するか、ドラッグ＆ドロップしてくだ"
+"さい"
 
 #: ui/templates/ui/vflash_editor.html:19
 msgid "make hidden partition visible using"
-msgstr ""
+msgstr "隠しパーティションを表示するには、次を使用します："
 
 #: ui/templates/ui/vflash_editor.html:37
 msgid "Add New Connection Profile"
-msgstr ""
+msgstr "接続プロファイルを新規追加"
 
 #: ui/templates/ui/vflash_editor.html:39
 msgid "Export"
-msgstr ""
+msgstr "エクスポート"
 
 #: ui/templatetags/probeconfig.py:12
 msgid "Unknown"
-msgstr ""
+msgstr "不明"
 
 #: ui/views.py:62
 msgid "TCU setup"
-msgstr ""
+msgstr "TCUのセットアップ"
 
 #: ui/views.py:63
 msgid "TCU identifiers"
-msgstr ""
+msgstr "TCUの識別番号"
 
 #: ui/views.py:64
 msgid "Basic information"
-msgstr ""
+msgstr "基本情報"
 
 #: ui/views.py:65
 msgid "SMS configuration"
-msgstr ""
+msgstr "SMS設定"
 
 #: ui/views.py:66
 msgid "Car added"
-msgstr ""
+msgstr "車両を追加しました"
 
 #: ui/views.py:135 ui/views.py:262
 msgid ""
 "It is recommended to enable 2FA for enhanced security. Please do so by "
 "clicking your username, on top right corner."
 msgstr ""
+"セキュリティ強化のため、2FAの有効化をおすすめします。右上のユーザー名を"
+"クリックして設定してください。"
 
 #: ui/views.py:151
 msgid "Account successfully updated!"
-msgstr ""
+msgstr "アカウントを更新しました！"
 
 #: ui/views.py:154 ui/views.py:893
 msgid "Please fill the form correctly and try again."
-msgstr ""
+msgstr "フォームに正しく入力して、もう一度お試しください。"
 
 #: ui/views.py:230
 msgid "Command Pin successfully changed"
-msgstr ""
+msgstr "コマンドPINを変更しました"
 
 #: ui/views.py:288
 msgid ""
 "Transfer link not found! It may have expired, or the transfer is already "
 "completed."
 msgstr ""
+"移譲リンクが見つかりません！有効期限が切れたか、移譲がすでに完了している可能"
+"性があります。"
 
 #: ui/views.py:292
 msgid ""
 "This link was sent to a different email address. Sign in with the account "
 "that uses that address."
 msgstr ""
+"このリンクは別のメールアドレス宛てに送信されたものです。そのアドレスを使用す"
+"るアカウントでサインインしてください。"
 
 #: ui/views.py:299
 #, python-format
@@ -4286,292 +4394,305 @@ msgid ""
 "You now own %(car)s. To let the car connect, sign in on its navigation unit "
 "with your CARWINGS username and password."
 msgstr ""
+"%(car)s の所有者になりました。車両を接続するには、ナビでカーウイングスの"
+"ユーザー名とパスワードを入力してサインインしてください。"
 
 #: ui/views.py:301
 #, python-format
 msgid "You now own %(car)s."
-msgstr ""
+msgstr "%(car)s の所有者になりました。"
 
 #: ui/views.py:320
 #, python-format
 msgid "You now have access to %(car)s."
-msgstr ""
+msgstr "%(car)s にアクセスできるようになりました。"
 
 #: ui/views.py:322
 msgid "Access cannot be granted."
-msgstr ""
+msgstr "アクセス権を付与できません。"
 
 #: ui/views.py:351
 msgid "The transfer link was cancelled."
-msgstr ""
+msgstr "移譲リンクはキャンセルされました。"
 
 #: ui/views.py:357
 msgid "This is your own email address. Enter the new owner's address."
-msgstr ""
+msgstr "ご自身のメールアドレスです。新しい所有者のアドレスを入力してください。"
 
 #: ui/views.py:363
 #, python-format
 msgid "Transfer link created for %(email)s."
-msgstr ""
+msgstr "%(email)s 宛ての移譲リンクを作成しました。"
 
 #: ui/views.py:424
 msgid "Successfully saved settings."
-msgstr ""
+msgstr "設定を保存しました。"
 
 #: ui/views.py:426 ui/views.py:767 ui/views.py:787
 msgid "Please fill the form correctly"
-msgstr ""
+msgstr "フォームに正しく入力してください"
 
 #: ui/views.py:429 ui/views.py:823
 msgid "Please fill all necessary fields and try again."
-msgstr ""
+msgstr "必須項目をすべて入力して、もう一度お試しください。"
 
 #: ui/views.py:432
 msgid "Insufficient permissions."
-msgstr ""
+msgstr "権限が不足しています。"
 
 #: ui/views.py:435
 msgid "Waiting for first connection.."
-msgstr ""
+msgstr "初回の接続を待っています.."
 
 #: ui/views.py:493
 msgid "Sign-up is not enabled on this instance"
-msgstr ""
+msgstr "このインスタンスではアカウント登録が無効になっています"
 
 #: ui/views.py:513
 msgid ""
 "Your current timezone is UTC. Please set your local timezone in account "
 "settings."
 msgstr ""
+"現在のタイムゾーンはUTCです。アカウント設定でお住まいの地域のタイムゾーンを設"
+"定してください。"
 
 #: ui/views.py:539
 msgid "Invalid username or password."
-msgstr ""
+msgstr "ユーザー名またはパスワードが正しくありません。"
 
 #: ui/views.py:557 ui/views.py:583
 msgid "2FA Authentication is not enabled!"
-msgstr ""
+msgstr "2FA認証が有効になっていません！"
 
 #: ui/views.py:589
 msgid "2FA was reset, please setup again in account settings."
-msgstr ""
+msgstr "2FAがリセットされました。アカウント設定でもう一度設定してください。"
 
 #: ui/views.py:600
 msgid "2FA is already enabled."
-msgstr ""
+msgstr "2FAはすでに有効です。"
 
 #: ui/views.py:654
 msgid "2FA was disabled successfully!"
-msgstr ""
+msgstr "2FAを無効にしました！"
 
 #: ui/views.py:662
 msgid "Command PIN is strictly enforced on this server, it cannot be disabled."
-msgstr ""
+msgstr "このサーバーではコマンドPINが必須のため、無効にできません。"
 
 #: ui/views.py:666
 msgid "Command PIN was disabled successfully!"
-msgstr ""
+msgstr "コマンドPINを無効にしました！"
 
 #: ui/views.py:754
 msgid "Car is already added. Please remove and try again."
-msgstr ""
+msgstr "この車両はすでに追加されています。削除してから再度お試しください。"
 
 #: ui/views.py:804
 msgid "Please select a provider for SMS."
-msgstr ""
+msgstr "SMSのプロバイダーを選択してください。"
 
 #: ui/views.py:876
 msgid "This function is not available for TCU Model"
-msgstr ""
+msgstr "このTCUモデルではこの機能を利用できません"
 
 #: ui/views.py:885
 msgid "Update requested! Update will occur on next boot."
-msgstr ""
+msgstr "更新をリクエストしました！次回起動時に更新されます。"
 
 #: ui/views.py:891
 msgid "Update request cancelled!"
-msgstr ""
+msgstr "更新リクエストをキャンセルしました！"
 
 #: ui/views.py:1065
 msgid "Invitation created. Copy the link and send it to the user."
-msgstr ""
+msgstr "招待を作成しました。リンクをコピーして相手に送ってください。"
 
 #: ui/views.py:1078
 msgid "Shared access removed."
-msgstr ""
+msgstr "共有アクセスを削除しました。"
 
 #: ui/views.py:1096
 msgid "Shared access updated."
-msgstr ""
+msgstr "共有アクセスを更新しました。"
 
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 msgid ""
 "You've been shared with car transfer link. The car in question is shown "
 "below. By hitting 'Transfer', you will become its new owner."
 msgstr ""
+"車両の移譲リンクが届いています。対象は以下の車両です。「移譲」を押すと、あな"
+"たが新しい所有者になります。"
 
 msgid "Hologram IoT SIM Card"
-msgstr ""
+msgstr "Hologram IoT SIMカード"
 
 msgid ""
 "In order to receive vehicle data, CARWINGS navigation unit must have correct "
 "connection settings."
 msgstr ""
+"車両データを受信するには、カーウイングス対応ナビの接続設定が正しい必要があり"
+"ます。"
 
 msgid "Trip information comes available on next startup after the trip."
-msgstr ""
+msgstr "走行情報は、走行後の次回起動時に利用できるようになります。"
 
 msgid "A/C precondition notice"
-msgstr ""
+msgstr "乗る前エアコンのお知らせ"
 
 #, python-brace-format
 msgid "Account created for {username}! Please sign in."
-msgstr ""
+msgstr "{username} のアカウントを作成しました！サインインしてください。"
 
 msgid "Export VFlash"
-msgstr ""
+msgstr "VFlashをエクスポート"
 
 msgid "Take Back Control of Your Nissan LEAF"
-msgstr ""
+msgstr "日産リーフを、もう一度自分の手に"
 
 msgid ""
 "The iconic Nissan LEAF deserves more than abandonment. With the "
 "manufacturer's support fading, the community steps up. Sign up now to bring "
 "your LEAF back to life!"
 msgstr ""
+"日産リーフを、このまま終わらせない。メーカーのサポートが縮小するなか、有志の"
+"コミュニティが立ち上がりました。今すぐ登録して、あなたのリーフをよみがえらせ"
+"ましょう！"
 
 msgid "Charge position"
-msgstr ""
+msgstr "充電位置"
 
 msgid "Direction"
-msgstr ""
+msgstr "方角"
 
 msgid "Result"
-msgstr ""
+msgstr "結果"
 
 msgid "OpenCARWINGS"
-msgstr ""
+msgstr "オープンカーウイングス"
 
 msgid "Route Planning & Navigation"
-msgstr ""
+msgstr "ルート計画とナビゲーション"
 
 msgid "Online Services"
-msgstr ""
+msgstr "オンラインサービス"
 
 msgid "Any new announcements or features can be shown here"
-msgstr ""
+msgstr "新しいお知らせや機能をここに表示できます"
 
 msgid "Energy Economy"
-msgstr ""
+msgstr "電費"
 
 msgid "Get latest energy economy information"
-msgstr ""
+msgstr "最新の電費情報を取得"
 
 msgid "Eco Trees"
-msgstr ""
+msgstr "エコツリー"
 
 msgid "Get latest eco tree information"
-msgstr ""
+msgstr "最新のエコツリー情報を取得"
 
 msgid "Weather Forecast"
-msgstr ""
+msgstr "天気予報"
 
 msgid "Download Weather Forecast for your area"
-msgstr ""
+msgstr "お住まいの地域の天気予報をダウンロード"
 
 msgid "mainly clear"
-msgstr ""
+msgstr "おおむね晴れ"
 
 msgid "partly cloudy"
-msgstr ""
+msgstr "晴れ時々曇り"
 
 msgid "cloudy"
-msgstr ""
+msgstr "曇り"
 
 msgid "foggy"
-msgstr ""
+msgstr "霧"
 
 msgid "foggy with rime ice"
-msgstr ""
+msgstr "霧氷を伴う霧"
 
 msgid "drizzling lightly"
-msgstr ""
+msgstr "弱い霧雨"
 
 msgid "drizzling moderately"
-msgstr ""
+msgstr "霧雨"
 
 msgid "heavy drizzling"
-msgstr ""
+msgstr "強い霧雨"
 
 msgid "drizzling lightly freezed"
-msgstr ""
+msgstr "凍る弱い霧雨"
 
 msgid "drizzling moderately freezed"
-msgstr ""
+msgstr "凍る霧雨"
 
 msgid "raining slightly"
-msgstr ""
+msgstr "小雨"
 
 msgid "raining moderately"
-msgstr ""
+msgstr "雨"
 
 msgid "raining heavily"
-msgstr ""
+msgstr "大雨"
 
 msgid "freeze raining lightly"
-msgstr ""
+msgstr "凍る弱い雨"
 
 msgid "freeze raining moderately"
-msgstr ""
+msgstr "凍る雨"
 
 msgid "snowing slightly"
-msgstr ""
+msgstr "小雪"
 
 msgid "moderate snowing"
-msgstr ""
+msgstr "雪"
 
 msgid "snowing heavily"
-msgstr ""
+msgstr "大雪"
 
 msgid "snowing grain"
-msgstr ""
+msgstr "霧雪"
 
 msgid "slight rain shower"
-msgstr ""
+msgstr "弱いにわか雨"
 
 msgid "moderate rain shower"
-msgstr ""
+msgstr "にわか雨"
 
 msgid "violent rain shower"
-msgstr ""
+msgstr "激しいにわか雨"
 
 msgid "slight snow shower"
-msgstr ""
+msgstr "弱いにわか雪"
 
 msgid "heavy snow shower"
-msgstr ""
+msgstr "強いにわか雪"
 
 msgid "thunderstorm"
-msgstr ""
+msgstr "雷雨"
 
 msgid "This channel does not exist and cannot be added to favorites list"
-msgstr ""
+msgstr "このチャンネルは存在しないため、お気に入りに追加できません"
 
 msgid ""
 "You may sign in with your username and CARWINGS password in navigation unit "
 "like showed below."
 msgstr ""
+"下の画面のように、ナビでユーザー名とカーウイングスパスワードを入力して"
+"サインインできます。"
 
 msgid "Latitude"
-msgstr ""
+msgstr "緯度"
 
 msgid "Longitude"
-msgstr ""
+msgstr "経度"
 
 msgid "VFlash editor"
-msgstr ""
+msgstr "VFlashエディター"
 
 msgid "GIDs remaining (relative)"
-msgstr ""
+msgstr "残りGID（相対値）"
